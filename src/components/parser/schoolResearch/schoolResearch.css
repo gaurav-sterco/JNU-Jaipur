@@ -34,12 +34,14 @@
     .research_grid { grid-template-columns: 1fr 1fr; }
     .school_research_section .research_header { grid-template-columns: 100%; display: grid; }
     .school_research_section .research_header_right { width: 100%; }
-    .school_research_counter{margin-top: 2rem;flex-direction: column;}
-    .school_research_counter li figcaption{font: var(--fw-normal) 4.2rem / 1 var(--stack);}
-    .school_research_counter li figcaption sup{font: var(--fw-600) 2.2rem / 1.13 var(--stack);
-        top: -2.5rem;}
+    .school_research_counter { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .school_research_counter li figcaption { font: var(--fw-normal) 4.2rem / 1 var(--stack); }
+    .school_research_counter li figcaption sup { font: var(--fw-600) 2.2rem / 1.13 var(--stack); top: -2.5rem; }
+    .research_header .head_title p { margin-block: 1.2rem 1.9rem; }
+
  }
 @media(max-width:575px) {
     .research_grid { grid-template-columns: 1fr ; }
+    .school_research_counter li figcaption { font: var(--fw-normal) 4rem / 1 var(--stack); }
 
 }

@@ -41,44 +41,44 @@
  from { stroke-dashoffset: 69.12; }
 to { stroke-dashoffset: 0; }
  }
-
-
-@media(max-width:1536px){
-    .school_banner .container-fluid{padding-inline:4.5rem;}
-    .school_banner_content{top:8.5rem;bottom:10rem;}
-    .school_filter p{padding-right:1rem;}
-    .sch_dropdown > .dropdown_toggle{padding-block:0.5rem;padding-right:1.8rem;}
-    .sch_dropdown > .dropdown_toggle:after{width:1rem;height:1rem;background-size:1rem;}
-    .school_banner_tx h1{letter-spacing:-0.116rem;}
-    .school_slider_logo figure{max-width:4.6rem;}
-    .school_slider_logo{gap:2rem;padding-block:2rem 3rem;}
-    .school_banner_tx{max-width:37rem;padding-inline:1rem 0;}
-    .school_slider_logo p{padding-block:0.2rem;max-width:22rem;padding-left:2rem;}
-}
-@media(max-width:991px) {
-    .school_banner .school_swiper  .swiper-slide > figure { aspect-ratio: 767 / 550; }
-    .school_banner .school_swiper  .swiper-slide figure > * { object-fit: cover; height: 100%; }
- }
-@media(max-width:767px) {
-    .school_banner .school_swiper  .swiper-slide > figure { aspect-ratio: 375 / 732; }
-    .school_banner .school_swiper  .swiper-slide figure > * { object-fit: cover; height: 100%; }
-    .school_slider_logo{flex-direction: column;align-items: start;}
-    .school_slider_logo p{padding-left: 0;border: none;}
- }
-
     .school_title{text-align:center;}
     .school_title .font18{color:var(--color-06);margin-bottom:1.5rem;}
     .school_title .font42{color:var(--color-cf);line-height:1.3;}
     .school_title blockquote{color:var(--color-black);font-size:var(--font-18);font-weight:200;padding-block:3.2rem;padding-inline:2rem;margin-bottom:0;}
 
-@media(max-width:1536px){
-    .school_title .font18{margin-bottom: 1rem;}
-    .school_title blockquote{padding-block:1.5rem;padding-inline:0;}
-}
-
-@media(max-width:1366px){
+@media(max-width:1536px) {
+    .school_banner .container-fluid { padding-inline:4.5rem; }
+    .school_banner_content { top:8.5rem; bottom:10rem; }
+    .school_filter p { padding-right:1rem; }
+    .sch_dropdown > .dropdown_toggle { padding-block:0.5rem; padding-right:1.8rem; }
+    .sch_dropdown > .dropdown_toggle:after { width:1rem; height:1rem; background-size:1rem; }
+    .school_banner_tx h1 { letter-spacing:-0.116rem; }
+    .school_slider_logo figure { max-width:4.6rem; }
+    .school_slider_logo { gap:2rem; padding-block:2rem 3rem; }
+    .school_banner_tx { max-width:37rem; padding-inline:1rem 0; }
+    .school_slider_logo p { padding-block:0.2rem; max-width:22rem; padding-left:2rem; }
+    .school_title .font18 { margin-bottom: 1rem; }
+    .school_title blockquote { padding-block:1.5rem; padding-inline:0; }
+ }
+@media(max-width:1366px) {
     .school_slider_logo p { max-width: 29rem; }
  }
+@media(max-width:991px) {
+    .school_banner .school_swiper  .swiper-slide > figure { aspect-ratio: 767 / 550; }
+    .school_banner .school_swiper  .swiper-slide figure > * { object-fit: cover; height: 100%; }
+    .school_banner_content { bottom: 4rem; left: 1.6rem; right: 1.6rem; }
+    .school_banner_tx { text-align: center; max-width:100%; }
+    .school_slider_logo p { padding-left: 0; border: none; max-width: 48rem; }
+    .school_slider_logo { flex-direction: column; align-items: center; }
+ }
+@media(max-width:767px) {
+    .school_banner .school_swiper  .swiper-slide > figure { aspect-ratio: 375 / 732; }
+    .school_banner .school_swiper  .swiper-slide figure > * { object-fit: cover; height: 100%; }
+ }
+
+
+
+
 
     .about_soet{ padding-block: 10rem 0rem;}
     .soet_listing{ display: grid; grid-template-columns: repeat(3, 31.4rem); justify-content: space-between; list-style: none; padding: 0; row-gap: 5rem; margin-top: 3.2rem; }
@@ -111,12 +111,13 @@ to { stroke-dashoffset: 0; }
     .about_soet { padding-block:3rem 7rem; }
  }
 
-@media(max-width:991px) {
+@media(max-width:991px) { 
     .about_soet { padding-block: 5.5rem; }
     .soet_link { gap: 2.3rem; }
     .soet_link li a:after { right: -1.9rem; }
+    .soet_link li{text-align: center;}
+ }
 
-    }
 
 @media(max-width:767px) {
     .about_soet { padding-block: 3rem; }
@@ -125,7 +126,8 @@ to { stroke-dashoffset: 0; }
     .soet_link li a:after { right: -2.3rem;display: none; }   
      .soet_listing { grid-template-columns: 1fr; }
     .soet_link {  gap: 3rem; flex-direction: column;}  
-    .soet_listing li a{justify-content: center;}
+    .soet_listing li a{justify-content: center;} .soet_listing li a { position: relative; border-left: none; }
+    .soet_listing li a::after { content: ''; position: absolute; bottom: -1rem; width: 4rem; height: 0.2rem; background: var(--color-f9); }
 }
 
 
@@ -175,6 +177,7 @@ to { stroke-dashoffset: 0; }
 @media(max-width:991px) {
     .school_studyat_bottom { grid-template-columns:  1fr; margin-inline: 0; padding-inline: 2rem;padding-block: 0.9rem;gap: 1rem; }
     .school_studyat_left { justify-content: center; }
+    .school_studyat_right{justify-content: center;}
 
  }
 @media(max-width:767px) {
@@ -277,15 +280,17 @@ to { stroke-dashoffset: 0; }
     .our_department_list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; padding-top: 4.5rem; }
     .school_studyat_jnu .container { padding-inline: 3rem; }
     .our_department_list li { border-right: none; padding-right: 0; border-bottom: 1px solid #70707040 ; font: var(--font-18); }
-    .our_department_list li span{margin-bottom: 0;}
+    .our_department_list li span { margin-bottom: 0; }
     .our_department_list li:nth-child(4n+4) { border-bottom: 1px solid #70707040 ; }
     .school_studyat_jnu { margin-inline: 0rem; padding-block: 3rem; }
     .placement_wrapper > .container { padding-inline: 0rem; }
     .success_speak { padding-block: 5rem 0; }
-    .faq_section .arrow_box { margin-top: 3rem; }
-    .success_speak .container{max-width: 100%;}
-    .research_Bx figcaption p{max-width: 100%;}
-   .success_speak .tab_content{padding: 0;}
+    .faq_section .arrow_box { margin-top: 3rem; justify-content: center; align-items: center; width: 2.4rem; height: 2.4rem; padding: .5rem; display: inline-flex; }
+    .success_speak .container { max-width: 100%; }
+    .research_Bx figcaption p { max-width: 100%; }
+    .success_speak .tab_content { padding: 0; }
+    .research_Bx figcaption { padding-left: 0; }
+
  }
     @media(max-width:767px) {
     .school_studyat_jnu .container { padding-inline: 1.6rem; }
@@ -294,12 +299,14 @@ to { stroke-dashoffset: 0; }
     .school_studyat_right ul li a{border:none;justify-content: center;}
     .school_studyat_left p{text-align: center;}
     .school_studyat_left{justify-content: center;}
+    
     }
- @media(max-width:575px){
- .our_department_list { grid-template-columns: repeat(1, 1fr);}
- .school_studyat_right ul{flex-direction: column;gap: 1rem;justify-content: center;}
- .school_study_btn{margin: 0;flex-direction: column;gap:1rem}
- }
+    @media(max-width:575px) {
+    .our_department_list { grid-template-columns: repeat(1, 1fr); }
+    .school_studyat_right ul { flex-direction: column; gap: 1rem; justify-content: center; }
+    .school_studyat_bottom { padding-inline: 0.5rem; }
+    .school_study_btn { margin-left: 0; }
+    }
 
     .sch_facilities { padding-block: 12rem; }
     .sch_facilities .jnu_title_header { padding-inline: 5rem; }
@@ -312,11 +319,11 @@ to { stroke-dashoffset: 0; }
     .facility_des blockquote { font: var(--font-21); font-weight: var(--fw-300); max-width: 122.5rem; margin: 0 auto; line-height: 1.5; }
     .facility_des_grid { padding-top: 5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; row-gap: 6rem; }
     .facility_des_bx figure { margin-bottom: 2.5rem; }
-    .facility_des_bx p { font: var(--font-16); padding-inline: 2rem; }
+    .facility_des_bx p { font: var(--font-16); padding-inline: 2rem; font-weight: var(--fw-300);}
     .facility_deparment { padding-top: 5rem; }
     .facility_deparment .jnu_title_header { text-align: left; max-width: 117.2rem; }
     .facility_dep_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12.5rem; }
-    .facility_dep_list li { font: var(--font-16); }
+    .facility_dep_list li { font: var(--font-16); font-weight: var(--fw-300);}
     .facility_dep_list { padding-top: 2rem; max-width: 59.4rem; }
     .facility_dep_list ul { padding-left: 0; }
     .facility_dep_grid { padding-block: 8rem 12rem; }
@@ -339,23 +346,24 @@ to { stroke-dashoffset: 0; }
     .research_section .research_header{ padding-top: 10rem;}
 }
 @media (max-width:991px){
+    .sch_facilities{padding-block: 3rem;}
     .research_section .research_header{ padding-top: 4rem;}
+    .facility_des_grid{grid-template-columns: repeat(2, 1fr);}
+    .facility_dep_grid{grid-template-columns: 1fr;}
+    .school_facity_grid{grid-template-columns: 1fr;gap: 3rem;}
+    .facility_dep_list ul{padding-left: 2rem;}
+    .facility_dep_list{max-width: 100%;}
+    .school_facity_dep_cnt{max-width: 100%;}
+    .school_facity_dep_cnt h5{padding: 0;margin-bottom: 2rem;}
+    .facility_des{ padding-block: 5rem 3rem;}
+    .facility_des_grid{gap: 2.5rem 2rem;}
+    .facility_dep_grid{padding-block: 3rem;gap: 2.5rem;}
 }
 @media (max-width:767px) {
     .school_research_section .research_header .head_title { max-width: 100%; }
-     .school_research_section .research_header a{
-        justify-content: center;
-        align-items: center;
-        width: 2.4rem;
-        height: 2.4rem;
-        padding: .5rem;
-        display: inline-flex;
-     }
-     .happ_card_image .happ_card_title,.happ_card_blue .happ_card_title {
-         top: auto;
-        bottom: 3rem;
-}
-
+    .school_research_section .research_header a { justify-content: center; align-items: center; width: 2.4rem; height: 2.4rem; padding: .5rem; display: inline-flex; }
+    .happ_card_image .happ_card_title,.happ_card_blue .happ_card_title { top: auto; bottom: 3rem; }
+    .facility_des_grid{grid-template-columns: 1fr;}
  }
 
 /* SAS About Aria Start */

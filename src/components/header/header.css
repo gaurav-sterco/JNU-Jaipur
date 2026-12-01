@@ -40,11 +40,20 @@
 .header_right_top ul li a { font: var(--font-18); color: var(--color-cf); font-weight: 500; }
 .header_right_top ul li a:hover { color: var(--color-23); }
 .right_header_btm { display: flex; align-items: center; }
+/* Inner page header css Mobile view */
+
 
 
 @media (max-width:991px){
     .header_right_top{ display: none;}
     .school_header_logo .school_filter_wrap{display: none;}
+    .main_header.main_innerpage .site_navbar { max-width: 20rem; }
+    .main_header.main_innerpage.header_fix .site_navbar { max-width: 22rem; }
+    .main_header.main_innerpage .nav_right button img { filter: brightness(1) invert(0); }
+    .main_header.main_innerpage.header_fix .main_logo { display: none; }
+    .main_header.main_innerpage.header_fix  .logo_white{ display: block!important; }
+    .main_header.main_innerpage.header_fix .nav_right button img { filter: brightness(0) invert(); }
+    
 }
 
 
@@ -133,7 +142,8 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
 .school_header .hambur_btmsec{height:100%;}
 .school_header .hambur_btmsec:before{top:auto;bottom:0;}
 .school_header .hambur_btmsec:after{height:25rem;inset:auto;bottom:0;}
-
+.main_header.school_header  .nav_right button.close_menu img{filter: brightness() invert(0);}
+.main_header.school_inner_header   .nav_right button img{filter: brightness() invert(0);}
 
 
 
@@ -172,7 +182,7 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
     .school_header .hamber_btmmenu{padding:8rem 3rem;}
     .school_header .hambur_btmsec:before{height:.3rem;}
     .school-page main { padding-top: 9.7rem; }
-    .main_header.school_home_header .site_nav > li > a{font: var(--font-18);}
+    .main_header.school_header  .site_nav > li > a{font: var(--font-18);}
 }
 
 @media (max-width:1366px){
@@ -203,12 +213,15 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
     .home_header.header_fix { background-color: var(--color-06); padding-block: 1.5rem; }
     .main_header.school_home_header.header_fix img:nth-child(1),.main_header.school_home_header.header_fix img:nth-child(2) { display: none; }
     .main_header.school_home_header.header_fix .logo_white { display: block; }
-    .main_header.school_home_header.header_fix .site_navbar { grid-template-columns: 100%; width: 100%; max-width: 32.1rem; }
+    .main_header.school_home_header.header_fix .site_navbar { grid-template-columns: 100%; width: 100%; max-width: 29rem; }
     .header_fix .school_header_logo .school_filter p, .header_fix .school_header_logo .dropdown_toggle  {color: var(--color-white);border-color: var(--color-white);}
     .header_fix .school_header_logo .dropdown_toggle:after { filter: brightness(0) invert(1); }
-     .main_header.school_home_header.header_fix button.mobile_sidemenu img{display: block;}
-     .main_header.school_home_header.header_fix button.mobile_sidemenu img{filter: brightness(0) invert(1);}
-
+    .main_header.school_home_header.header_fix button.mobile_sidemenu img{display: block;}
+    .main_header.school_home_header.header_fix button.mobile_sidemenu img{filter: brightness(0) invert(1);}
+    .main_header.school_home_header.school_header  .site_navbar { max-width: 28rem; }
+    .main_header.school_header { padding: 2rem 0 1.5rem; }
+    .main_header.school_header  .site_navbar { max-width: 20rem; }
+    .school-page main{padding-top: 6.7rem;}
 
 
 }

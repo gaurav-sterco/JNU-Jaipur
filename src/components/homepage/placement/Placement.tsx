@@ -137,7 +137,7 @@ export default function HomePlacement({data, modular}:PlacementPropsInterface) {
                                 )}
                                 
                             </div>
-                            <div className="placement_right">
+                            <div className="placement_right desktop_view">
                                 {data?.packages && data?.packages?.length > 0 && (
                                     <ul>
                                         {data.packages.map((item, idx)=>(
@@ -147,6 +147,65 @@ export default function HomePlacement({data, modular}:PlacementPropsInterface) {
                                             </li>
                                         ))}
                                         
+                                    </ul>
+                                )}
+                                
+                            </div>
+                             <div className="placement_right mobile_view">
+                                {data?.packages && data?.packages?.length > 0 && (
+                                    <ul>
+                                         <Swiper
+                                        className=""
+                                        modules={[Autoplay, Navigation]}
+                                        loop={true}
+                                        autoplay={{
+                                            delay: 3000,
+                                            disableOnInteraction: false
+                                        }}
+                                        speed={2000}
+                                        slidesPerView={1}
+                                        spaceBetween={0}
+                                        effect='slide'
+                                        navigation={{
+                                            nextEl: ".arival-next",
+                                            prevEl: ".arival-prev",
+                                        }}
+                                        grabCursor={true}
+                                        keyboard={{
+                                            enabled: true,
+                                        }}
+                                        breakpoints={{
+                                            320: {
+                                                slidesPerView: 1,
+                                                spaceBetween: 10
+                                            },
+                                            768: {
+                                                slidesPerView: 2,
+                                                spaceBetween: 20
+                                            },
+                                            992: {
+                                                slidesPerView: 3,
+                                                spaceBetween: 25
+                                            },
+                                            1200: {
+                                                slidesPerView: 4,
+                                                spaceBetween: 12,
+                                            },
+                                            1920: {
+                                                slidesPerView: 4,
+                                                spaceBetween: 26
+                                            }
+                                        }}
+                                    >
+                                        {data.packages.map((item, idx)=>(
+                                             <SwiperSlide key={idx} className="swiper-slide">
+                                            <li key={idx} >
+                                                <h4 dangerouslySetInnerHTML={{__html:item.package}} />
+                                                <p dangerouslySetInnerHTML={{__html:item.description}} />
+                                            </li>
+                                            </SwiperSlide>
+                                        ))}
+                                        </Swiper>
                                     </ul>
                                 )}
                                 

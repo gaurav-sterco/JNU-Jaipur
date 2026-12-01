@@ -26,11 +26,18 @@ export default function HeaderScroll({
     const isSchoolPage = pathname.includes('school') && !pathname.includes('schools')
     const isDepartmentPage = pathname.includes('department')
     const hasSchoolHeaderClass = customClass?.split(/\s+/).includes('school_header') ?? false
+    const isSchoolRelated = isSchoolPage || isDepartmentPage || hasSchoolHeaderClass
+    const isInnerPage = !isHomePage && !isSchoolRelated
 
-    const baseClass = `main_header ${
-        isHomePage ? 'home_header' : isProgramPage ? 'inner_header' : ''
-    } ${customClass || ''} `
-
+    const baseClass = [
+    'main_header',
+    isHomePage ? 'home_header' : '',
+    isProgramPage ? 'inner_header' : '',
+    isInnerPage ? 'main_innerpage' : '',   
+    customClass || '',
+]
+    .filter(Boolean)
+    .join(' ')
     useEffect(() => {
         const header = headerRef.current
         if (!header) return

@@ -1,3 +1,4 @@
+@import url('./school-inner-responsive.css');
 .title24_36 { font: var(--font-24); line-height: 1.6; }
 /* =================About Us-Leadership Listing==============  */
 .leadership_section{padding-block:11rem;background-size:contain;background-repeat:repeat;width:100%;}
@@ -3066,7 +3067,8 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .inno_incu_grid_bx_right .jnu_title_header { text-align:left; }
 .inno_incu_grid_bx_right{ padding-inline: 20rem 2rem; border-left: 1px solid #cecece;}
 .inno_incu_grid_bx_left{ padding-right: 20rem;}
-.inno_listing ul.custom_lists li{ margin-bottom: 2.5rem;}
+.inno_listing ul.custom_lists li{ margin-bottom: 2.5rem;font-weight: var(--fw-300);}
+.inno_listing ul.custom_lists li strong{font-weight: bold;}
 .inno_listing ul.custom_lists li::before{ width: 0.7rem; height: 0.7rem; background-color: var(--color-f2);}
 .sch_dir_msg_grid figure { position: sticky; top: 10rem; height: auto;}
 .sch_dir_msg_grid figure::before{content:""; position:absolute; top:-3.7rem; left:3rem; width:9.4rem; height:7.6rem; background:url(/images/quote.svg) no-repeat; background-size: cover;}
@@ -3115,7 +3117,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .sch_about_overview { padding-block: 8rem 0; }
     .sch_about_ovr_img{ padding-top: 0;}
     .sch_vis_misgrid .sch_vision { background-color: var(--color-cf); padding: 6rem 4rem 0.9rem 4.5rem; }
-    .sch_vis_misgrid .sch_mission { padding: 1rem 3rem; }
+    .sch_vis_misgrid .sch_mission { padding: 1rem 0rem; }
     .sch_vis_misgrid .sch_vision:before{ width: 10rem;}
     .sch_value_grid{padding-inline: 2.5rem;}
     .sch_value_grid .sch_value { padding: 3rem; }
@@ -3133,27 +3135,64 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .inno_incu_grid_bx_right{padding-inline: 6rem 2rem;}
 
 }
+@media (max-width:1366px){
+    .sch_value_grid{padding-bottom: 8rem;}
+}
 
-
-@media (max-width:991px){
+@media (max-width:991px) {
     .libraries_sec .collabo_foundation { padding-block: 5rem; }
     .sch_about_overview .jnu_title_header { margin-bottom: 3rem; }
+    .sch_about_overview { padding-block: 3rem 0; }
+    .sch_about_ovr_img { grid-template-columns: 1fr; }
+    .sch_vis_misgrid { display: grid; grid-template-columns: 1fr; }
+    .sch_vis_misgrid .sch_vision { padding: 3.2rem; margin-bottom: 2rem; }
+    .sch_vis_misgrid h5 { margin-bottom: 2rem; }
+    .sch_value_grid { grid-template-columns: 1fr; padding-inline: 0; padding-bottom: 4rem; }
+    .sch_value_grid .sch_value { padding-inline: 0; padding-block: 0  3rem; }
+    .sch_value h5 { margin-bottom: 2rem; }
+    .sch_ab_highlight { padding-block: 5rem 0; }
+    .sch_high_grid ul { padding-block: 3.5rem 0; }
+    .sch_ab_highlight .sch_high_grid { padding-bottom: 5rem; }
+    .sch_dir_msg { padding-block: 0rem 5rem; padding-inline: 3rem; }
+    .sch_dir_msg_grid { grid-template-columns: 1fr;padding-bottom: 3rem; gap: 3rem;}
+    .sch_dir_msg_grid figure { position: relative; top: 0; }
+    .sch_direct_msg { padding-top: 5rem;         }
+    .inno_incu_grid_bx { grid-template-columns: 1fr; }
+    .inno_incu_grid_bx_right { padding-inline: 0; padding-block: 3rem 0; border-left: none; border-top: 1px solid #cecece; }
+    .sch_direct_msg:after { width: 100%; max-width: 100%; max-height: 40%; }
+    .innov_incu_keyhight { padding-bottom: 4.5rem; }
+    .sch_dir_msg_content blockquote{margin-bottom: 2rem;}
+.sch_value blockquote{font: var(--font-24);font-weight: var(--fw-300);}
 }
 
 
 
+@media (max-width:767px){
+    .glance_logos ul { grid-template-columns: 1fr; }
+    .glance_logos ul li { padding-bottom: 2rem; border: none; border-bottom: 1px solid #ccc; }
+    .glance_logos ul li:nth-last-child(-n+3) { border-bottom: 0.1rem solid #ccc; }
+    .glance_logos ul li h5 { min-height: auto; }
+    .corevalues_Bx { grid-template-columns: repeat(1, 1fr); }
+    .librarians_grid { grid-template-columns: repeat(1, 1fr); gap: 5rem; }
+    .sch_high_grid ul { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    .sch_about_overview { padding-block: 3rem 0; }
+    .sch_vis_misgrid .sch_vision { margin-bottom: 0; }
+    .sch_ab_highlight { padding-block: 3rem 0; }
+    .sch_high_grid ul { padding-top: 0rem; }
+    .sch_high_grid ul { grid-template-columns: 1fr; }
+    .sch_direct_msg:after { max-height:40%; }
+    .innov_incu_keyhight { padding-bottom: 3rem; }
+    .sch_dir_msg { padding-inline: 1.6rem; padding-block: 0 3rem; }
+    .sch_high_grid ul > li{padding-block: 2.5rem;}
+    .load_more_btn{padding-top: 2.5rem;}
+    .sch_ab_highlight .sch_high_grid{padding-bottom: 3rem;}
 
-
-@media (max-width:768px){
-    .glance_logos ul{grid-template-columns: 1fr;}
-    .glance_logos ul li{padding-bottom: 2rem;border: none;border-bottom: 1px solid #ccc;}
-    .glance_logos ul li:nth-last-child(-n+3){border-bottom: 0.1rem solid #ccc;}
-    .glance_logos ul li h5{min-height: auto;}
-    .corevalues_Bx{grid-template-columns: repeat(1, 1fr);}    
-    .librarians_grid { grid-template-columns: repeat(1, 1fr); gap: 5rem;}
-    .sch_about_overview { padding-block: 5rem 0; }
 
 }
+@media (max-width:575px) {
+ .sch_direct_msg:after { max-height:30%; }
+ }
+
 
 .career_pathmain { padding-block: 12rem 12rem; background-color: var(--color-38); }
 .career_path_swimain .career_path_col { background: var(--color-white); font: var(--font-16); padding: 4rem 5.4rem; position: relative; min-height: 64.1rem; }
@@ -3258,8 +3297,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .career_pathwaymain{padding-block:6rem;}
     .career_pathwaymain .container{max-width:min(934px,68.3748vw);}
     .career_pathwaymain .jnu_title_header{margin-bottom:2.5rem;}
+    .patent_publi_main{padding-block:6rem;}
 }
-
+@media(max-width:991px){
+    .patent_publi_main{padding-block:3rem;}
+}
 /* Scholarships & Financial Aid  End*/
 
 
@@ -3420,7 +3462,16 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .place_custom_tabs #tab_four:checked~.place_tab_content .panel_four { display: block; }
  .place_tab_tablesec { margin-bottom: 8rem; }
  .place_tab_tablesec h4 { color: var(--color-cf); margin-bottom: 3.2rem; }
-
+ @media(max-width:1536px){
+.plcement_reco_main {
+    padding-block: 7rem;
+}
+ }
+ @media(max-width:991px){
+.plcement_reco_main {
+    padding-block: 3rem;
+}
+ }
 /************ Recruiters Corner ************/
 .recruiters-corner .sport_facillities_main.hero_bg_pattern:before { display: none; }
 .recruiters_corner_main { padding-top: 0; }

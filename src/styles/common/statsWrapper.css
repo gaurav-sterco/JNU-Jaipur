@@ -19,12 +19,12 @@
     .school_stats_wrapper { padding-inline:0rem; margin-bottom: 0; padding-block: 2rem 0; }
     .school_stats_wrapper .container { max-width: 100%; }
     .about_soet .container { max-width: 100%; }
-    .school_stats_wrapper ul{gap: 3rem;}
+    .school_stats_wrapper ul{gap: 3rem;margin-top: 2rem; }
     .school_stats_wrapper ul li:first-child:after, .school_stats_wrapper ul li:nth-child(2):after{    right: 0rem;}
 
 }
 @media(max-width:767px){
-    .school_stats_wrapper ul { grid-template-columns: 1fr; gap: 0; padding: 2.3rem 2rem 0 2rem; margin-top: 2rem; }
+    .school_stats_wrapper ul { grid-template-columns: 1fr; gap: 0; padding: 2.3rem 2rem 0 2rem; }
     .school_stats_wrapper ul li { justify-content: center; margin-bottom: 2rem; padding-bottom:  2rem;  
         padding-top: 0;        font: var(--fw-300) 1.4rem / 1.5 var(--stack);
     }
