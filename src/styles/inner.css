@@ -693,8 +693,44 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .academic_classgrid { bottom: 0; left: 0; right: 0; padding-top: 2rem; }
     .academic_foundation{ grid-template-columns: repeat(1, 1fr);}
     .laboratories_cnt { max-width: 100%; }
-
+    .laboratories_section > *{grid-area:auto;}
+    .laboratories_section:after{ display: none;}
+    .laboratories_cnt h4{ color: var(--color-black);}
+    .laboratories_Bx blockquote{ color: var(--color-black);}
+    .laboratories_Bx p{ color: var(--color-black);}
+    .laboratories_cnt{ padding-top: 4rem;}
+    .laboratories_Bx blockquote { padding-right: 0; font: var(--font-48); font-weight: 200; }
+    .library_grid{grid-template-columns: repeat(1, 1fr);}
+    .library_Bx:nth-child(2) figure:first-child{ max-height: 100%;}
+    .lib_coll_grid{grid-template-columns: 100%;}
+    .lib_coll_grid .custom_lists > li { font: var(--font-12); }
+    .legal_resec .custom_lists li:before { width: 0.6rem; height: 0.6rem; top: 0.6rem; left: -1.8rem; }
+    .lib_coll_grid .custom_lists > li{ padding-left:1rem;}
+    .legal_resec .custom_lists { padding-left: 1.8rem; }
+    .stage_global h4 { font: var(--font-48);font-weight: 200; }
+    .library_Bx blockquote{font: var(--font-48);font-weight: 200; line-height: 1;}
+    .auditorium_bx figure img { max-height: max-content; }
+    .audi_bx {grid-template-columns: repeat(1, 1fr);}
+    .auditorium_grid_2 { grid-template-columns: repeat(1, 1fr); }
+    .innovation_incubation .academic_foundation_right h4 { padding-right: 0; }
+    .innovation_incubation .academic_foundation_right { max-width: 100%; }
+    .innovation_incubation .academic_foundation .academic_foundation_right blockquote { grid-template-columns: 32% auto; }
+    .auditorium_grid{display: block;}
+    .auditorium_bx{ display: block;}
+    .stage_global { padding: 5rem 0; }
 }
+
+
+@media (max-width:640px){
+    .academic_stats h3 { font: var(--font-36); }
+    .foundation_grid {grid-template-columns: repeat(1, 1fr); gap: 4rem;}
+    .academic_library .jnu_title_header { padding-inline: 0; }
+    .library_grid{ margin-top: 3rem;}
+    .jnu_title_header blockquote br{ display: none;}
+}
+
+
+
 
 /* Contact Ends Here */
 /* happening css starts here */
