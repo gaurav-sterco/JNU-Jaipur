@@ -2988,6 +2988,9 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .vibrant_campuses > .container-lg blockquote { margin-bottom: 3rem; padding-inline: 0;}
     .vibrant_campuses h3 { margin-bottom: 1rem; }
     .rank_best_wrapper { margin-top: 3.7rem; }
+    .rank_value_grid{    grid-template-columns: repeat(1, 1fr);}
+    .rank_value_grid_2{grid-template-columns: repeat(1, 1fr);}
+    .enagage_pattern{padding: 2.5rem;}
     .glance_logos { margin-top: 3.8rem; }
     .vibrant_campuses .col-lg-8{width: 100%;}
     .auditoriums .auditoriums_grid { grid-template-columns: repeat(1, 1fr); }
@@ -3018,6 +3021,8 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .brands_list ul { grid-template-columns: repeat(4, 1fr);}
 .curriculum_guid_grid { grid-template-columns: 100%; gap: 4rem; }
 .curriculum_guid_grgt{ max-width: 100%;}
+.last_group{    grid-template-columns: repeat(1, 1fr);}
+.distungish_wraper{    grid-template-columns: repeat(1, 1fr);}
 }
 
 
