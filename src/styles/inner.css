@@ -1315,23 +1315,21 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .visit_applybx { grid-template-columns: 100%; padding-inline: 21rem 6.1rem; min-height: 22.1rem; }
     .whychoose_grid { grid-template-columns: repeat(3, 1fr); }
     .whychoose_sec { padding-bottom:3rem }
+    .whychoose_grid > .whychoose_bx h5{        min-height: 5.5rem;}
 
 }
-@media(max-width:767px){
-        .whychoose_grid{grid-template-columns: repeat(2, 1fr);}
-        .visit_desc > p{margin-right:0;}
-        .visit_applybx .visit_text > h3{padding-right: 0rem;}
-}
-@media(max-width:575px){
+@media(max-width:767px) {
     .whychoose_grid { grid-template-columns: repeat(1, 1fr); }
-    .visit_applybx { padding-inline: 2rem; padding-block: 2rem 0; min-height: 100%; text-align:center}
-    .visit_applybx .visit_desc{padding-block:1rem 1.5rem}
-    .visit_applybx > figure { order:4; position:relative;margin-inline: auto;left:0;        width: auto;
-        height: 15.6rem;right:0}
+    .visit_desc > p { margin-right:0; }
+    .visit_applybx .visit_text > h3 { padding-right: 0rem; }
+    .visit_applybx { padding-inline: 2rem; padding-block:2rem 2rem; min-height: 100%; text-align:center }
+    .visit_applybx > figure { display: none; }
+    .visit_applybx .visit_desc { padding-block:1rem 1.5rem }
     .visit_applybx:after { background-repeat: no-repeat; background-size: cover; background-position: center; }
+    .whychoose_grid > .whychoose_bx h5{min-height: auto;}
+ }
 
 
-}
 /* ================= Hostel Facilities Page End==============  */
 /* ================= Transportation Page Start==============  */
 .trans_ovr{padding-block:12rem 0;}
@@ -1448,6 +1446,33 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .tab_drawer_heading{display:none;margin:0;}
 .tab_drawer_heading.d_active{background-color:var(--color-cf);}
 .abut_committe_lft::after{content:"";z-index:9;background:linear-gradient(to right,var(--color-fa) 0%,var(--color-fa) 70%,var(--color-cf) 70%,var(--color-cf) 100%);width:100%;max-width:100%;height:0.2rem;position:absolute;bottom:0;left:0;right:0;}
+.custom-tabs-1 .tab_drawer_heading { display: none; }
+@media(max-width:1536px){
+    .abu_committ_mainsec { padding-block: 6rem 5rem; }
+    .abut_committe_grid { grid-template-columns: 30% auto; gap: 4.3rem; }
+    .abut_committe_lft { padding: 0.9rem 1rem 3.2rem 4rem; }
+
+}
+
+/* Desktop: drawer headings hide */
+
+@media (max-width: 991px) {
+    .abu_committ_mainsec { padding-block: 3rem; }
+    .custom-tabs-1 .abut_committe_lft { display: none; }
+    .custom-tabs-1.abut_committe_grid { display: block; }
+    .custom-tabs-1 .tab_drawer_heading { display: block; position: relative; margin: 0; padding: 1.6rem 3rem; cursor: pointer; font: var(--font-18); }
+    .custom-tabs-1 .tab_drawer_heading::after { content: "+"; font: var(--font-24); font-weight: 200; line-height: 1; position: absolute; top: 50%; left: 0.5rem; transform: translateY(-50%); }
+    .custom-tabs-1 .tab_drawer_heading.d_active::after { content: "\2212"; }
+    .custom-tabs-1 .tab_drawer_heading.d_active { background: #e9e9e9; }
+    .custom-tabs-1 .home_tab_content .abu_commitbbx > h4 { display: none; }
+    .custom-tabs-1 .tab_contbx { margin-bottom: 1rem; border-bottom: 1px dashed var(--color-d5); }
+    .custom-tabs-1 .tab_contbx.d_active { background-color: var(--color-white); border-bottom: .1rem solid #0000; border-radius: 1rem; }
+    .custom-tabs-1 .tab_contbx .abu_commitbbx { padding: 1.6rem 3rem; }
+    .international-admissions .abu_commitbbx figure:not(:has(img)),.course-eligibility-fee .abu_commitbbx figure:not(:has(img)) { margin-block: 0rem; }
+    .international-admissions .abu_commitbbx figure { margin-block:0rem 3rem; }
+
+ }
+
 
 /* Mobile: tab list becomes an accordion */
 
@@ -3192,8 +3217,9 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .admis_over .jnu_title_header { margin-bottom: 8rem; }
 .admis_procss { padding-block: 12rem; }
 .admi_probx { position: relative; padding-left: 6.8rem; }
-.admi_probx::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #545454; opacity: 0.24; }
+.admi_probx::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.5rem; background: #545454; opacity: 0.24; }
 .admi_probx .step { position: relative; padding-bottom: 8rem; }
+.admis_step {position: relative;}
 .admis_step  h4 { color: var(--color-06); font: var(--font-48); letter-spacing: -0.48px; font-weight: 500; margin: 0 0 3rem 0; padding: 0 0 3rem 0; border-bottom: 2px dashed var(--color-d5); line-height: 1.1; }
 .admis_step .circle { position: absolute; left: -9.4rem; top: 5.2rem; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--color-white); border: 1rem solid var(--color-06); z-index: 2; }
 .admis_step:not(:last-child) { margin-bottom: 6.5rem; padding-bottom: 6.5rem; }
@@ -3222,8 +3248,23 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .admis_step .circle { width: 4.5rem; height: 4.5rem; top: 3.2rem; left: -8.8rem; }
     .admis_step:not(:last-child) { margin-bottom: 4.5rem; padding-bottom: 4.5rem; }
     .admis_procss { padding-block: 6.5rem; }
-
 }
+@media(max-width:991px){
+    .admis_step:not(:last-child) { margin-bottom: 2.5rem; padding-bottom: 2.5rem; }
+    .admis_step h5 { margin-bottom: 1.4rem; }
+    .admis_step h4 { margin: 0 0 2rem; padding: 0 0 2rem; }
+    .admis_over { padding-block: 3rem 0; }
+    .admis_procss { padding-block: 3rem; }
+    .admis_over .jnu_title_header { margin-bottom: 2rem; }
+    }
+
+
+@media(max-width:767px) {
+    .admi_probx { padding-left: 4.8rem; }
+    .admi_probx:before { left: 1rem; }
+    .admis_step .circle { left: -5.1rem; width: 3rem; height: 3rem; border: 0.7rem solid var(--color-06); }
+ }
+
 
 
 /* load More button common End*/
@@ -3491,15 +3532,55 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .career_path_grid .inno_incubx.incol_join .custm_bullets li{margin-top: 0;}
 .career_path_grid.inno_incu_grid .inno_incubx h4{min-height: auto;}
 
-@media(max-width:1536px){
-    .career_pathwaymain{padding-block:6rem;}
-    .career_pathwaymain .container{max-width:min(934px,68.3748vw);}
-    .career_pathwaymain .jnu_title_header{margin-bottom:2.5rem;}
-    .patent_publi_main{padding-block:6rem;}
-}
-@media(max-width:991px){
-    .patent_publi_main{padding-block:3rem;}
-}
+@media(max-width:1536px) {
+    .career_pathwaymain { padding-block:6rem; }
+    .career_pathwaymain .container { max-width:min(934px,68.3748vw); }
+    .career_pathwaymain .jnu_title_header { margin-bottom:2.5rem; }
+    .patent_publi_main { padding-block:6rem; }
+    .scholar_aid_main { padding-block: 7rem; }
+    .scholar_aid_main .font42 { margin-bottom: 3rem; }
+    .scholar_merit { padding-block: 0 6rem; }
+    .schol_meri_rgt { align-items: start; }
+    .scho_fin_lft { padding-inline: 4.5rem 0; }
+    .schol_easybx { padding-block: 6rem 7rem; }
+    .scholneed_assit { margin-bottom: 6rem;gap: 2rem; }
+ }
+
+
+@media(max-width:991px) {
+    .patent_publi_main { padding-block:3rem; }
+    .scholar_aid_main { padding-block: 3rem; }
+    .scholar_aid_main .font42 { margin-bottom: 2rem; }
+    .scholar_overfullimg figure { margin-block: 2.4rem 0; position: relative; }
+    .scholar_merit .jnu_title_header .font21 { margin-bottom: 1.5rem; }
+    .scholar_meriover .schol_meritop { padding: 2rem 2.5rem; }
+    .schol_finac_grid { grid-template-columns: 1fr; }
+    .scho_fin_lft { padding-inline:0; max-width: 100%; order:2 }
+    .schol_financial_main .container-lg .container { padding-inline: 0; }
+    .schol_easybx .jnu_title_header { margin-bottom: 1.6rem; }
+    .schol_meritop .custom_lists { gap: 0 3rem; }
+    .schol_meri_rgt { grid-template-columns: 1fr; gap: 3rem; }
+    .scho_rgtbx .custom_lists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+    .scholar_merit { padding-block: 0 3rem; }
+    .schol_easybx { padding-block: 3rem 3rem; }
+    .scholneed_assit { grid-template-columns: 2fr; gap: 2rem; margin-bottom: 3rem; text-align: center; }
+    .scholneed_assit { grid-template-columns: 2fr; gap: 2rem; padding: 2rem; }
+    .scholneed_assit > figure { order: 2; display:none }
+    .scholneed_assit .apply_cnt h4 { max-width: 100%; }
+    .scholneed_assit ul li { margin-inline: auto; }
+ }
+@media(max-width:757px) {
+    .schol_easybx ul { grid-template-columns: 1fr; gap: 1rem; }
+    .scho_rgtbx .custom_lists { grid-template-columns: 1fr; }
+    .schol_meritop .custom_lists { grid-template-columns: 1fr 1fr; gap:0 2rem ; }
+    .schol_easybx ul > li { padding: 1.3rem 1.5rem; }
+    .schol_meritop h5, .schol_meri_rgt .scho_rgtbx h5 { margin-bottom: 1.5rem; }
+    .scholar_meriover .schol_meritop{padding:  1.4rem;}
+ }
+@media(max-width:575px) {
+    .schol_meritop .custom_lists { grid-template-columns: 1fr ; }
+ }
+
 /* Scholarships & Financial Aid  End*/
 
 
@@ -3575,15 +3656,31 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .campus_part h3{color:#fff;font:var(--font-24);margin-bottom:3rem;font-weight:300;}
 .campus_part p{color:#fff;}
 .campus_part2 h3{font:var(--font-24);margin-bottom:3rem;font-weight:300;}
-.get_direction1{display:flex;align-items:center;justify-content:space-between;}
+.get_direction1{display:flex;align-items:center;justify-content:space-between;margin-top: 2rem;}
 .campus-view .campus_img{width:60px;height:60px;border-radius:100%;padding:1rem 1rem;line-height:1;margin:3rem auto 1rem;background-color:#fee601;text-align:center;}
 .lateral-1.bg_remove{padding-block:0 12rem;}
-.get_direction1 .get_ancher{width:16.2rem;height:5.3rem;font:var(--font-18);border:1px solid var(--color-ff);cursor:pointer;background:linear-gradient(to right,var(--color-cf) 50%,var(--color-ff) 50%);color:#000;background-position:100% 100%;background-size:200% 100%;margin-top:1rem;transition:all .35s;text-align:center;padding:1rem 1rem;}
+.get_direction1 .get_ancher{width:16.2rem;height:5.3rem;font:var(--font-18);border:1px solid var(--color-ff);cursor:pointer;background:linear-gradient(to right,var(--color-cf) 50%,var(--color-ff) 50%);
+    color:#000;background-position:100% 100%;background-size:200% 100%;margin-top:1rem;transition:all .35s;text-align:center;padding:1rem 1rem;display:flex;align-items:center;justify-content:center;}
 .jnu_title_header p{font:var(--font-18);font-family:var(--stack);color:var(--color-black);font-weight:200;line-height:1.7;margin-top:2rem;}
 .cont-form input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;}
 .research_policy img{max-width:1.5rem;}
 .research_policy a{display:flex;align-items:center;gap:0 1rem;}
-.research_policy{text-align:center;display:flex;justify-content:center;margin-top:5rem;}
+.research_policy { text-align:center; display:flex; justify-content:center; margin-top:5rem; }
+
+@media(max-width:1536px) {
+    .lateral-1.bg_remove { padding-block: 0 7rem; }
+ }
+@media(max-width:991px) {
+    .cont-form.campus_visit { margin-right: 0; padding: 2.6rem; }
+    .campus_part2 h3 { margin-bottom: 1rem; }
+    .campus-view .campus_img { width: 4rem; height: 4rem; margin: 1rem auto 1rem; }
+    .lateral-1.bg_remove { padding-block: 0 3rem; }
+    .lateral-1.bg_remove .col-md-7,.lateral-1.bg_remove .col-md-5 { flex: none; width: 100%; }
+    .benifit h4 { margin-bottom: 2.5rem; }
+    .campus_visit_box .eligible-lateral.campus_v .campus_part { padding: 2.5rem; }
+    .campus_part h3 { margin-bottom: 1rem; }
+    .campus_visit_box .eligible-lateral.campus_v .campus_part2 { padding: 2.5rem; }
+ }
 
 /* book campus visit css ends here */
 .caree_path:first-child{padding: 0;}
@@ -3604,6 +3701,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .tab_contbx .custm_bullets.grid_2 {display: grid;grid-template-columns: repeat(2,1fr);gap: 0;margin-block: 3rem;}
 .tab_contbx .custm_bullets.grid_2>li{margin-block: 0 2.5rem;}
 
+
 @media(max-width:1536px){
     .caree_path .jnu_title_header p{margin-bottom: 2rem;}
     .caree_path .inno_incubx h4{margin-bottom:1.5rem;}
@@ -3611,7 +3709,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .caree_path .inno_incubx ul:has(+*){margin-bottom: 2rem;}
     .caree_path .inno_incubx p:last-of-type:has( + *){margin-bottom: 2rem;}
 }
-
+@media(max-width:991px) {
+    .abut_committe_rgt h2 { margin-bottom: 1rem; }
+    .abut_committe_rgt h3 { margin-bottom: 1rem; }
+    
+ }
 
 /* book campus visit css ends here */
 .abu_committ_mainsec.hero_bg_pattern .jnu_title_header{display:none;}
@@ -3650,6 +3752,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .trans_bus { margin-block: 3rem; }
     .transport_sec { padding-block: 0 3rem; }
     .public_transport h3{font:var(--font-21);margin-bottom:2rem;}
+    
  }
 @media(max-width:575px){
     .transgps_grid { grid-template-columns: 1fr; }
