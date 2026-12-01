@@ -26,6 +26,7 @@ import { initSOCSSLibraryFacilitiesSwiper } from "@/lib/cms/initSOCSSLibraryFaci
 import { initSOCSSIndustryTieSwiper } from "@/lib/cms/initSOCSSIndustryTieSwiper";
 import { InitSchoolBannerSwiper } from "@/lib/cms/initSchoolBannerSwiper";
 import { initHomewhychooseSwiper } from "@/lib/cms/initHomewhychooseSwiper";
+import { initSchoolPlacementSwiper } from "@/lib/cms/initSchoolPlacementSwiper";
 
 function waitForLayout() {
   return new Promise<void>((resolve) => {
@@ -82,6 +83,14 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
 
       if (root.querySelector(".auditoriumSwiper:not([data-swiper-init])")) {
         const cleanup = await InitAuditoriumSwiper(root);
+        if (cancelled) {
+          cleanup();
+          return;
+        }
+        cleanupFns.push(cleanup);
+      }
+        if (root.querySelector(".school_placement_swiper:not([data-swiper-init])")) {
+        const cleanup = await initSchoolPlacementSwiper(root);
         if (cancelled) {
           cleanup();
           return;

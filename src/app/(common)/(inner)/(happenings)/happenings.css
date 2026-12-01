@@ -21,6 +21,20 @@
 .gallery_next { cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; border: 1px solid #fff; }
 .gallery_prev:hover,
 .gallery_next:hover { background: var(--color-cf); border: 1px solid var(--color-cf); color: #fff; }
+@media(max-width:1536px) {
+ .gallery_sec { padding-block:5rem 6rem; }
+.gallery_box { width: 26.9rem; height: 21rem; }
+.faculty_filter { padding-bottom: 0; }
+.gallery_overlay { bottom: 1.5rem; left: 1.4rem; }
+ }
+ @media(max-width:991px){
+ .gallery_sec { padding-block:3rem; }
+ .gallery_box { width: 100%; height: 21rem; }
+ .gallery_listing{padding-top:3rem}
+ .faculty_filter select{    height: 3.8rem;    padding-inline: 1.3rem 3rem;}
+ }
+
+
 /* Galler End here */
 /* News & Events Start Here */
 .news_event_sec {/* padding-top: 5.6rem;*/ position: relative; }

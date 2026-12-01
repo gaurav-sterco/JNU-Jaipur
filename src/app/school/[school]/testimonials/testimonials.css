@@ -40,7 +40,6 @@
 @media (max-width: 991px){
   .school_testimonials_cards{grid-template-columns:repeat(2,1fr);gap: 5rem 2rem;padding-top: 5rem;}
   .school_testimonials_grid{padding-block: 3rem;}
-  .school_testimonial_quote_card .school_testimonial_message{}
 }
 @media (max-width: 900px) {
  .school_testimonials_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
