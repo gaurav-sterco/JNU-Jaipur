@@ -127,7 +127,7 @@
 
     .placement_logo_pagination .swiper-pagination-bullet {background-color:rgb(35 31 32 / 20%) !important;width:.5rem !important;height:.5rem !important;}
     .placement_logo_pagination .swiper-pagination-bullet.swiper-pagination-bullet-active { background-color: var(--color-f9) !important; }
-    .alumni_slider_section .swiper-slide .alumni_img img { max-height: 24rem; }
+    .alumni_slider_section .swiper-slide .alumni_img img { max-height: 100%; }
     .placement_section { padding-block: 3rem 0; }
     .placement_wrapper { padding-block:3.2rem 0; }
     .placement_header_right { padding-top: 2rem; }
