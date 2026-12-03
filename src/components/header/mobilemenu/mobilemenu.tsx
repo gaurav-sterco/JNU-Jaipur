@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import Link from "next/link";
+import apiFetch from "@/lib/api";
 import "./mobilemenu.css";
 
 interface MobileMenuProps {
@@ -15,44 +16,97 @@ type TabKey = "courses" | "admissions" | "contact";
 interface LinkItem {
   title: string;
   url: string;
+  newTab?: boolean;
 }
 
+interface NavItem extends LinkItem {
+  children: LinkItem[];
+}
 
-// Main Navigation
-const mainMenus: LinkItem[] = [
-  { title: "About Us", url: "#" },
-  { title: "Academics",url: "#"  },
-  { title: "Research & Innovation", url: "#"  },
-  { title: "Admissions", url: "#"  },
-  { title: "Campus Life", url: "#"  },
-  { title: "Placements", url: "#"  },
-];
+// ---- API types ----
+interface ApiLink {
+  title: string;
+  slug: string;
+  overwrite_url: string | null;
+  target_blank: number | string;
+  children?: ApiLink[];
+}
 
-// Other Navigation Links
-const bottomLinks: LinkItem[] = [
-  { title: "Study @ JNU", url: "#" },
-  { title: "ERP Login", url: "#" },
-  { title: "Public - Self Disclosure", url: "#" },
-  { title: "Policies", url: "#" },
-  { title: "Careers", url: "#" },
-  { title: "Contact Us", url: "#" },
-  { title: "Downloads", url: "#" },
-];
+const buildUrl = (i: ApiLink) => {
+  const path = i.overwrite_url || i.slug;
+  return /^https?:\/\//.test(path) ? path : `/${path}`;
+};
 
+const toLink = (i: ApiLink): LinkItem => ({
+  title: i.title,
+  url: buildUrl(i),
+  newTab: Number(i.target_blank) === 1,
+});
+
+const linkProps = (item: LinkItem) =>
+  item.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
   // null = main navigation is shown
   const [activeTab, setActiveTab] = useState<TabKey | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
+  // api data
+  const [mainMenus, setMainMenus] = useState<NavItem[] | null>(null);
+  const [bottomLinks, setBottomLinks] = useState<LinkItem[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  // which main menu's children are expanded
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
   const closeMenu = useCallback(() => {
     setMobilemenu(false);
   }, [setMobilemenu]);
 
-  
+  // Fetch header + sidebar only when the menu is opened, and only once
+  useEffect(() => {
+    if (!isMobilemenu || (mainMenus && bottomLinks)) return;
+
+    const controller = new AbortController();
+    setLoading(true);
+    setError(false);
+
+    Promise.all([
+      apiFetch(`header`, { signal: controller.signal }),
+      apiFetch(`sidebar`, { signal: controller.signal }),
+    ])
+      .then(([{ data: h }, { data: s }]) => {
+        const header: ApiLink[] = h?.header ?? [];
+        const sidebar: ApiLink[] = s?.sidebar ?? [];
+
+        setMainMenus(
+          header.map((i) => ({
+            ...toLink(i),
+            children: (i.children ?? []).map(toLink),
+          }))
+        );
+
+        // bottom links: only items that have no children
+        setBottomLinks(
+          sidebar.filter((i) => !i.children?.length).map(toLink)
+        );
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") setError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [isMobilemenu, mainMenus, bottomLinks]);
 
   useEffect(() => {
-    if (!isMobilemenu) setActiveTab(null);
+    if (!isMobilemenu) {
+      setActiveTab(null);
+      setOpenMenu(null);
+    }
   }, [isMobilemenu]);
 
   // Close on Escape
@@ -84,6 +138,11 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
     else el.setAttribute("inert", "");
   }, [isMobilemenu]);
 
+  const handleRetry = () => {
+    setMainMenus(null);
+    setBottomLinks(null);
+  };
+
   return (
     <div
       ref={rootRef}
@@ -104,38 +163,103 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
       )}
 
       <div
-        className={`mobile_menu_content ${
+        className={`mobile_menu_content ${isMobilemenu ? "active" : ""} ${
           activeTab ? `${activeTab}_active` : ""
         }`}
       >
         {/* Main Navigation */}
         {activeTab === null && (
           <div className="mobile_main_navigation">
-            <ul className="mobile_main_links">
-              {mainMenus.map((item) => (
-                <li key={item.title}>
-                  <Link href={item.url} onClick={closeMenu}>
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {loading && <p className="mobile_menu_status">Loading...</p>}
 
-            <ul className="mobile_other_links">
-              {bottomLinks.map((item) => (
-                <li key={item.title}>
-                  <Link href={item.url} onClick={closeMenu}>
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {error && (
+              <p className="mobile_menu_status">
+                Something went wrong.{" "}
+                <button type="button" onClick={handleRetry}>
+                  Retry
+                </button>
+              </p>
+            )}
+
+            {!loading && !error && (
+              <>
+                <ul className="mobile_main_links">
+                  {(mainMenus ?? []).map((item) => {
+                    const hasChildren = item.children.length > 0;
+                    const isOpen = openMenu === item.url;
+
+                    return (
+                      <li
+                        key={item.url}
+                        className={
+                          hasChildren
+                            ? `has_children ${isOpen ? "open" : ""}`
+                            : undefined
+                        }
+                      >
+                        <Link
+                          href={item.url}
+                          onClick={closeMenu}
+                          {...linkProps(item)}
+                        >
+                          {item.title}
+                        </Link>
+
+                        {/* arrow button only toggles the submenu */}
+                        {hasChildren && (
+                          <button
+                            type="button"
+                            className="submenu_toggle"
+                            aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.title}`}
+                            aria-expanded={isOpen}
+                            onClick={() =>
+                              setOpenMenu((prev) =>
+                                prev === item.url ? null : item.url
+                              )
+                            }
+                          >
+                            <span className="arrow" aria-hidden="true" />
+                          </button>
+                        )}
+
+                        {hasChildren && isOpen && (
+                          <ul className="mobile_submenu">
+                            {item.children.map((child) => (
+                              <li key={child.url}>
+                                <Link
+                                  href={child.url}
+                                  onClick={closeMenu}
+                                  {...linkProps(child)}
+                                >
+                                  {child.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <ul className="mobile_other_links">
+                  {(bottomLinks ?? []).map((item) => (
+                    <li key={item.url}>
+                      <Link
+                        href={item.url}
+                        onClick={closeMenu}
+                        {...linkProps(item)}
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         )}
-
       </div>
-
-      
     </div>
   );
 };
