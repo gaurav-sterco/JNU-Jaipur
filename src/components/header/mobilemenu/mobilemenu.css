@@ -1,7 +1,7 @@
 /* Main Sidebar */
 
 /* Bottom Fixed Tabs */
-.mobile_bottom_tabs { display: grid; grid-template-columns: repeat(3, 1fr); background-color: var(--color-cf); }
+.mobile_bottom_tabs { display: grid; grid-template-columns: repeat(3, 1fr); background-color: var(--color-cf); position: fixed; z-index: 1092; bottom: 0; width: 100%;}
 .mobile_bottom_tabs button { border-top: .2rem solid var(--color-f7); color: var(--color-f5); font: var(--font-14); padding-block: 1rem 1.2rem; height: 100%; }
 .mobile_bottom_tabs button:last-child { border-right: 0; }
 .mobile_bottom_tabs button.active { background: var(--color-white); color: var(--color-cf); border: transparent; }
@@ -28,20 +28,21 @@
 .mobile_menu_section ul li { border-bottom: 0.1rem dashed #ddd; }
 .mobile_menu_section ul li:last-child { border-bottom: 0; }
 /* Course tab */
-.mobile_menu_content { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
-.mobile_menu_content.courses_active .courses-program-offered { padding-block: 3.3rem 2.3rem; padding-inline: 1.7rem; border-bottom: 0.1rem solid #C2C2C2; }
-.mobile_menu_content.courses_active .courses-program-offered ul li:last-child { padding-bottom: 0; margin-bottom: 0; }
-.mobile_menu_content.courses_active .courses-browse-by-school { padding-block:2rem 2.6rem; padding-inline: 1.7rem; }
-.mobile_menu_content.courses_active .mobile_menu_section h4 { text-align: left; }
-.mobile_menu_content.courses_active ul li { font: var(--font-14); padding-block: 0 1.6rem; margin-bottom: 1.7rem; position: relative; font-weight: var(--fw-300); }
-.mobile_menu_content.courses_active ul li:after { content: ""; background-image: url(/images/icons/nav-arrow-next.svg); background-repeat: no-repeat; background-size: contain; width: 1.7rem; height: 1.2rem; display: inline-block; filter: brightness(0); right: 0; position: absolute; }
-.mobile_menu_content.courses_active ul li a:hover { color: var(--color-cf); }
+.mobile_menu_content { flex: 1; width: 100%; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; z-index: 1091; background: var(--color-f5); height: 100vh; position: fixed; top: 100vh; opacity: 0; visibility: hidden; transition:all 0.3s ease-in-out; }
+.mobile_menu_content.active{top:0; opacity: 1; visibility: visible;}
+.mobile_menu_content.courses .courses-program-offered { padding-block: 3.3rem 2.3rem; padding-inline: 1.7rem; border-bottom: 0.1rem solid #C2C2C2; }
+.mobile_menu_content.courses .courses-program-offered ul li:last-child { padding-bottom: 0; margin-bottom: 0; }
+.mobile_menu_content.courses .courses-browse-by-school { padding-block:2rem 2.6rem; padding-inline: 1.7rem; }
+.mobile_menu_content.courses .mobile_menu_section h4 { text-align: left; }
+.mobile_menu_content.courses ul li { font: var(--font-14); padding-block: 0 1.6rem; margin-bottom: 1.7rem; position: relative; font-weight: var(--fw-300); }
+.mobile_menu_content.courses ul li:after { content: ""; background-image: url(/images/icons/nav-arrow-next.svg); background-repeat: no-repeat; background-size: contain; width: 1.7rem; height: 1.2rem; display: inline-block; filter: brightness(0); right: 0; position: absolute; }
+.mobile_menu_content.courses ul li a:hover { color: var(--color-cf); }
 /* Admission tab */
-.mobile_menu_content.admissions_active h3 { font: var(--font-34); letter-spacing: -1.36; text-align: center; color: var(--color-cf); line-height: 1.17; margin-bottom: 4.2rem; }
-.mobile_menu_content.admissions_active .admissions-admission-open-26 { padding-inline: 1.2rem; padding-block: 4.2rem 5.3rem; }
-.mobile_menu_content.admissions_active .mobile_menu_section h4 { margin-bottom: 0.8rem; }
-.mobile_menu_content.admissions_active ul { padding-inline: 1.2rem; }
-.mobile_menu_content.admissions_active ul li { font: var(--font-16); margin-bottom: 2rem; padding-block: 0 2.2rem; text-align: center; }
+.mobile_menu_content.admissions h3 { font: var(--font-34); letter-spacing: -1.36; text-align: center; color: var(--color-cf); line-height: 1.17; margin-bottom: 4.2rem; }
+.mobile_menu_content.admissions .admissions-admission-open-26 { padding-inline: 1.2rem; padding-block: 4.2rem 5.3rem; }
+.mobile_menu_content.admissions .mobile_menu_section h4 { margin-bottom: 0.8rem; }
+.mobile_menu_content.admissions ul { padding-inline: 1.2rem; }
+.mobile_menu_content.admissions ul li { font: var(--font-16); margin-bottom: 2rem; padding-block: 0 2.2rem; text-align: center; }
 .mobile_admis_btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.6rem; }
 .mobile_admis_btns .admi_brochure_btn { font: var(--font-12); color: var(--color-black); border: 1px solid var(--color-cf); z-index: 1; align-items: center; text-align: center; gap: 1.4rem; padding: .7rem 1.3rem; line-height: 1; display: flex; position: relative; overflow: hidden; }
 .mobile_admis_btns .admi_brochure_btn img { max-width: 0.9rem; }
@@ -53,7 +54,7 @@
 .mobile_admis_btns .admi_applynow:hover:before { transform: translateX(0); 
 }
 /* Contact tab */
-.mobile_menu_content.contact_active { padding-block: 4.7rem; padding-inline: 2.6rem; }
+.mobile_menu_content.contact { padding-block: 4.7rem; padding-inline: 2.6rem; }
 .mobile_menu_section .mobile_contact_list li { text-align: center; font: var(--font-16); line-height: 1.87; padding-block: 2.4rem; padding-inline: 1.6rem; color: var(--color-23); }
 .mobile_menu_section .mobile_contact_list li img { width: 3.2rem; height: 3.2rem; margin-bottom: 1.6rem; margin-inline: auto; }
 .mobile_menu_content::-webkit-scrollbar { display: none; }
