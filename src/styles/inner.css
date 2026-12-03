@@ -3505,7 +3505,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
     .sch_ab_highlight .sch_high_grid { padding-bottom: 9rem; }
     .sch_dir_msg_grid { z-index: 9; grid-template-columns: 36rem auto; align-items: center; gap: 5rem; padding-right: 0; display: grid; position: relative; }
     .sch_direct_msg:after{ max-width: 40rem;}
-    .sch_direct_msg{padding-top: 7.5rem;}
+    .sch_direct_msg{padding-top: 7.5rem;padding-bottom: 5rem;}
     .sch_dir_msg_grid figure:before{width: 7.4rem; height: 5.6rem;}
     .sch_dir_msg_author { padding-top: 2rem; }
     .inno_incu_grid_bx_left { padding-right: 3rem;}
@@ -4215,6 +4215,34 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .scss_vis_mis .custom_lists li { font: var(--font-16); font-weight: var(--fw-300); }
 .scss_vis_mis .custom_lists { max-width: 41.7rem; }
 .sbmtp_sec.scss_achimvnt { padding-block:12rem 13.1rem; }
+@media (max-width:1536px){
+    .scs_sch_about .scss_abt_grid { grid-template-columns: 49.85% auto; }
+    .scss_abt_grid .scss_abt_rgt { max-width: 100%; padding-left: 4.5rem; }
+    .scs_sch_about .scss_abt_grid_two .scss_abt_lftcon { max-width: 100%; margin-left: auto; margin-right: 0rem; }
+    .scss_vis_mis { margin-block: 6rem; padding-top: 7rem; }
+
+}
+@media (max-width:1366px){
+    .sbmhead_sec .health_btom_grid { grid-template-columns: 38rem auto; }
+    .scss_achimvnt .sbmtp_grid > .sbmtp_item { padding-inline: 2.3rem; }
+    .scss_vis_mis .sbm_misgrid .sbm_vision { padding: 3.6rem 7rem 6.6rem 8.3rem; 
+}
+ }
+@media (max-width:991px) {
+    .scs_sch_about .scss_abt_grid { grid-template-columns: 1fr; }
+    .scss_abt_grid .scss_abt_rgt { padding: 0; }
+    .scs_sch_about .scss_abt_grid_two { grid-template-columns: 1fr; }
+    .scs_sch_about .scss_abt_grid_two .scss_abt_t_lft { order: 2; }
+    .scss_vimi_about .scss_vis_mis { margin-block: 3rem; padding-top: 0rem; }
+    .scss_vimi_about .scss_vis_mis .sbm_misgrid { grid-template-columns: 1fr; }
+    .scss_vis_mis .sbm_misgrid .sbm_vision { padding: 3.6rem 7rem 5.2rem 4.3rem; }
+    .sbmhead_sec .health_btom_grid { grid-template-columns: 1fr; }
+   
+ }
+
+@media (max-width:767px) {
+    
+ }
 
 /* SCSS About page css start*/
 /* language about us css starts here */
@@ -4299,6 +4327,46 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .socss_indus_logo figure { height: 100%; width: 100%; margin-bottom: 0.62rem; }
 .socss_indus_logo p { font: var(--font-14); font-weight: var(--fw-300); }
 
+@media (max-width:1536px) {
+    .socss_faci_ovr { padding-block: 6rem 8.4rem; }
+    .socss_faci_ovr .jnu_title_header { margin-bottom: 5rem; }
+    .socss_labtitle h5 { padding-inline: 3rem; }
+    .socss_lib_title .jnu_title_header { padding-block: 5rem 5rem; }
+    .socss_pds_wrap { margin-block: 5rem; padding-top: 5rem; }
+    .socss_indus_bx { margin-bottom: 8.2rem; padding-block: 4.6rem 7.2rem; }
+    .socss_lab_facigrid { gap: 3.4rem 2.7rem; }
+
+ }
+@media (max-width:991px) {
+    .socss_faci_ovr { padding-block:3rem; }
+    .socss_faci_ovr .jnu_title_header { margin-bottom: 3rem; }
+    .socss_labtitle h5 { padding-inline: 0rem; }
+    .socss_sub_elab { padding-block: 3.6rem 1.2rem; }
+    .socss_libr_faci .socss_lib_title:after { height: 68rem; }
+    .socss_pds_row { gap: 11rem; }
+    .socss_indus_logo figure { max-height: 100%; max-width: 20rem; margin-inline: auto; }
+    .socss_indus_bx { margin-bottom: 3.2rem; padding-block: 3rem 3.2rem; }
+    .socss_lib_title .jnu_title_header { padding-block: 3rem; }
+    .socss_lab_facigrid { gap: 2rem 1.5rem; }
+    .socss_labtitle { padding-block: 1.2rem 0; }
+    .socss_pds_wrap { margin-block: 3rem; padding-top: 3rem; }
+ }
+@media (max-width:767px) {
+    .socss_lab_facigrid { grid-template-columns: 1fr 1fr; }
+    .socss_sub_elab { padding-block: 2.2rem 1.2rem; }
+    .socss_library_facili .elibrary_logo figure { height: 6rem; }
+    .socss_libr_faci .socss_lib_title:after { max-height: 30rem; }
+    .socss_pds_row { grid-template-columns: 1fr; gap:3rem; }
+    .socss_indus_bx { padding: 1.5rem; }
+    .socss_indus_bx .jnu_title_header{padding-bottom: 2rem;}
+
+ }
+@media (max-width:575px) {
+    .socss_lab_facigrid { grid-template-columns: 1fr; }
+    .pds_content{grid-template-columns: 1fr;}
+    .pds_content .pds_logo{margin-inline: auto;}
+ }
+
 /* Socss  Page Facilities Css End */
 
 
@@ -4312,11 +4380,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 
 }
 @media(max-width:991px) {
-    .health_btom { padding-block: 0 5rem; padding-inline: 3rem; position: relative; }
-    .health_btom .container-fluid { padding-inline: 0; }
+    .health_btom { padding-block: 0 5rem;padding-inline: 0;  position: relative; }
     .health_btom_msg { padding-top: 2rem; }
     .health_btom_grid figure { position: relative; top: 0; order: 2; }
-    .health_btom_msg:after { width: 100%; max-width: 100%; max-height: 40%; top: auto; bottom: 0; }
+    .health_btom_msg:after { width: 100%; max-width: 100%; max-height: 30rem; top: auto; bottom: 0; }
+    .health_btom_grid figure:before { max-width: 4.4rem; margin-bottom: 3.2rem; background-size: contain; top: -1.7rem; }
     .health_btom_content{position: relative;}
     .health_btom_content >img{position: absolute;bottom: -10rem;}
     .health_btom{padding-block: 0 3rem;}
