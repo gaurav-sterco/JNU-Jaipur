@@ -37,9 +37,16 @@
 .school_testimonial_detail_video { display: block; width: 100%; margin-top: 3rem; background: #000; }
 .school_testimonial_detail_image img { display: block; width: 100%; height: auto; }
 .school_testimonial_watch_link { color: var(--color-cf); font: var(--font-14); font-weight: 600; }
+@media (max-width: 1536px) {
+ .school_testimonial_quote_card .school_testimonial_message { max-height: 8rem; }
+ .school_testimonials_cards{gap: 6rem 3rem;}
+ .school_testimonial_quote_card{padding: 5rem 2.4rem 2.8rem 3rem;}
+ }
+
 @media (max-width: 991px){
   .school_testimonials_cards{grid-template-columns:repeat(2,1fr);gap: 5rem 2rem;padding-top: 5rem;}
   .school_testimonials_grid{padding-block: 3rem;}
+   .school_testimonial_quote_card .school_testimonial_message { max-height: 19rem; }
 }
 @media (max-width: 900px) {
  .school_testimonials_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }

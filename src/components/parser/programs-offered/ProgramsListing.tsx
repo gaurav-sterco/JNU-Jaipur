@@ -89,9 +89,9 @@ export default function ProgramsListing({
                 </ul>
                 {item?.specializations && item?.specializations?.length > 0 && (
                   <ul className="specialization_flex">
-                    <li>Specialization Offered:</li>
+                    <li>Specialization Offered : </li>
                     {item.specializations.map((item) => (
-                      <li key={item.id}>{item.name}</li>
+                      <li key={item.id}> {item.name}</li>
                     ))}
                   </ul>
                 )}

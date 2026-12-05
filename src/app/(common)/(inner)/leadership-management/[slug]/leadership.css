@@ -95,12 +95,25 @@
 .testimonials_path:after { content: ""; background: url(/images/school_dean_path.svg) left 0 center; background-color: var(--color-06); width: 28%; height: 100%; position: absolute; top: 0; left: 0; background-size: contain; }
 
 
-@media (max-width:1536px){
-  .testimonials_main{ gap: 8rem;}
+@media (max-width:1536px) {
+  .testimonials_main { gap: 8rem; }
   .testimonials_content_sec .content_16_26,
-  .testimonials_content_sec .content_16_26 p{ line-height: 1.6;}
-  .testimonials_content_sec .author_details{ padding-block: 3rem;}
-  .school_testimonial_quote_card{padding: 3rem 2.4rem 2.8rem 2rem; margin-bottom: 0;}
-  .school_testimonial_quote_card .success_speak_bx_flex{ margin-top: 0;}
-  .school_testimonial_quote_card:before{ left: 2rem; top: -1.3rem;}
-}
+  .testimonials_content_sec .content_16_26 p { line-height: 1.6; }
+  .testimonials_content_sec .author_details { padding-block: 3rem; }
+  .school_testimonial_quote_card { padding: 3rem 2.4rem 2.8rem 2rem; margin-bottom: 0; }
+  .school_testimonial_quote_card .success_speak_bx_flex { margin-top: 0; }
+  .school_testimonial_quote_card:before { left: 2rem; top: -1.3rem; }
+  .testimonials_detail_section { padding-block: 5rem ; }
+  
+ }
+@media (max-width:991px) {
+  .testimonials_detail_section { padding-block: 3rem; }
+  .testimonials_path { padding-top: 3rem; }
+  .testimonials_main { grid-template-columns: 1fr; gap: 3rem; }
+  .testimonials_path:after { width: 100%; height: 28%; position: absolute; top: auto; left: 0; bottom: 0; background-repeat: no-repeat; }
+  .testimonials_main .testimonials_image_sec { order: 2; }
+  .testimonials_detail_section > .container-fluid { padding-inline: 3rem; }
+ }
+@media (max-width:767px) {
+  .testimonials_detail_section > .container-fluid { padding-inline: 1.6rem; }
+ }
