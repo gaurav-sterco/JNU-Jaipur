@@ -197,7 +197,8 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
                             : undefined
                         }
                       >
-                        <Link
+                       <div className="mobil_main_li">
+                         <Link
                           href={item.url}
                           onClick={closeMenu}
                           {...linkProps(item)}
@@ -221,6 +222,7 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
                             <span className="arrow" aria-hidden="true" />
                           </button>
                         )}
+                       </div>
 
                         {hasChildren && isOpen && (
                           <ul className="mobile_submenu">

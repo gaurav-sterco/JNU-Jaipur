@@ -1287,6 +1287,8 @@ to { stroke-dashoffset: 0; }
     .ach_cnt { max-width: 100%; }
     .achie_img_grid_sct figure { max-width: 95%; }
     .solbs_heightlight_section { padding-top: 9rem; }
+    .school-school-of-media-studies-about-soms .health_btom_grid { grid-template-columns: 23.2rem auto; gap: 9rem; padding-right: 0; }
+    .school-school-of-media-studies-about-soms .health_btom_msg { padding-bottom: 0; }
 
 }
 @media (max-width:991px){
@@ -1304,6 +1306,11 @@ to { stroke-dashoffset: 0; }
     .achie_img_grid { padding-block: 3rem; }
     .achie_img_grid_sct { grid-template-columns: 1fr; }
     .achie_img_grid_sct figure { max-width: 100%; }
+    .sms_about { padding-block: 3rem; }
+    .sms_about .health_cont { margin-inline: 0; margin-bottom: 2rem; }
+    .sms_content { margin: 0; padding-bottom: 2.1rem; }
+    .school-school-of-media-studies-about-soms .health_btom_grid{grid-template-columns: 1fr;}
+.school-school-of-media-studies-about-soms .health_btom_grid figure{margin: 0;}
 
 }
 @media (max-width:767px){
