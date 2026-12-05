@@ -4609,6 +4609,46 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .smms_facility .health_cont{margin:0 6rem 8rem;}
 .smms_facility .health_cont1 P{max-width:97%;}
 
+@media (max-width:1536px) {
+    .smms_facility .health_cont { margin: 0 5rem 3rem; }
+    .smms_facility .health_cont1 { padding-bottom: 6rem; }
+    .digital_cont { margin-left: 4rem; margin-right: 0; }
+    .digital2_cont { margin-right: 1rem; }
+    .digital_sec { padding-block: 0 8.3rem; }
+    .radio_sec { padding-top: 6.1rem; }
+    .radio_ttl { margin: 0px auto 2.3rem; }
+    .radio_conts { padding-inline: 5rem; }
+    .technical_sec { padding-block: 6rem; }
+    .technical_grid:not(:nth-child(2n+2)) .technical_conts { margin-left: 3rem; margin-right: 0; }
+    .technical_grid:nth-child(2n) .technical_conts { margin-left: 4.5rem; margin-right: 3rem; }
+    .technical_grid:not(:nth-child(2n+2)) .technical_conts { margin-left: 0; margin-right: 0; }
+    .technical_ttlss { margin: 5rem auto 0; }
+ }
+
+@media (max-width:991px) {
+    .smms_facility .health_cont { margin: 0 0rem 3rem; }
+    .smms_facility .health_cont1 { padding-bottom: 3rem; }
+    .digital_grid,.digital_grid2 { grid-template-columns: 1fr; }
+    .digital_cont { margin: 0; }
+    .digital_grid2  .digital2_cont { order: 2; }
+    .radio_sec { padding-top: 3rem; }
+    .radio_ttl h4 { margin-bottom: 1.5rem; }
+    .technical_grid { grid-template-columns: 1fr; }
+    .technical_grid:nth-child(2n) { margin-block: 3rem; }
+    .technical_grid:nth-child(2n) .technical_conts { margin: 0; order: 2; }
+    .technical_ttlss { margin: 3rem auto 0; max-width: 100%; }
+    .technical_sec { padding-block: 3rem; }    .radio_conts {
+        padding-inline: 2rem;
+    }  .radio_post_list figure figcaption h4{padding-inline: 1rem;    margin-bottom: 2rem;}
+ }
+
+@media (max-width:767px) {
+    .radio_post_grid { grid-template-columns: repeat(1, 1fr); }
+    .radio_conts { padding: 2rem; }
+    .technical_conts h4,.technical_ttlss h4 { margin-bottom: 1.5rem; }
+    .radio_post_list figure figcaption h4{padding-inline: 1rem;    margin-bottom: 1rem;}
+ }
+
 
 .alumni_detail .even_back{margin-top:10rem;}
 
