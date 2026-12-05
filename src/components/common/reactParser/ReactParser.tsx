@@ -211,7 +211,7 @@ export default function ReactParser({ html, searchParams, data, params }: Conten
                 if (domNode.attribs.id === "placment_registration_form") return <PlacementRegistrationForm  />;
                 if (domNode.attribs.id === "recruiter_registration_form") return <RecruiterRegistrationForm  />;
                 if (domNode.attribs.id === "apply_now_form") return <ApplyNowForm  />;
-                if (domNode.attribs.id === "user_register") return <RecaptchaProvider><UserRegistration  /></RecaptchaProvider>;
+                if (domNode.attribs.id === "user_register") return <UserRegistration  />;
                 
             }
         }

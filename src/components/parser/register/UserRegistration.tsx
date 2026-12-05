@@ -2,7 +2,7 @@
 
 import { submitUserRegistrationForm } from "@/actions/submitUserRegistration";
 import { useRecaptcha } from "@/lib/useRecaptcha";
-import { startTransition, useActionState, useRef, useState } from "react"
+import { startTransition, useActionState, useState } from "react"
 
 const initialState = {success:false, message:"", errors:{
     organization_name: [] as string[],
@@ -21,20 +21,20 @@ export default function UserRegistration() {
         e.preventDefault();
         setCaptchaError("");
 
-        if(!ready){
-            setCaptchaError("Captcha is still loading. Please try again in a moment.");
-            return;
-        }
+        // if(!ready){
+        //     setCaptchaError("Captcha is still loading. Please try again in a moment.");
+        //     return;
+        // }
 
         const formData = new FormData(e.currentTarget);
 
-        try{
-            const token = await getToken('register_form');
-            formData.set("recaptchaToken", token);
-        }catch{
-            setCaptchaError("Captcha failed to load. Please refresh and try again.");
-            return;
-        }
+        // try{
+        //     const token = await getToken('register_form');
+        //     formData.set("recaptchaToken", token);
+        // }catch{
+        //     setCaptchaError("Captcha failed to load. Please refresh and try again.");
+        //     return;
+        // }
 
         startTransition(()=>formAction(formData));
         
@@ -93,11 +93,6 @@ export default function UserRegistration() {
         // </form>
 
         <form action={formAction} onSubmit={handleSubmit}>
-            {captchaError  && (
-                <span className="field_error">
-                    {captchaError  || state.errors?.captcha?.[0]}
-                </span>
-            )}
                 <div className="container">
                     <div className="conf_topsec">
                         <div className="comfrm_grid">
@@ -107,6 +102,7 @@ export default function UserRegistration() {
                                         Company/Agency/Organization/Institute Name<sup>*</sup>
                                     </label>
                                     <input type="text" id="organization_name" className="form-control"
+                                        name="organization_name"
                                         placeholder="Company/Agency/Organization/Institute Name" />
                                     {state.errors?.organization_name && <span className="field_error">{state.errors.organization_name[0]}</span>}
                                 </div>
@@ -118,21 +114,25 @@ export default function UserRegistration() {
                                         Organization Working<sup>*</sup>
                                     </label>
                                     <input type="text" id="organizationWorking" className="form-control"
+                                        name="organization_working"
                                         placeholder="Organization Working" />
+                                    {state.errors?.organization_working && <span className="field_error">{state.errors.organization_working[0]}</span>}
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="emailId"> Email ID<sup>*</sup> </label>
-                                    <input type="email" id="emailId" className="form-control" placeholder="Email ID" />
+                                    <input type="email" id="emailId" name="email" className="form-control" placeholder="Email ID" />
+                                    {state.errors?.email && <span className="field_error">{state.errors.email[0]}</span>}
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="mobileNo"> Mobile No<sup>*</sup> </label>
-                                    <input type="tel" id="mobileNo" className="form-control" placeholder="Mobile No" />
+                                    <input type="tel" id="mobileNo" name="mobile" className="form-control" placeholder="Mobile No" />
+                                    {state.errors?.mobile && <span className="field_error">{state.errors.mobile[0]}</span>}
                                 </div>
                             </div>
 
@@ -140,35 +140,37 @@ export default function UserRegistration() {
                                 <div className="form_group">
                                     <label htmlFor="contactPersonName"> Contact Person Name<sup>*</sup> </label>
                                     <input type="text" id="contactPersonName" className="form-control"
+                                        name="contact_person_name"
                                         placeholder="Contact Person Name" />
+                                    {state.errors?.contact_person_name && <span className="field_error">{state.errors.contact_person_name[0]}</span>}
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="gstin"> GSTIN </label>
-                                    <input type="text" id="gstin" className="form-control" placeholder="GSTIN" />
+                                    <input type="text" id="gstin" name="gstin" className="form-control" placeholder="GSTIN" />
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="address"> Address </label>
-                                    <input type="text" id="address" className="form-control" placeholder="Address" />
+                                    <input type="text" id="address" name="address" className="form-control" placeholder="Address" />
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="city"> City </label>
-                                    <input type="text" id="city" className="form-control" placeholder="City" />
+                                    <input type="text" id="city" name="city" className="form-control" placeholder="City" />
                                 </div>
                             </div>
 
                             <div className="comfrm_col">
                                 <div className="form_group">
-                                    <label htmlFor="mobile">Select State</label>
-                                    <select className="form-control">
+                                    <label htmlFor="state">Select State</label>
+                                    <select id="state" name="state" className="form-control">
                                         <option value="0">Select State</option>
                                         <option value="33">Andaman and Nicobar Islands</option>
                                         <option value="20">Andhra Pradesh </option>
@@ -211,7 +213,7 @@ export default function UserRegistration() {
                             <div className="comfrm_col">
                                 <div className="form_group">
                                     <label htmlFor="country"> Country </label>
-                                    <input type="text" id="country" className="form-control" placeholder="Country" />
+                                    <input type="text" id="country" name="country" className="form-control" placeholder="Country" />
                                 </div>
                             </div>
                             
@@ -219,6 +221,11 @@ export default function UserRegistration() {
                         <button type="submit" disabled={!ready || isPending}>
                             {isPending ? "Submitting..." : "Submit"}
                         </button>
+                        {state.message && (
+                            <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "field_error"}>
+                                {state.message}
+                            </p>
+                        )}
                     </div>
                 </div>
             </form>
