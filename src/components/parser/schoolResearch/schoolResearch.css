@@ -26,7 +26,9 @@
 }
 @media(max-width:991px){
     .school_research_section .container{max-width:100%;}
-    .school_research_section .research_header{margin: 0;flex-direction: row;}
+    .school_research_section .research_header_right{justify-content: center;width: 100%;}
+    .school_research_section .research_header .head_title{    max-width: 100%;text-align: center;}
+    .school_research_section .research_header{margin: 0;flex-direction: row;gap: 5rem;}
     .research_grid{margin-top: 3rem;}
     .school_research_section { padding-block: 5rem 0; }
 }

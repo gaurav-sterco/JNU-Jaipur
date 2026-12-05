@@ -30,14 +30,36 @@ export default function ProgramMainData({
   data,
 }: ProgramPropsInterface) {
   const [loading, isDataLoading] = useState(false);
+  const [sidebarfilter, setsidebarfilter] = useState(false);
+
+  const toggleSidebar = () => {
+    setsidebarfilter((prev) => !prev);
+  };
 
   return (
     <>
       <div className="prg_search">
-        <ProgramSearch
-          key={search ?? ""}
-          isDataLoading={isDataLoading}
-        />
+        <ProgramSearch key={search ?? ""} isDataLoading={isDataLoading} />
+        <div
+          className={`progrm_filtersidebar ${sidebarfilter ? "active" : "hide"}`}
+        > {sidebarfilter && (
+        <div className="sidebar_overlay" onClick={toggleSidebar}></div>
+    )}
+
+          <button
+    onClick={toggleSidebar}
+    className={`toggle-btn ${sidebarfilter ? "hide_sidebar" : "show_sidebar"}`}
+    aria-label={sidebarfilter ? "Hide Sidebar" : "Show Sidebar"}
+></button>
+          <aside className="sidebar">
+            <div className="progrem_left">
+              <ProgramsLeftFilter
+                isDataLoading={isDataLoading}
+                hideSchoolFilter={currentSlug === "school"}
+              />
+            </div>
+          </aside>
+        </div>
       </div>
 
       <div className="program_listing_grid">
