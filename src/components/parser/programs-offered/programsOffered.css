@@ -196,7 +196,7 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     .program_listing_grid { grid-template-columns: 1fr; }
     .program_listing_grid .progrem_left { display: none; }
     .program_section .prg_grid { display: none; }
-    .progrm_filtersidebar { position: relative; text-align: end;display: block; }
+    .progrm_filtersidebar { position: relative; text-align: end;display: block; padding-right: 0.5rem;}
     .sidebar { text-align: left; }
     .progrm_filtersidebar .sidebar { width: 28rem; min-width: 28rem; flex-shrink: 0; overflow: hidden; white-space: nowrap; position: absolute; top: 100%; z-index: 9; opacity: 1; visibility: visible; transition: width 0.3s ease,
                         min-width 0.3s ease,
