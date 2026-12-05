@@ -104,8 +104,7 @@
 
 .programs-bachelor-of-arts .prgm_overview_bx li:nth-child(3) h3 sup { top: -1rem; }
 table { display: block !important; width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
-table th,
-table td { white-space: nowrap; }
+
 
 @media(max-width:1536px){
     .program_section{padding-block:6.7rem;}
@@ -158,14 +157,16 @@ table td { white-space: nowrap; }
     #teaching > p { margin-bottom: 3rem; }
     #pso .apply_admission_grid .apply_now { margin-block: .2rem .4rem; }
     .elgibility_grid .eligibility_left h5{font: var(--font-38);}
+    
+    .program_overview_grid{display: flex;gap: 0;}
+    .program_over_left{width: 26%;padding-right: 1rem;}
+    .program_over_right{width: 80%;padding-left: 5%;}
+    .program_nav li:has(a.active):before{font: var(--font-12);padding-top: 0.5rem;}
  }
 @media(max-width:1366px) {
     .apply_admission_grid { grid-template-columns: auto 30% ; overflow: hidden;padding: 2rem; }
     .apply_admission_grid figure{display: none;}
     .apply_admission_grid .apply_cnt ul { flex-wrap: wrap; }
-    .program_overview_grid{display: flex;gap: 0;}
-    .program_over_left{width: 26%;padding-right: 1rem;}
-    .program_over_right{width: 80%;padding-left: 5%;}
     .elgibility_grid { gap: 4rem; }
     #peo > ul > li, #po > ul > li, #pso > ul > li{grid-template-columns: 8rem auto;}
     #curriculum .tabbed-content .tabs ul{gap: 2rem;}
