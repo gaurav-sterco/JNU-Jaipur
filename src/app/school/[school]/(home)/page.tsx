@@ -23,6 +23,7 @@ export default async function SchoolHomePage({params, searchParams}:{params:Prom
 
     const cmsData = data?.data?.cms ?? {};
     const modularData = data?.data?.modular ?? {};
+    const schoolId = data?.data?.id || null;
 
     const combineHTML = Object.values(cmsData).join('');
 
@@ -30,7 +31,7 @@ export default async function SchoolHomePage({params, searchParams}:{params:Prom
 
     return (
         <>
-            <ReactParserDynamic html={combineHTML} data={data} searchParams={resolvedSearchParams} params={school} />
+            <ReactParserDynamic html={combineHTML} data={data} searchParams={resolvedSearchParams} params={school} schoolId={schoolId} />
         </>
     )
 }
