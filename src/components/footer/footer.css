@@ -47,7 +47,7 @@ footer{padding-block:5.5rem 0;background-color:var(--color-white);}
 }
 
 @media(max-width:767px){
-    footer{padding-block:5.5rem 5rem;}
+    footer{padding-block:5.5rem 6.5rem;}
     .footer_left .footer_link{text-align:center;grid-template-columns:repeat(1,1fr);gap:1rem;}
     .footer_left .quick_link{gap:2rem;margin-block:3.5rem;}
     .footer_left .quick_link ul{text-align:center;grid-template-columns:repeat(1,1fr);}

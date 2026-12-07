@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import Link from "next/link";
+import apiFetch from "@/lib/api";
 import "./mobilemenu.css";
 
 interface MobileMenuProps {
@@ -15,143 +16,97 @@ type TabKey = "courses" | "admissions" | "contact";
 interface LinkItem {
   title: string;
   url: string;
+  newTab?: boolean;
 }
 
-interface ContactItem {
-  type: "address" | "mobile" | "email";
-  value: string;
-  icon: string;
+interface NavItem extends LinkItem {
+  children: LinkItem[];
 }
 
-interface MenuSection {
+// ---- API types ----
+interface ApiLink {
   title: string;
-  subTitle?: string;
-  image?: string;
-  brochurebtns?: LinkItem[];
-  items?: LinkItem[];
-  contacts?: ContactItem[];
+  slug: string;
+  overwrite_url: string | null;
+  target_blank: number | string;
+  children?: ApiLink[];
 }
 
-// Main Navigation
-const mainMenus: LinkItem[] = [
-  { title: "About Us", url: "#" },
-  { title: "Academics",url: "#"  },
-  { title: "Research & Innovation", url: "#"  },
-  { title: "Admissions", url: "#"  },
-  { title: "Campus Life", url: "#"  },
-  { title: "Placements", url: "#"  },
-];
-
-// Other Navigation Links
-const bottomLinks: LinkItem[] = [
-  { title: "Study @ JNU", url: "#" },
-  { title: "ERP Login", url: "#" },
-  { title: "Public - Self Disclosure", url: "#" },
-  { title: "Policies", url: "#" },
-  { title: "Careers", url: "#" },
-  { title: "Contact Us", url: "#" },
-  { title: "Downloads", url: "#" },
-];
-
-// Tab menus
-const tabMenus: Record<TabKey, MenuSection[]> = {
-  courses: [
-    {
-      title: "PROGRAM OFFERED",
-      items: [
-        { title: "Under Graduate", url: "#" },
-        { title: "Post Graduate", url: "#" },
-        { title: "Doctoral", url: "#" },
-        { title: "Diploma", url: "#" },
-      ],
-    },
-    {
-      title: "BROWSE BY SCHOOL",
-      items: [
-        { title: "Engineering & Technology", url: "#" },
-        { title: "Computer & Systems Sciences", url: "#" },
-        { title: "Languages, Literature and Society", url: "#" },
-        { title: "Pharmaceutical Sciences", url: "#" },
-        { title: "Fashion Design", url: "#" },
-        { title: "Nursing", url: "#" },
-        { title: "Agricultural Sciences", url: "#" },
-        { title: "Business & Management", url: "#" },
-      ],
-    },
-  ],
-  admissions: [
-    {
-      title: "ADMISSION OPEN 26",
-      subTitle: "A World of Opportunities Awaits",
-      items: [
-        { title: "Admission Process", url: "#" },
-        { title: "Course, Eligibility & Fee Structure", url: "#" },
-        { title: "Student Speaks", url: "#" },
-        { title: "Scholarships & Financial Aid", url: "#" },
-        { title: "International Admissions", url: "#" },
-        { title: "FAQs", url: "#" },
-      ],
-      brochurebtns: [
-        { title: "Book Campus Tour", url: "#" },
-        { title: "Apply", url: "#" },
-      ],
-    },
-  ],
-  contact: [
-    {
-      title: "CONTACT US",
-      image: "/images/mobile_contact.webp",
-      contacts: [
-        {
-          type: "address",
-          value:
-            "Jaipur-Agra Bypass, Near New RTO Office, Jagatpura, Jaipur-302017",
-          icon: "/images/icons/location-icon.svg",
-        },
-        {
-          type: "mobile",
-          value: "0141 3127028",
-          icon: "/images/icons/orange_phone.svg",
-        },
-        {
-          type: "email",
-          value: "info@jnujaipur.ac.in",
-          icon: "/images/icons/orange_mail.svg",
-        },
-      ],
-    },
-  ],
+const buildUrl = (i: ApiLink) => {
+  const path = i.overwrite_url || i.slug;
+  return /^https?:\/\//.test(path) ? path : `/${path}`;
 };
 
-const tabLabels: { key: TabKey; label: string }[] = [
-  { key: "courses", label: "Courses" },
-  { key: "admissions", label: "Admissions" },
-  { key: "contact", label: "Contact" },
-];
+const toLink = (i: ApiLink): LinkItem => ({
+  title: i.title,
+  url: buildUrl(i),
+  newTab: Number(i.target_blank) === 1,
+});
 
-const getContactHref = (c: ContactItem) => {
-  if (c.type === "mobile") return `tel:${c.value.replace(/\s/g, "")}`;
-  if (c.type === "email") return `mailto:${c.value}`;
-  return undefined;
-};
+const linkProps = (item: LinkItem) =>
+  item.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
   // null = main navigation is shown
   const [activeTab, setActiveTab] = useState<TabKey | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
+  // api data
+  const [mainMenus, setMainMenus] = useState<NavItem[] | null>(null);
+  const [bottomLinks, setBottomLinks] = useState<LinkItem[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  // which main menu's children are expanded
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
   const closeMenu = useCallback(() => {
     setMobilemenu(false);
   }, [setMobilemenu]);
 
-  const handleTabClick = (tab: TabKey) => {
-    setActiveTab((prev) => (prev === tab ? null : tab));
-  };
-
-  // Reset to main navigation whenever the menu closes
-  // (covers the parent closing it, not just our own close paths)
+  // Fetch header + sidebar only when the menu is opened, and only once
   useEffect(() => {
-    if (!isMobilemenu) setActiveTab(null);
+    if (!isMobilemenu || (mainMenus && bottomLinks)) return;
+
+    const controller = new AbortController();
+    setLoading(true);
+    setError(false);
+
+    Promise.all([
+      apiFetch(`header`, { signal: controller.signal }),
+      apiFetch(`sidebar`, { signal: controller.signal }),
+    ])
+      .then(([{ data: h }, { data: s }]) => {
+        const header: ApiLink[] = h?.header ?? [];
+        const sidebar: ApiLink[] = s?.sidebar ?? [];
+
+        setMainMenus(
+          header.map((i) => ({
+            ...toLink(i),
+            children: (i.children ?? []).map(toLink),
+          }))
+        );
+
+        // bottom links: only items that have no children
+        setBottomLinks(
+          sidebar.filter((i) => !i.children?.length).map(toLink)
+        );
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") setError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [isMobilemenu, mainMenus, bottomLinks]);
+
+  useEffect(() => {
+    if (!isMobilemenu) {
+      setActiveTab(null);
+      setOpenMenu(null);
+    }
   }, [isMobilemenu]);
 
   // Close on Escape
@@ -183,14 +138,17 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
     else el.setAttribute("inert", "");
   }, [isMobilemenu]);
 
+  const handleRetry = () => {
+    setMainMenus(null);
+    setBottomLinks(null);
+  };
+
   return (
     <div
       ref={rootRef}
       className={`mobile_menu ${isMobilemenu ? "active" : ""}`}
       aria-hidden={!isMobilemenu}
     >
-      {/* Header: the close icon is only shown on the main navigation.
-          From a tab, press the active tab again to go back, or press Escape. */}
       {activeTab === null && (
         <div className="mobile_menu_header">
           <button
@@ -205,105 +163,104 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
       )}
 
       <div
-        className={`mobile_menu_content ${
+        className={`mobile_menu_content ${isMobilemenu ? "active" : ""} ${
           activeTab ? `${activeTab}_active` : ""
         }`}
       >
         {/* Main Navigation */}
         {activeTab === null && (
           <div className="mobile_main_navigation">
-            <ul className="mobile_main_links">
-              {mainMenus.map((item) => (
-                <li key={item.title}>
-                  <Link href={item.url} onClick={closeMenu}>
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {loading && <p className="mobile_menu_status">Loading...</p>}
 
-            <ul className="mobile_other_links">
-              {bottomLinks.map((item) => (
-                <li key={item.title}>
-                  <Link href={item.url} onClick={closeMenu}>
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+            {error && (
+              <p className="mobile_menu_status">
+                Something went wrong.{" "}
+                <button type="button" onClick={handleRetry}>
+                  Retry
+                </button>
+              </p>
+            )}
 
-        {/* Tab Submenus */}
-        {activeTab !== null && (
-          <div className="mobile_tab_content">
-            {tabMenus[activeTab].map((section) => (
-              <div className={`mobile_menu_section ${activeTab}-${section.title.toLowerCase().split(' ').join('-')}`} key={section.title}>
-                <h4>{section.title}</h4>
-                {section.subTitle && <h3>{section.subTitle}</h3>}
+            {!loading && !error && (
+              <>
+                <ul className="mobile_main_links">
+                  {(mainMenus ?? []).map((item) => {
+                    const hasChildren = item.children.length > 0;
+                    const isOpen = openMenu === item.url;
 
-                {section.image && (
-                  <figure>
-                    <img src={section.image} alt="" />
-                  </figure>
-                )}
-
-                {section.items && (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <Link href={item.url} onClick={closeMenu}>
+                    return (
+                      <li
+                        key={item.url}
+                        className={
+                          hasChildren
+                            ? `has_children ${isOpen ? "open" : ""}`
+                            : undefined
+                        }
+                      >
+                       <div className="mobil_main_li">
+                         <Link
+                          href={item.url}
+                          onClick={closeMenu}
+                          {...linkProps(item)}
+                        >
                           {item.title}
                         </Link>
+
+                        {/* arrow button only toggles the submenu */}
+                        {hasChildren && (
+                          <button
+                            type="button"
+                            className="submenu_toggle"
+                            aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.title}`}
+                            aria-expanded={isOpen}
+                            onClick={() =>
+                              setOpenMenu((prev) =>
+                                prev === item.url ? null : item.url
+                              )
+                            }
+                          >
+                            <span className="arrow" aria-hidden="true" />
+                          </button>
+                        )}
+                       </div>
+
+                        {hasChildren && isOpen && (
+                          <ul className="mobile_submenu">
+                            {item.children.map((child) => (
+                              <li key={child.url}>
+                                <Link
+                                  href={child.url}
+                                  onClick={closeMenu}
+                                  {...linkProps(child)}
+                                >
+                                  {child.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
-                    ))}
-                  </ul>
-                )}
+                    );
+                  })}
+                </ul>
 
-                {activeTab == "admissions" && (
-                  <div className="mobile_admis_btns">
-                    <Link href="#" className="admi_brochure_btn">
-                    <img src="../../images/icons/pdf-icon.svg" alt="" />
-                    Download Brochure</Link>  <Link href="#" className="admi_applynow">Apply Now</Link>
-                  </div>
-                )}
-
-                {section.contacts && (
-                  <ul className="mobile_contact_list">
-                    {section.contacts.map((c) => {
-                      const href = getContactHref(c);
-                      return (
-                        <li key={c.type}>
-                          <img src={c.icon} alt="" />
-                          {href ? (
-                            <a href={href}>{c.value}</a>
-                          ) : (
-                            <span>{c.value}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            ))}
+                <ul className="mobile_other_links">
+                  {(bottomLinks ?? []).map((item) => (
+                    <li key={item.url}>
+                      <Link
+                        href={item.url}
+                        onClick={closeMenu}
+                        {...linkProps(item)}
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         )}
-      </div>
-
-      {/* Bottom Fixed Tabs */}
-      <div className="mobile_bottom_tabs">
-        {tabLabels.map(({ key, label }) => (
-          <button
-            key={key}
-            type="button"
-            className={activeTab === key ? "active" : ""}
-            onClick={() => handleTabClick(key)}
-            aria-pressed={activeTab === key}
-          >
-            {label}
-          </button>
-        ))}
       </div>
     </div>
   );

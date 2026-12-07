@@ -48,8 +48,8 @@
 @media(max-width:767px){
     .research_section{padding-block:2rem 0;}
     .research_header{align-items:center;text-align:center;}
-    .research_header_right{width:100%;padding-top:2rem;justify-content:center;text-align:center;gap:0;display:flex;}
-    .research_header_right p{display:none;}
+    .research_header_right{width:100%;padding-top:2rem;justify-content:center;text-align:center;gap:1rem;display:flex;flex-direction: column;}
+    .research_header_right p{padding-top:1rem}
     .research_header_right a{width:2.4rem;height:2.4rem;padding:0.5rem;display:inline-flex;align-items:center;justify-content:center;}
     .research_header_right a>img{max-width:0.5rem;margin:auto;}
     .research_slider_section{padding-inline: 1.6rem;}

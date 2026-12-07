@@ -107,6 +107,7 @@ function SelectField({
     const { values } = useContext(FormCtx);
     return (
         <div className="comfrm_col">
+            <div className="form_group">
             <label htmlFor={name}>{label}</label>
             <select id={name} name={name} className="form-control" defaultValue={values[name] ?? ""}>
                 <option value="">{placeholder}</option>
@@ -119,7 +120,7 @@ function SelectField({
                     );
                 })}
             </select>
-            <FieldError name={name} />
+            <FieldError name={name} /></div>
         </div>
     );
 }
@@ -434,7 +435,7 @@ export default function PlacementRegistrationForm() {
                     </div>
 
                     {/* 08. Document Upload */}
-                    <div className="place_regist_bx">
+                    <div className="place_regist_bx document_upload">
                         <div className="com_ftitle">
                             <h4 className="font24">08. Document Upload Section</h4>
                         </div>

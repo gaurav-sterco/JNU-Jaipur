@@ -1,13 +1,16 @@
+
 import Swiper from "swiper";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Pagination, Autoplay } from "swiper/modules";
+
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export async function initPlacementsOverviewSlider(
   root: HTMLElement
 ): Promise<() => void> {
+
   const instances: Swiper[] = [];
+
   const elements = Array.from(
     root.querySelectorAll<HTMLElement>(
       ".placement_ovr_slider:not([data-swiper-init])"
@@ -15,27 +18,53 @@ export async function initPlacementsOverviewSlider(
   );
 
   elements.forEach((el) => {
-    const nextEl = el.querySelector<HTMLElement>(".swiper-button-next");
-    const prevEl = el.querySelector<HTMLElement>(".swiper-button-prev");
-    const paginationEl = el.querySelector<HTMLElement>(".swiper-pagination");
+
+    const paginationEl = el.querySelector<HTMLElement>(
+      ".swiper-pagination"
+    );
 
     const swiper = new Swiper(el, {
-      modules: [Navigation, Pagination, Autoplay],
+      modules: [Pagination, Autoplay],
+
       slidesPerView: 4,
-      spaceBetween: 0,
+      spaceBetween: 20,
+
       loop: true,
       speed: 800,
+
       autoplay: {
         delay: 3000,
         disableOnInteraction: false,
       },
-      navigation: nextEl && prevEl ? { nextEl, prevEl } : false,
+
       pagination: paginationEl
-        ? { el: paginationEl, clickable: true }
+        ? {
+            el: paginationEl,
+            clickable: true,
+          }
         : false,
+
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        576: {
+          slidesPerView: 2,
+          spaceBetween: 15,
+        },
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        1200: {
+          slidesPerView: 4,
+          spaceBetween: 20,
+        },
+      },
+
       observer: true,
       observeParents: true,
-      observeSlideChildren: true,
     });
 
     el.setAttribute("data-swiper-init", "true");
@@ -44,6 +73,9 @@ export async function initPlacementsOverviewSlider(
 
   return () => {
     instances.forEach((s) => s.destroy(true, true));
-    elements.forEach((el) => el.removeAttribute("data-swiper-init"));
+
+    elements.forEach((el) => {
+      el.removeAttribute("data-swiper-init");
+    });
   };
 }

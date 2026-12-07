@@ -106,6 +106,17 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
         admissionMenu,
       ]
     : schoolHeaderData;
+  const schoolNavigationData =
+    slug === "school-of-business-management"
+      ? headerData.map((item) =>
+          item.title.trim().toLowerCase() === "about sbm"
+            ? {
+                ...item,
+                overwrite_url: `/${parentSlug}/${slug}#school_about_soet`,
+              }
+            : item
+        )
+      : headerData;
   const sidebarData = (sidebarResponse.data as SidebarResponse)?.data ?? [];
   const schoolId = (headerResponse.data as HeaderResponse)?.schoolId;
 
@@ -125,7 +136,7 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
         
         <HeaderNav
           parentSlug={parentSlug}
-          headerData={headerData}
+          headerData={schoolNavigationData}
           sidebarData={sidebarData}
           schoolId={schoolId}
         />

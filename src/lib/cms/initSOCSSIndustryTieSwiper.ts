@@ -38,9 +38,9 @@ export async function initSOCSSIndustryTieSwiper(root: HTMLElement): Promise<() 
         },
         breakpoints: {
           320: { slidesPerView: 1, spaceBetween: 0 },
-          768: { slidesPerView: 2, spaceBetween: 60 },
-          992: { slidesPerView:4, spaceBetween: 40 },
-          1200: { slidesPerView: 5, spaceBetween: 60 },
+          768: { slidesPerView: 3, spaceBetween: 20 },
+          992: { slidesPerView:4, spaceBetween: 20 },
+          1200: { slidesPerView: 5, spaceBetween: 20 },
         },
       })
     );
