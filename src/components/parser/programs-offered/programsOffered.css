@@ -250,10 +250,10 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     .fee_structure_grid ul li h4 ,.fee_structure_grid ul li p { text-align: center; }
     .career_bx li { padding: 2rem 2rem; }
     .apply_admission_grid { gap: 1.5rem; }
-    .apply_admission_grid .apply_cnt h4 { max-width: 93%; }
-    .career_bx {
-        grid-template-columns: repeat(3, 1fr);
-    }
+        .apply_admission_grid .apply_cnt h4 { max-width: 93%; }
+    .career_bx { grid-template-columns: repeat(3, 1fr); }
+    #peo > ul > li, #po > ul > li, #pso > ul > li{grid-template-columns: 6rem auto;}
+
 
 
 }
@@ -270,7 +270,14 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     .apply_contact{text-align: center;}
     .elgibility_grid{padding: 1.5rem;}
     .prgm_overview_bx{grid-template-columns: 1fr;}
-    .career_bx {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .career_bx { grid-template-columns: repeat(2, 1fr);  }
+    #peo > ul > li, #po > ul > li, #pso > ul > li { grid-template-columns: 1fr; }
+    #peo > ul li p, #po > ul li p, #pso > ul li p{padding-left: 0;}
+    #peo > ul li figcaption, #po > ul li figcaption, #pso > ul li figcaption, #peo > ul li .count, #po > ul li .count, #pso > ul li .count{margin-bottom: 1rem;}
+    .program_details_grid { grid-template-columns: 1fr; }    .program_details_Bx {
+        padding: 1.2rem .8rem;
+    }.elgibility_grid{grid-template-columns: 1fr;}
+
+
  }
+

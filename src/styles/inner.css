@@ -3376,8 +3376,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 [hidden].load_more_btn { display: none; }
 .more-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp:3; overflow: hidden; }
 .more-text.active { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.read-more-hidden { display: none !important; }
 .read-btn { border: 1px solid var(--color-cf); text-align: center; width: 3rem; height: 3rem; padding: .7rem 1rem; display: flex; align-items: center; justify-content: center; color: var(--color-cf); margin-top: 3rem; }
 .read-btn:hover { background-color: var(--color-23); color: var(--color-white); border: 0.1rem solid var(--color-23); }
+.read-btn--label { width: auto; height: auto; padding: 0; border: 0; background: transparent; font: var(--font-16); justify-content: flex-start; cursor: pointer; }
+.read-btn--label:hover { background: transparent; color: var(--color-cf); border: 0; text-decoration: underline; }
 .glance_logos ul li:nth-last-child(2n+3) { border-bottom: 1px solid #ccc; }
 
 @media(max-width:1536px){
@@ -4433,6 +4436,45 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .smss_vision .vision_grid .vision_list p{font:var(--font-21);color:var(--color-white);font-weight:300;line-height:1.7;}
 .smss_vision .vision_grid .vision_mission ul li{font:var(--font-21);font-weight:var(--fw-300);color:var(--color-23);line-height:1.6;}
 
+@media (max-width:1536px) {
+    .sms_about { padding-block: 6rem; }
+    .sms_content { margin: 0 7rem 0 8.5rem; }
+    .story_sec { padding-block: 6rem 0; }
+    .story_sec .container { padding-block: 6rem; }
+    .story_ttl h4 { margin-bottom: 4rem; }
+    .story_list:not(:last-child) { padding-right: 6rem; }
+    .story_list:not(:first-child) { padding-left: 5rem; }
+    .adv_sec { padding-block: 6rem 4rem; }
+    .adv_list { padding-block: 3.5rem 2.5rem; padding-inline: 2.5rem; }
+    .smss_vision .vision_grid { gap: 6rem; }
+    .smss_vision .vision_grid .vision_list { padding: 7.3rem 4.5rem 9rem; }
+    .vision_list h4 { margin-bottom: 3rem; }
+}
+@media (max-width:991px) {
+    .story_sec { padding-block: 3rem 0; }
+    .story_sec .container { padding-block: 3rem ; }
+    .story_ttl h4 { margin-bottom: 2rem; }
+    .story_list:not(:last-child) { padding-right: 3rem; }
+    .story_list:not(:first-child) { padding-left: 3rem; }
+    .adv_sec { padding-block: 3rem; }
+    .story_ttl { margin-bottom: 2rem; }
+    .adv_grid { grid-template-columns: repeat(1, 1fr); }
+    .smss_vision .vision_grid { grid-template-columns: 1fr; }
+    .smss_vision .vision_grid .vision_list { padding: 3.3rem 2.5rem 3rem; }
+    .vision_list h4 { margin-bottom: 1rem; }
+    .smss_vision .vision_grid .vision_mission { padding-left: 3.3rem; }
+    .smss_vision .vision_grid { gap: 3rem; }
+}
+    @media (max-width:767px) {
+        .story_grid{grid-template-columns: 1fr;gap: 3rem;}
+        .story_list:not(:last-child){padding: 0;}
+        .story_list:not(:first-child){padding: 0;}
+        .story_sec .container{border-bottom: none;}
+          .story_grid .story_list{border-right: none;}
+         .story_grid .story_list{border-bottom: 0.1rem solid #c5c5c5;padding-bottom: 2rem;}
+}
+
+
 
 
 /* media school css ends here */
@@ -4468,6 +4510,9 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .sops_gridsec .sops_btom_content p { font: var(--font-16); font-weight: 300; }
 .sops_gridsec .sops_btom_content  .sch_dir_msg_author { padding-top: 4.8rem; }
 .sops_gridsec   .sch_dir_msg_author p , .sops_gridsec .sch_dir_msg_author h4{ margin-bottom: 0; }
+
+
+
 
 @media (max-width:1536px) {
     .sops_aboutmain { padding-block: 6rem; }
@@ -4567,6 +4612,46 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .smms_facility .health_cont{margin:0 6rem 8rem;}
 .smms_facility .health_cont1 P{max-width:97%;}
 
+@media (max-width:1536px) {
+    .smms_facility .health_cont { margin: 0 5rem 3rem; }
+    .smms_facility .health_cont1 { padding-bottom: 6rem; }
+    .digital_cont { margin-left: 4rem; margin-right: 0; }
+    .digital2_cont { margin-right: 1rem; }
+    .digital_sec { padding-block: 0 8.3rem; }
+    .radio_sec { padding-top: 6.1rem; }
+    .radio_ttl { margin: 0px auto 2.3rem; }
+    .radio_conts { padding-inline: 5rem; }
+    .technical_sec { padding-block: 6rem; }
+    .technical_grid:not(:nth-child(2n+2)) .technical_conts { margin-left: 3rem; margin-right: 0; }
+    .technical_grid:nth-child(2n) .technical_conts { margin-left: 4.5rem; margin-right: 3rem; }
+    .technical_grid:not(:nth-child(2n+2)) .technical_conts { margin-left: 0; margin-right: 0; }
+    .technical_ttlss { margin: 5rem auto 0; }
+ }
+
+@media (max-width:991px) {
+    .smms_facility .health_cont { margin: 0 0rem 3rem; }
+    .smms_facility .health_cont1 { padding-bottom: 3rem; }
+    .digital_grid,.digital_grid2 { grid-template-columns: 1fr; }
+    .digital_cont { margin: 0; }
+    .digital_grid2  .digital2_cont { order: 2; }
+    .radio_sec { padding-top: 3rem; }
+    .radio_ttl h4 { margin-bottom: 1.5rem; }
+    .technical_grid { grid-template-columns: 1fr; }
+    .technical_grid:nth-child(2n) { margin-block: 3rem; }
+    .technical_grid:nth-child(2n) .technical_conts { margin: 0; order: 2; }
+    .technical_ttlss { margin: 3rem auto 0; max-width: 100%; }
+    .technical_sec { padding-block: 3rem; }    .radio_conts {
+        padding-inline: 2rem;
+    }  .radio_post_list figure figcaption h4{padding-inline: 1rem;    margin-bottom: 2rem;}
+ }
+
+@media (max-width:767px) {
+    .radio_post_grid { grid-template-columns: repeat(1, 1fr); }
+    .radio_conts { padding: 2rem; }
+    .technical_conts h4,.technical_ttlss h4 { margin-bottom: 1.5rem; }
+    .radio_post_list figure figcaption h4{padding-inline: 1rem;    margin-bottom: 1rem;}
+ }
+
 
 .alumni_detail .even_back{margin-top:10rem;}
 
@@ -4613,5 +4698,77 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .sson_facil_library .jnu_title_header { padding-bottom: 7rem; }
 .sson_facil_library .jnu_title_header blockquote { color:var(--color-white);  }
 
+@media (max-width:1536px) {
+    .sson_aboutsec { padding-block: 7rem 0; }
+    .sson_aboutsec .jnu_title_header { margin-bottom: 7rem; }
+    .sson_vismis .sbm_misgrid .sbm_vision { padding: 5.9rem 8rem 21.1rem 3.5rem; }
+    .sson_hightmain.health_hight .health_list { margin-top: 6rem; padding-top: 7rem; }
+    .sson_hightmain .health_list ul li { padding: 5.5rem 2.8rem; }
+    .sops_btom_content { padding-bottom: 3rem; }
+    .sson_achiment { padding-block: 7rem; }
+    .sson_achiment .jnu_title_header .font21 { margin-bottom: 4rem; }
+    .sson_achiment_grid { grid-template-columns: 19rem auto; }
+    .sson_achiment_grid .sson_achibx { padding: 4rem 3rem 3.8rem; }
+    .sson_achiment_grid .sson_achi_img { grid-template-columns: 12.7rem 18rem 17rem; gap: 2rem; }
+    .sson_achibx > figure { padding-inline: 0; }
+    .sson_achiment_grid .sson_achibx.sson_achitwo { padding: 4rem 4.1rem 3.8rem; }
+    .sson_facili_ovr { padding-block: 6rem; }
+    .sson_facili_ovr .jnu_title_header { margin-bottom: 5rem; }
+    .sops_facili_btmsec { padding-bottom: 8rem; }
+    .sposfacil_pharmgrid .spo_facgridrow.pre_clinic_lab .spofac_phcont { padding-inline: 12.5rem 2.8rem; }
+    .sposfacil_pharmgrid .spo_facgridrow .spofac_phcont { padding-left: 8rem; }
+ }
 
+
+
+@media (max-width:991px) {
+    .sson_aboutsec { padding-block: 3rem 0; }
+    .sson_aboutsec .jnu_title_header { margin-bottom: 2rem; padding: 0; }
+    .sson_vismis .sbm_misgrid { grid-template-columns: 1fr; }
+    .sson_vismis .sbm_misgrid .sbm_mission { padding: 1.5rem 0 0 4.2rem; }
+    .sson_vismis .sbm_misgrid .sbm_vision { padding: 2.9rem 4rem 5.1rem 3.5rem; }
+    .sson_hightmain.health_hight .health_list { padding-top: 3rem; margin-top: 3rem; }
+    .sson_hightmain.health_hight { padding-block: 0 3rem; }
+    .sson_achiment { padding-block: 3rem; }
+    .sson_achiment .jnu_title_header .font21 { margin-bottom: 2.4rem; }
+    .sson_achiment_grid { grid-template-columns: 23rem auto; }
+    .sson_achiment_grid .sson_achi_img { grid-template-columns: 1fr 1fr 1fr; }
+    .sson_achiment_grid .sson_achibx { padding: 2.4rem; }
+    .sson_achiment_grid .sson_achibx.sson_achitwo { padding: 2.4rem; }
+    .sson_achiment_grid .sson_achiinfo { margin-top: 3rem; }
+    .sson_achiment_grid .sson_achiinfo h5 { margin-bottom: 1.4rem; }
+    .sson_vismis .sbm_misgrid .sbm_mission { max-width: 100%; }
+    .sson_facili_ovr { padding-block: 3rem; }
+    .sson_facili_ovr .jnu_title_header blockquote { padding-inline: 0; }
+    .sson_facili_ovr .jnu_title_header { margin-bottom: 2rem; }
+    .sson_fac_ovbtm { padding-block: 1.7rem 0; }
+    .sson_comm_lbgrid { gap: 6.4rem; }
+    .sson_comm_lab { padding-bottom: 3rem; }
+    .sson_facil_library .jnu_title_header { padding-bottom: 3rem; }
+    .sson_matchil_lab { margin-top: 2.5rem; }
+    .sson_matchil_item h6 { margin-bottom: 1.5rem; }
+    .sson_matchil_item .sson_matchil_caption { padding-top: 2rem; }
+    .sops_facili_btmsec { padding-block: 3rem; }
+    .sposfacil_pharmgrid .spo_facgridrow { grid-template-columns: 1fr; }
+    .sposfacil_pharmgrid .spo_facgridrow.pre_clinic_lab { margin-top: 3rem; }
+    .sposfacil_pharmgrid .spo_facgridrow .spofac_phcont { padding-left: 0; }
+    .sposfacil_pharmgrid .spo_facgridrow.pre_clinic_lab .spofac_phcont { padding: 0; order: 2; }
+    .spo_facgridrow .spofac_phcont h4 { margin-bottom: 1rem; }
+
+
+}
+@media (max-width:767px) {
+    .sson_hightmain.health_hight .health_list{margin-top: 0;}
+    .sson_achiment_grid{grid-template-columns: 1fr;}
+    .sson_achiment_grid .sson_achi_img{grid-template-columns: 1fr;}
+    .sson_hightmain .health_list ul li{padding: 2rem;}
+    .sson_achiment_grid .sson_achibx, .sson_achiment_grid .sson_achibx.sson_achitwo{padding: 1.5rem;}
+    .sson_matchil_lab{grid-template-columns: 1fr;}
+    .sson_comm_lbgrid{grid-template-columns: 1fr;gap: 2rem;position: relative;top: 0;}
+    .sson_comm_lbgrid .sson_comm_cont{margin-top: 1.5rem;}
+    .sson_comm_cont h5{margin-bottom: 1.5rem;}
+}
+@media (max-width:575px) {
+    .sson_aboutimggrid{grid-template-columns: 1fr;}
+}
 /* About Seedling School of Nursing Page CSS End */

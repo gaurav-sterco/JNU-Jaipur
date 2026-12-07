@@ -27,6 +27,9 @@ import SchoolHappening from '@/components/parser/schoolHappening/SchoolHappening
 import PlacementRegistrationForm from '@/components/parser/placementRegistrationForm/PlacementRegistrationForm';
 import RecruiterRegistrationForm from '@/components/parser/recruiterRegistration/RecruiterRegistration';
 import ApplyNowForm from '@/components/parser/applyNowForm/ApplyNowForm';
+import UserRegistration from '@/components/parser/register/UserRegistration';
+import RecaptchaProvider from '@/components/recaptcha/RecaptchaProvider';
+import SchoolPrograms from '@/components/parser/schoolPrograms/SchoolPrograms';
 
 interface ProgramsSearchParams {
     search?: string;
@@ -44,6 +47,7 @@ interface ContentRendererProps {
     searchParams?: ProgramsSearchParams;
     data?: any;
     params?: any;
+    schoolId?: number;
 }
 
 function hashString(str: string): string {
@@ -69,7 +73,7 @@ function normalizeHref(raw: string): string {
     return href;
 }
 
-export default function ReactParser({ html, searchParams, data, params }: ContentRendererProps) {
+export default function ReactParser({ html, searchParams, data, params, schoolId }: ContentRendererProps ) {
     // const sanitizedHtml = DOMPurify.sanitize(html);
     const sanitizedHtml = html;
     const containerId = `cms-block-${hashString(sanitizedHtml)}`;
@@ -198,6 +202,7 @@ export default function ReactParser({ html, searchParams, data, params }: Conten
                 if (domNode.attribs.id === "school_faq_tabs") return <SchoolFaqTabs  />;
                 if (domNode.attribs.id === "school_dropdown") return <SchoolFilter currentSlug={searchParams?.school} />;
                 if (domNode.attribs.id === "school_departments") return <SchoolDepartments  />;
+                if (domNode.attribs.id === "school_programs") return <SchoolPrograms schoolId={schoolId} params={params} />;
                 if (domNode.attribs.id === "department_programs_offered") return <DepartmentProgramsOffered  />;
                 if (domNode.attribs.id === "department_faculties") return <DepartmentFaculty  />;
                 if (domNode.attribs.id === "department_facilities") return <DepartmentFacilities  />;
@@ -209,7 +214,7 @@ export default function ReactParser({ html, searchParams, data, params }: Conten
                 if (domNode.attribs.id === "placment_registration_form") return <PlacementRegistrationForm  />;
                 if (domNode.attribs.id === "recruiter_registration_form") return <RecruiterRegistrationForm  />;
                 if (domNode.attribs.id === "apply_now_form") return <ApplyNowForm  />;
-                
+                if (domNode.attribs.id === "user_register") return <UserRegistration  />;
                 
             }
         }

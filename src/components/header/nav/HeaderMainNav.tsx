@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { HeaderMenuItem } from "../Header";
 import { BASE_URL } from "@/config/config";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
 
@@ -33,6 +33,28 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
 
   const getRel = (item: HeaderMenuItem) =>
     Number(item.target_blank) === 1 ? "noopener noreferrer" : undefined;
+
+  const handleHashLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const destination = new URL(href, window.location.origin);
+    if (
+      !destination.hash ||
+      destination.pathname !== window.location.pathname ||
+      destination.hash !== window.location.hash
+    ) {
+      return;
+    }
+
+    const target = document.getElementById(
+      decodeURIComponent(destination.hash.slice(1))
+    );
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
     return(
       <ul className="site_nav">
@@ -80,6 +102,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                     href={`${isProgram ? href + `?school=${schoolId}` : isAdmission ? `${BASE_URL}${item.overwrite_url || item.slug}` : href}`}
                     target={getTarget(item)}
                     rel={getRel(item)}
+                    onClick={(event) => handleHashLinkClick(event, href)}
                   >
                     {item.title}
                   </Link>
