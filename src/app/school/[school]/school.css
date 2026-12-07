@@ -1734,7 +1734,7 @@ to { stroke-dashoffset: 0; }
 .research_paper .head_title{ padding-bottom: 3rem;}
 .research_section .item-content{ padding-top: 3rem;}
 .research_section .table_er{ display: table!important;}
-
-.research_section  thead > tr > th:nth-child(-n+2) {
-    padding-inline: 2.3rem;
-}
+.research_section .table_er td, .research_section .table_er th{ border:1px solid #e1e1e1;}
+.research_section thead > tr > th:nth-child(-n+2) { padding-inline: 2.3rem; }
+.research_paper_grid{ display: grid; grid-template-columns: 24% auto; gap: 4rem;}
+.research_paper_grid .research_paper:first-child ul{grid-template-columns: repeat(1, 1fr); }
