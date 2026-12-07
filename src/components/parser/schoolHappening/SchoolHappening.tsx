@@ -99,15 +99,15 @@ const aosDelays = [200, 400, 600]
 
 export default function SchoolHappeningGrid({ data, params }: { data: ISchoolHappening; params:string }) {
     const items = [...(data?.data?.modular?.["news-events"] ?? [])]
-        .sort((a, b) => {
-            // items with a display_order come first (ascending); null/""/invalid go last
-            const ao = toOrder(a.display_order)
-            const bo = toOrder(b.display_order)
-            if (ao === bo) return 0 // equal (or both unset): keep original API order
-            if (ao === null) return 1
-            if (bo === null) return -1
-            return ao - bo
-        })
+        // .sort((a, b) => {
+        //     // items with a display_order come first (ascending); null/""/invalid go last
+        //     const ao = toOrder(a.display_order)
+        //     const bo = toOrder(b.display_order)
+        //     if (ao === bo) return 0 // equal (or both unset): keep original API order
+        //     if (ao === null) return 1
+        //     if (bo === null) return -1
+        //     return ao - bo
+        // })
         .slice(0, 3)
 
     if (!items.length) return null
