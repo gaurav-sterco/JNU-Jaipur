@@ -20,7 +20,7 @@
     .school_stats_wrapper .container { max-width: 100%; }
     .about_soet .container { max-width: 100%; }
     .school_stats_wrapper ul{gap: 3rem;margin-top: 2rem; }
-    .school_stats_wrapper ul li:first-child:after, .school_stats_wrapper ul li:nth-child(2):after{    right: 0rem;}
+    .school_stats_wrapper ul li:first-child:after, .school_stats_wrapper ul li:nth-child(2):after{ right: 0rem;}
 
 }
 @media(max-width:767px){
