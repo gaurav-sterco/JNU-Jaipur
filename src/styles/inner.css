@@ -3376,8 +3376,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 [hidden].load_more_btn { display: none; }
 .more-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp:3; overflow: hidden; }
 .more-text.active { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.read-more-hidden { display: none !important; }
 .read-btn { border: 1px solid var(--color-cf); text-align: center; width: 3rem; height: 3rem; padding: .7rem 1rem; display: flex; align-items: center; justify-content: center; color: var(--color-cf); margin-top: 3rem; }
 .read-btn:hover { background-color: var(--color-23); color: var(--color-white); border: 0.1rem solid var(--color-23); }
+.read-btn--label { width: auto; height: auto; padding: 0; border: 0; background: transparent; font: var(--font-16); justify-content: flex-start; cursor: pointer; }
+.read-btn--label:hover { background: transparent; color: var(--color-cf); border: 0; text-decoration: underline; }
 .glance_logos ul li:nth-last-child(2n+3) { border-bottom: 1px solid #ccc; }
 
 @media(max-width:1536px){
