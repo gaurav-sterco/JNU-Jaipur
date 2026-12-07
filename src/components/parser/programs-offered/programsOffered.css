@@ -104,8 +104,7 @@
 
 .programs-bachelor-of-arts .prgm_overview_bx li:nth-child(3) h3 sup { top: -1rem; }
 table { display: block !important; width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
-table th,
-table td { white-space: nowrap; }
+ .progrm_filtersidebar {display: none;}
 
 @media(max-width:1536px){
     .program_section{padding-block:6.7rem;}
@@ -158,15 +157,17 @@ table td { white-space: nowrap; }
     #teaching > p { margin-bottom: 3rem; }
     #pso .apply_admission_grid .apply_now { margin-block: .2rem .4rem; }
     .elgibility_grid .eligibility_left h5{font: var(--font-38);}
+    
+    .program_overview_grid{display: flex;gap: 0;}
+    .program_over_left{width: 26%;padding-right: 1rem;}
+    .program_over_right{width: 80%;padding-left: 5%;}
+    .program_nav li:has(a.active):before{font: var(--font-12);padding-top: 0.5rem;}
  }
 @media(max-width:1366px) {
     .apply_admission_grid { grid-template-columns: auto 30% ; overflow: hidden;padding: 2rem; }
     .apply_admission_grid figure{display: none;}
     .apply_admission_grid .apply_cnt ul { flex-wrap: wrap; }
-    .program_overview_grid{display: flex;gap: 0;}
-    .program_over_left{width: 26%;padding-right: 1rem;}
-    .program_over_right{width: 80%;padding-left: 5%;}
-    .elgibility_grid { gap: 4rem; }
+    .elgibility_grid { gap: 4rem;padding: 2rem; }
     #peo > ul > li, #po > ul > li, #pso > ul > li{grid-template-columns: 8rem auto;}
     #curriculum .tabbed-content .tabs ul{gap: 2rem;}
     .program_section_bx h3 + p{margin-bottom: 2rem;}
@@ -195,7 +196,7 @@ table td { white-space: nowrap; }
     .program_listing_grid { grid-template-columns: 1fr; }
     .program_listing_grid .progrem_left { display: none; }
     .program_section .prg_grid { display: none; }
-    .progrm_filtersidebar { position: relative; text-align: end; }
+    .progrm_filtersidebar { position: relative; text-align: end;display: block; padding-right: 0.5rem;}
     .sidebar { text-align: left; }
     .progrm_filtersidebar .sidebar { width: 28rem; min-width: 28rem; flex-shrink: 0; overflow: hidden; white-space: nowrap; position: absolute; top: 100%; z-index: 9; opacity: 1; visibility: visible; transition: width 0.3s ease,
                         min-width 0.3s ease,
@@ -204,7 +205,7 @@ table td { white-space: nowrap; }
     .progrm_filtersidebar.hide .sidebar { width: 0; min-width: 0; opacity: 0; visibility: hidden; }
     .progrm_filtersidebar .toggle-btn { cursor: pointer; }
     .progrm_filtersidebar .sidebar_overlay { position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 8; opacity: 1; transition: opacity 0.3s ease; }
-
+   
     .program_over_left { display: none; }
     .program_over_right { width: 100%; padding: 0; }
     .programs-page main { padding-top: 9.8rem; }
@@ -233,7 +234,7 @@ table td { white-space: nowrap; }
     .fee_structure_grid ul { grid-template-columns: 30% 28% auto; }
     #career h3 { margin-bottom: 2rem; }
     .apply_admission_grid { margin-top: 2rem; }
-    #career .program_section_bx { margin-bottom: 0rem; }
+    #career.program_section_bx { margin-bottom: 0rem; }
         .prgm_overview_bx li h3{font: var(--font-30);font-weight:500;}
         #fees{padding-top: 2rem;}
 }
@@ -241,15 +242,19 @@ table td { white-space: nowrap; }
 
 @media(max-width:767px){
     .program_grid_bx { grid-template-columns: 69% auto; padding: 1.4rem 1.4rem; }
-    .program_details_grid{grid-template-columns: repeat(2, 1fr);}
-    #peo > ul li figcaption, #po > ul li figcaption, #pso > ul li figcaption, #peo > ul li .count, #po > ul li .count, #pso > ul li .count{font: var(--font-24);}
-    .fee_structure_grid ul{grid-template-columns: 1fr;}
-    .fee_structure_grid ul li:nth-child(2){padding-left: 0;}
-    .fee_structure_grid ul li:nth-child(2){text-align: center;border: none;}
-    .fee_structure_grid ul li h4 ,.fee_structure_grid ul li p{text-align: center;}
-        .career_bx li {
-        padding: 2rem 2rem;
-    }
+    .program_details_grid { grid-template-columns: repeat(2, 1fr); }
+    #peo > ul li figcaption, #po > ul li figcaption, #pso > ul li figcaption, #peo > ul li .count, #po > ul li .count, #pso > ul li .count { font: var(--font-24); }
+    .fee_structure_grid ul { grid-template-columns: 1fr; }
+    .fee_structure_grid ul li:nth-child(2) { padding-left: 0; }
+    .fee_structure_grid ul li:nth-child(2) { text-align: center; border: none; }
+    .fee_structure_grid ul li h4 ,.fee_structure_grid ul li p { text-align: center; }
+    .career_bx li { padding: 2rem 2rem; }
+    .apply_admission_grid { gap: 1.5rem; }
+        .apply_admission_grid .apply_cnt h4 { max-width: 93%; }
+    .career_bx { grid-template-columns: repeat(3, 1fr); }
+    #peo > ul > li, #po > ul > li, #pso > ul > li{grid-template-columns: 6rem auto;}
+
+
 
 }
 @media(max-width:575px) {
@@ -265,4 +270,14 @@ table td { white-space: nowrap; }
     .apply_contact{text-align: center;}
     .elgibility_grid{padding: 1.5rem;}
     .prgm_overview_bx{grid-template-columns: 1fr;}
+    .career_bx { grid-template-columns: repeat(2, 1fr);  }
+    #peo > ul > li, #po > ul > li, #pso > ul > li { grid-template-columns: 1fr; }
+    #peo > ul li p, #po > ul li p, #pso > ul li p{padding-left: 0;}
+    #peo > ul li figcaption, #po > ul li figcaption, #pso > ul li figcaption, #peo > ul li .count, #po > ul li .count, #pso > ul li .count{margin-bottom: 1rem;}
+    .program_details_grid { grid-template-columns: 1fr; }    .program_details_Bx {
+        padding: 1.2rem .8rem;
+    }.elgibility_grid{grid-template-columns: 1fr;}
+
+
  }
+
