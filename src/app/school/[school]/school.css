@@ -1691,21 +1691,40 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .health_list ul{padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem;}
 .school-school-of-business-management .health_list ul li{background:var(--color-white);font:var(--font-16);text-align:center;padding-block:4.8rem 5.5rem;padding-inline:4.1rem;font-weight:300;line-height:1.6;list-style:none;position:relative;}
 .school-school-of-business-management .health_list ul li:before{content:"";z-index:9;background:linear-gradient(to right,var(--color-fa) 0%,var(--color-fa) 40%,var(--color-cf) 40%,var(--color-cf) 100%);width:30%;max-width:30%;height:2px;margin:0 auto;position:absolute;bottom:0;left:0;right:0;}
-.school-school-of-business-management .vision_grid{display:grid;grid-template-columns:repeat(2,1fr);}
-.school-school-of-business-management .vision_list{background-color:var(--color-cf);padding:5rem;position:relative;}
-.school-school-of-business-management .vision_list p{ color: var(--color-white); padding-bottom: 3rem; font: var(--font-16); font-weight: var(--fw-300);}
-.school-school-of-business-management .vision_mission p{ padding-bottom: 3rem; font: var(--font-16); font-weight: var(--fw-300);}
 
-.school-school-of-business-management .vision_list h4{font:var(--font-21);margin-bottom:5rem;font-weight:500;color:var(--color-white);position:relative;z-index:1;}
-.school-school-of-business-management .vision_list ul li{list-style:none;position:relative;font:var(--font-16);font-weight:var(--fw-300);margin-bottom:2.5rem;padding-left:2.4rem;color:var(--color-white);position:relative;z-index:1;}
-.school-school-of-business-management .vision_mission{padding:6.5rem 6rem 10rem 15rem;position:relative;}
-.school-school-of-business-management .vision_mission h4{font:var(--font-21);margin-bottom:5rem;font-weight:500;color:var(--color-cf);}
-.school-school-of-business-management .vision_mission ul,.vision_list ul{padding:0;margin:0;}
-.school-school-of-business-management .vision_mission ul li{font:var(--font-16);font-weight:var(--fw-300);margin-bottom:2.5rem;list-style:none;position:relative;padding-left:2.4rem;}
-.school-school-of-business-management .vision_mission ul li:before{content:"";background-color:var(--color-f9);border-radius:50%;width:.8rem;height:.8rem;position:absolute;top:.9rem;left:0;}
-.school-school-of-business-management .vision_list ul li:before{content:"";background-color:var(--color-f9);border-radius:50%;width:.8rem;height:.8rem;position:absolute;top:.9rem;left:0;}
-.school-school-of-business-management .vision_list .overlays{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;}
-.school-school-of-business-management .health_vision{padding-block:10rem;}
+
+
+.school-school-of-business-management .sch_vis_misgrid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; display: grid; }
+.school-school-of-business-management .sch_vis_misgrid .sch_vision { background-color: var(--color-cf); padding: 6rem 10rem 6.9rem 12.5rem; position: relative;}
+.school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 6rem 12.5rem 0.8rem 10rem; }
+.school-school-of-business-management .sch_vis_misgrid h5 { margin-bottom: 5rem; color: var(--color-cf); font-weight: 500; }
+.school-school-of-business-management .sch_vis_misgrid .sch_vision h5 { color: var(--color-white); }
+.school-school-of-business-management .sch_vis_misgrid .sch_vision h6 { font: var(--font-21); color: var(--color-white); font-weight: 300; line-height: 1.8; }
+.school-school-of-business-management .sch_vis_misgrid .sch_mission ul li { font: var(--font-16); font-weight: var(--fw-300); margin-bottom:2.5rem; }
+.school-school-of-business-management .sch_vis_misgrid .sch_mission ul li:before{ background-color: var(--color-f2); width: 0.7rem; height: 0.7rem;}
+.school-school-of-business-management .sch_dir_msg { padding-block: 12rem 15rem; position: relative; padding-inline: 13.5rem; }
+.school-school-of-business-management .sch_dir_msg .container-fluid{ padding-inline: 0;}
+.school-school-of-business-management .sch_dir_msg_grid { display: grid; grid-template-columns: 60rem auto; gap: 15rem; align-items: start; align-items: center; position: relative; z-index: 9; padding-right: 8rem; }
+.school-school-of-business-management .sch_direct_msg{background:url(/images/director_msg.webp); background-size: cover; padding-top: 12.5rem; position: relative;}
+.school-school-of-business-management .sch_direct_msg::after{content:"";position:absolute;top:0;left:0; width:65.8rem;height:100%; background:url(/images/school_dean_path.svg) no-repeat;background-position:right 0 center; background-color: var(--color-06);}
+
+.school-school-of-business-management .sch_value_grid .sch_value { padding: 6rem 0rem 0.8rem 10rem; position: relative; }
+.school-school-of-business-management .sch_value_grid .sch_value:after { content: ""; z-index: 9; background: linear-gradient(to right, var(--color-cf) 0%, var(--color-cf) 70%, var(--color-fa) 70%, var(--color-fa) 100%); width: 63%; max-width: 63%; height: .4rem; margin: 0 auto; position: absolute; bottom: 0rem; left: 0; right:3rem; }
+
+.school-school-of-business-management .health_vision{ padding-top: 5rem;}
+.school-school-of-business-management .sch_value h5 { color: var(--color-cf); margin-bottom: 5rem; font-weight: 500; }
+.school-school-of-business-management .sch_value blockquote { color: var(--color-black); font: var(--font-30); font-weight: 200; max-width: 38.7rem; }
+.school-school-of-business-management .sch_value_grid { border-bottom: 1px solid var(--color-de); padding-inline: 12.5rem; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 2.5rem; padding-bottom: 12rem; display: grid; }
+.school-school-of-business-management .sch_value ul li { font: var(--font-16); font-weight: var(--fw-300); margin-bottom: 2.5rem; }
+
+
+.school-school-of-business-management thead > tr > th:nth-child(-n+2){ padding-inline: 2.3rem;}
+.item-content .table_er th, .item-content .table_er td{ border: 1px solid #ddd;}
+.school-school-of-business-management .sch_vis_misgrid .sch_vision:before { content: ""; z-index: 0; opacity: .4; background-image: url(/images/school_vision.svg); background-repeat: repeat; width: 22.5rem; height: 100%; position: absolute; top: 0; bottom: 0; right: 0; }
+
+.school-school-of-business-management .about_soet .school_title{ padding-bottom: 3rem;}
+.school-school-of-business-management .about_soet .school_title blockquote{ padding-bottom: 0;}
+
 .school-school-of-business-management .health_btom{padding-block:12rem 15rem;padding-inline:13.5rem;position:relative;}
 .school-school-of-business-management .health_btom_msg{background:url(/images/director_msg.webp) 0 0 / cover;padding-top:12.5rem;position:relative;}
 .school-school-of-business-management .health_btom_msg:after{content:"";content:"";background:url(/images/school_dean_path.svg) right 0 center no-repeat;background-color:var(--color-06);width:65.8rem;height:100%;position:absolute;top:0;left:0;background-repeat:no-repeat;background-size:cover;}
@@ -1734,3 +1753,30 @@ to { stroke-dashoffset: 0; }
 .research_paper .head_title{ padding-bottom: 3rem;}
 .research_section .item-content{ padding-top: 3rem;}
 .research_section .table_er{ display: table!important;}
+
+.research_paper_grid{ display: grid; grid-template-columns: 25% auto; gap: 5rem;}
+.research_paper_grid .research_paper:first-child ul{grid-template-columns: repeat(1, 1fr);}
+
+
+@media (max-width:1536px){
+    .research_paper_grid { grid-template-columns: 22% auto; gap: 3rem;} 
+    .research_paper ul{ gap: 2rem;}
+    .research_paper ul li{ padding: 1rem 1.5rem;}
+    .school-school-of-business-management .sch_vis_misgrid .sch_vision{ padding: 5rem;}
+    .school-school-of-business-management .sch_vis_misgrid .sch_mission{ padding:5rem 5rem 0;}
+    .school-school-of-business-management .sch_vis_misgrid .sch_vision:before{ width: 15rem;}
+    .school-school-of-business-management .sch_value_grid{ padding-inline: 0; padding-bottom: 8rem;}
+    .school-school-of-business-management .sch_value_grid .sch_value{ padding: 0rem 5rem 0;}
+    .school-school-of-business-management .sch_value h5{ margin-bottom: 2.5rem;}
+    .school-school-of-business-management .sch_vis_misgrid .sch_mission ul li:before{ width: 0.5rem; height: 0.5rem;}
+    .school-school-of-business-management .sch_vis_misgrid h5{ margin-bottom: 2.5rem;}
+    .school-school-of-business-management .health_btom_msg { padding-top: 7.5rem; padding-bottom: 5rem; }
+    .school-school-of-business-management .health_btom { padding-block: 6rem 10rem; padding-inline: 3.5rem; position: relative; }
+    .school-school-of-business-management .health_btom_grid { z-index: 9; grid-template-columns: 36rem auto; align-items: center; gap: 5rem; padding-right: 0; display: grid; position: relative; }
+    .school-school-of-business-management .health_btom_msg:after{ width: 50rem;}
+}
+
+@media (max-width:1536px){
+    .school-school-of-business-management .health_btom_msg:after{ width: 40rem;}
+
+}
