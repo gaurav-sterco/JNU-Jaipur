@@ -26,7 +26,7 @@
 .school_slider_logo:not(:has(figure img)) { gap: 0; }
 .school_slider_logo:not(:has(figure img)) p {padding-left: 0; max-width: 40rem; border-left: 0; }
 
-.school_slider_logo p{font:var(--font-14);color:var(--color-white);font-weight:300;max-width:31rem;padding-block:1rem;border-left:1px solid #ccc;padding-left:3rem;}
+.school_slider_logo p{font:var(--font-16);color:var(--color-white);font-weight:300;max-width:31rem;padding-block:1rem;border-left:1px solid #ccc;padding-left:3rem;}
 .school_banner .school_swiper .swiper-slide:before{content:"";z-index:0;opacity:.69;background:linear-gradient(to right,#000 0%,#0000 100%) no-repeat;width:142.6rem;position:absolute;top:0;bottom:0;left:0;}
 .school_swiper .school_pagination { position: absolute; bottom: 10rem; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; align-items: center; gap: 12px; }
 .school_swiper .school_pagination .swiper-pagination-bullet { width: 24px; height: 24px; margin: 0 !important; background: transparent; opacity: 1; position: relative; display: flex; align-items: center; justify-content: center; }
@@ -1757,7 +1757,7 @@ to { stroke-dashoffset: 0; }
 
 .research_paper_grid{ display: grid; grid-template-columns: 25% auto; gap: 5rem;}
 .research_paper_grid .research_paper:first-child ul{grid-template-columns: repeat(1, 1fr);}
-
+.school-school-of-business-management .load_more_btn{ padding-top: 4rem;}
 
 @media (max-width:1536px){
     .research_paper_grid { grid-template-columns: 22% auto; gap: 3rem;} 
@@ -1777,7 +1777,57 @@ to { stroke-dashoffset: 0; }
     .school-school-of-business-management .health_btom_msg:after{ width: 50rem;}
 }
 
-@media (max-width:1536px){
+@media (max-width:1366px){
     .school-school-of-business-management .health_btom_msg:after{ width: 40rem;}
 
 }
+
+@media (max-width:991px){
+    .school-school-of-business-management .about_soet { padding-block: 7rem 3rem; }
+    .school-school-of-business-management .load_more_btn{ padding-top: 4rem;}
+    .research_paper_grid { grid-template-columns: 100%; gap: 3rem; }
+    .research_paper { margin-block: 3rem; }
+    .research_paper ul { grid-template-columns: repeat(2, 1fr);}
+    .research_section .table_er { display: block !important; }
+    .school-school-of-business-management .health_vision { padding-top: 0; }
+    .school-school-of-business-management .sch_vis_misgrid { grid-template-columns: repeat(1, 1fr); gap: 0.5rem; display: grid; }
+    .school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 2rem 5rem 0; }
+    .school-school-of-business-management .sch_value_grid{grid-template-columns: repeat(1, 1fr); padding-bottom: 4rem;}
+}
+
+.research_grid_section{ display: grid; grid-template-columns: repeat(2, 1fr);margin-top: 5rem; gap: 3rem;}
+.research_left ul{ padding: 0; }
+.research_left ul li{ padding-block: 4rem; border-bottom: 1px solid #ddd; font: var(--font-18); font-weight: 500;}
+.research_left ul li:last-child{ border-bottom: 0;}
+.research_left ul li h4{ font: var(--font-48); color: var(--color-06);}
+.research_left ul li:first-child{ padding-top: 0;}
+.research_right{ background-color: var(--color-06); border-radius: 2rem; padding: 3rem;}
+.research_right *{ color: var(--color-white);}
+.patent_design{ border-top: 1px solid #ffffff3d; padding-top: 4rem; margin-top: 4rem;}
+.research_right h2{ display: inline-block; background-color: #ffffff29; padding:1rem 2rem; font: var(--font-24); border-radius: 2rem; margin-bottom: 2rem;}
+.research_right h3{ margin-bottom: 2rem;}
+.patent_design h5{ font: var(--font-21); margin-bottom: 2rem;}
+.patent_design p{ font: var(--font-24);}
+.research_left p{ font: var(--font-24); color: var(--color-38);}
+
+
+.school-school-of-business-management .our_department_list:has(li:nth-child(7)) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* 6 or fewer items: 3 columns */
+.school-school-of-business-management .our_department_list:not(:has(li:nth-child(7))) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.school-school-of-business-management .our_department_list li:nth-child(4n+4) {
+    border-right: 1px solid #70707040;
+}
+
+.school-school-of-business-management .our_department_list li:last-of-type{ border-right: 0;}
+
+.happ_card_image:after{ opacity: 0.6;}
