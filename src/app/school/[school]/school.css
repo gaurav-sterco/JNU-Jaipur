@@ -1776,7 +1776,20 @@ to { stroke-dashoffset: 0; }
     .school-school-of-business-management .health_btom_msg:after{ width: 50rem;}
 }
 
-@media (max-width:1536px){
+@media (max-width:1366px){
     .school-school-of-business-management .health_btom_msg:after{ width: 40rem;}
 
+}
+
+@media (max-width:991px){
+    .school-school-of-business-management .about_soet { padding-block: 7rem 3rem; }
+    .school-school-of-business-management .load_more_btn{ padding-top: 4rem;}
+    .research_paper_grid { grid-template-columns: 100%; gap: 3rem; }
+    .research_paper { margin-block: 3rem; }
+    .research_paper ul { grid-template-columns: repeat(2, 1fr);}
+    .research_section .table_er { display: block !important; }
+    .school-school-of-business-management .health_vision { padding-top: 0; }
+    .school-school-of-business-management .sch_vis_misgrid { grid-template-columns: repeat(1, 1fr); gap: 0.5rem; display: grid; }
+    .school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 2rem 5rem 0; }
+    .school-school-of-business-management .sch_value_grid{grid-template-columns: repeat(1, 1fr); padding-bottom: 4rem;}
 }
