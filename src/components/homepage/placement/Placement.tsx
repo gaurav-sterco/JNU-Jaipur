@@ -266,9 +266,7 @@ export default function HomePlacement({data, modular}:PlacementPropsInterface) {
 
                                 <div className="placement_logo_pagination"></div>
                             </div>
-                        )}
-
-                        
+                        )}                        
                     </div>
                 </div>
             </div>

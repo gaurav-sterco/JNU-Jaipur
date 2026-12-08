@@ -60,6 +60,7 @@
     .alumni_slider_section .swiper-slide .alumni_logo img{max-height:7.4rem;}
     .alumni_msg_desc{ min-height: 6.5rem;}
 }
+
 @media(max-width:1366px){
     .alumni_msg_desc {
         min-height: 4.5rem;

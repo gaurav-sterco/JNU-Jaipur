@@ -4,17 +4,19 @@ export function InitReadMore(root: HTMLElement): () => void {
 
   buttons.forEach((btn) => {
     const block = btn.closest<HTMLElement>(".read-block") ?? btn.parentElement;
-    const moreTexts = block?.querySelectorAll<HTMLElement>(".more-text");
+    const moreTexts = Array.from(
+      block?.querySelectorAll<HTMLElement>(".more-text") ?? [],
+    );
     const MORE = btn.dataset.more ?? "+";
     const LESS = btn.dataset.less ?? "-";
     const hideContent = btn.classList.contains("read-btn--label");
-    const targetSections: HTMLElement[] = [];
     const sourceSection = btn.closest<HTMLElement>("section");
-    const targetSelector =
-      btn.dataset.target ??
-      ".health_vision, .health_btom.hero_bg_pattern, .about_soet";
+    const targetSections: HTMLElement[] = [];
 
     if (hideContent) {
+      const targetSelector =
+        btn.dataset.target ??
+        ".health_vision, .health_btom.hero_bg_pattern, .about_soet";
       let sibling = sourceSection?.nextElementSibling ?? null;
 
       targetSelector.split(",").forEach((selector) => {
@@ -28,70 +30,106 @@ export function InitReadMore(root: HTMLElement): () => void {
       });
     }
 
-    const blockquotes = block?.querySelectorAll<HTMLElement>("blockquote");
-    const sectionBlockquotes =
-      sourceSection?.querySelectorAll<HTMLElement>(".read-block blockquote");
-    const contentTargets = moreTexts?.length
-      ? Array.from(moreTexts)
-      : hideContent
-        ? Array.from(blockquotes?.length ? blockquotes : sectionBlockquotes ?? [])
-        : [];
+    let contentTargets = moreTexts;
+    if (!contentTargets.length && hideContent) {
+      const own = block?.querySelectorAll<HTMLElement>("blockquote");
+      const fallback = sourceSection?.querySelectorAll<HTMLElement>(
+        ".read-block blockquote",
+      );
+      contentTargets = Array.from((own?.length ? own : fallback) ?? []);
+    }
+
     const targets = [...new Set([...contentTargets, ...targetSections])];
     if (!targets.length) return;
 
-    const initialHiddenStates = targets.map((target) =>
-      target.hidden,
-    );
-    const initialActiveStates = Array.from(moreTexts ?? [], (moreText) =>
-      moreText.classList.contains("active"),
-    );
-    const initialButtonHidden = btn.classList.contains("d-none");
     const buttonContainer = btn.closest<HTMLElement>(".load_more_btn") ?? btn;
+    const initialHidden = targets.map((target) => target.hidden);
+    const initialActive = moreTexts.map((el) => el.classList.contains("active"));
     const initialContainerHidden = buttonContainer.classList.contains("d-none");
-    if (!hideContent) {
-      btn.textContent = MORE;
-    }
+    const initialText = btn.textContent;
+
+    // Create the "Read Less" button at the bottom of the last section
+    let lessWrap: HTMLDivElement | null = null;
+    let lessBtn: HTMLAnchorElement | null = null;
 
     if (hideContent) {
-      targets.forEach((target) => {
-        target.hidden = true;
-      });
-      btn.setAttribute("aria-expanded", "false");
+      const lastSection =
+        targetSections[targetSections.length - 1] ?? sourceSection;
+      const parent =
+        lastSection?.querySelector<HTMLElement>(".container") ?? lastSection;
+
+      if (parent) {
+        lessWrap = document.createElement("div");
+        lessWrap.className = "load_more_btn";
+
+        lessBtn = document.createElement("a");
+        lessBtn.href = "#";
+        lessBtn.className = `${btn.className} read_less`;
+        lessWrap.classList.add("read_less_wrap");
+        lessBtn.setAttribute("role", "button");
+        lessBtn.textContent = btn.dataset.less ?? "Read Less";
+
+        const icon = btn.querySelector("span");
+        if (icon) lessBtn.append(" ", icon.cloneNode(true));
+
+        lessWrap.appendChild(lessBtn);
+        parent.appendChild(lessWrap);
+      }
     }
 
-    const onClick = (e: Event) => {
-      e.preventDefault();
-      const active = hideContent
-        ? targets[0].hidden === true
-        : !moreTexts?.[0].classList.contains("active");
+    let isOpen = false;
 
+    const setOpen = (open: boolean) => {
+      isOpen = open;
       targets.forEach((target) => {
-        target.hidden = !active;
+        target.hidden = !open;
       });
-      moreTexts?.forEach((moreText) => {
-        moreText.classList.toggle("active", active);
-      });
-      btn.setAttribute("aria-expanded", String(active));
+      moreTexts.forEach((el) => el.classList.toggle("active", open));
+      btn.setAttribute("aria-expanded", String(open));
+
       if (hideContent) {
-        buttonContainer.classList.add("d-none");
+        buttonContainer.classList.toggle("d-none", open);
+        if (lessWrap) lessWrap.hidden = !open;
       } else {
-        btn.classList.toggle("active", active);
-        btn.textContent = active ? LESS : MORE;
+        btn.classList.toggle("active", open);
+        btn.textContent = open ? LESS : MORE;
       }
     };
 
-    btn.addEventListener("click", onClick);
+    if (hideContent) {
+      setOpen(false);
+    } else {
+      isOpen = initialActive[0] ?? false;
+      btn.textContent = MORE;
+    }
+
+    const onMore = (e: Event) => {
+      e.preventDefault();
+      setOpen(hideContent ? true : !isOpen);
+    };
+
+    const onLess = (e: Event) => {
+      e.preventDefault();
+      setOpen(false);
+      sourceSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    btn.addEventListener("click", onMore);
+    lessBtn?.addEventListener("click", onLess);
+
     cleanups.push(() => {
-      btn.removeEventListener("click", onClick);
-      targets.forEach((target, index) => {
-        target.hidden = initialHiddenStates[index];
+      btn.removeEventListener("click", onMore);
+      lessBtn?.removeEventListener("click", onLess);
+      lessWrap?.remove();
+      targets.forEach((target, i) => {
+        target.hidden = initialHidden[i];
       });
-      moreTexts?.forEach((moreText, index) => {
-        moreText.classList.toggle("active", initialActiveStates[index]);
+      moreTexts.forEach((el, i) => {
+        el.classList.toggle("active", initialActive[i]);
       });
-      btn.classList.toggle("d-none", initialButtonHidden);
       buttonContainer.classList.toggle("d-none", initialContainerHidden);
       btn.classList.remove("active");
+      if (!hideContent) btn.textContent = initialText;
     });
   });
 
