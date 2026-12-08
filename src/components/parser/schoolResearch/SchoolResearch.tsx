@@ -45,7 +45,9 @@ export default async function SchoolResearch() {
                             <p>{item.short_description}</p>
                         )}
                     </figcaption>
-                    <a href={item?.slug} className="overlap_btn"></a>
+                    {parentSlug !== 'department' && (
+                        <a href={item?.slug} className="overlap_btn"></a>
+                    )}
                 </div>
             ))}
             

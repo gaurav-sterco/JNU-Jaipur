@@ -1,4 +1,5 @@
 .placement_section{padding-block:15rem 0;}
+.placement_section.depat_placement_section{padding-block: 0;}
 .placement_wrapper{background-color:var(--color-white);padding-block:8.5rem 0;}
 .placement_header{display:grid;justify-content:space-between;grid-template-columns:39% auto;}
 .placement_header_right{display:grid;align-items:center;grid-template-columns:50rem 3rem;justify-content:space-between;gap:6rem;padding-top:5rem;}

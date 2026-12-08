@@ -30,6 +30,7 @@ import ApplyNowForm from '@/components/parser/applyNowForm/ApplyNowForm';
 import UserRegistration from '@/components/parser/register/UserRegistration';
 import RecaptchaProvider from '@/components/recaptcha/RecaptchaProvider';
 import SchoolPrograms from '@/components/parser/schoolPrograms/SchoolPrograms';
+import DepartmentEnquiryForm from '@/components/parser/departmentForm/DepartmentEnquiryForm';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -212,11 +213,12 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "campusTourForm") return <CampusTourForm  />;
                 if (domNode.attribs.id === "alumni_registration_form") return <AlumniRegistrationForm  />;
                 if (domNode.attribs.id === "school_happenings") return <SchoolHappening data={data} params={params}  />;
+                if (domNode.attribs.id === "department_happenings") return <SchoolHappening data={data} params={params}  />;
                 if (domNode.attribs.id === "placment_registration_form") return <PlacementRegistrationForm  />;
                 if (domNode.attribs.id === "recruiter_registration_form") return <RecruiterRegistrationForm  />;
                 if (domNode.attribs.id === "apply_now_form") return <ApplyNowForm  />;
                 if (domNode.attribs.id === "user_register") return <UserRegistration  />;
-                // if (domNode.attribs.id === "department_enquiry_form") return <EnquiryForm />;
+                if (domNode.attribs.id === "department_enquiry_form") return <DepartmentEnquiryForm />;
             }
         }
     }

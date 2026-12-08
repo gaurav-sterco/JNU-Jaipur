@@ -27,13 +27,19 @@ export default async function SchoolDepartments() {
             {departments.map((department) => {
                 const dName = department.name.replace(/^department of\s*/i, '');
 
-                return (
+                return department.slug === 'department-of-computer-science' ? (
+                    <li key={department.id}>
+                            <span>{dName}</span>
+                            {/* <figure><img src="/images/icons/nav-arrow-next.svg" alt="next arrow" /></figure> */}
+                            <Link href={`${BASE_URL}department/${department.slug}`} className="overlap_btn"></Link>
+                    </li>
+                ) : (
                     <li key={department.id}>
                         <span>{dName}</span>
                         {/* <figure><img src="/images/icons/nav-arrow-next.svg" alt="next arrow" /></figure> */}
                         {/* <Link href={`${BASE_URL}department/${department.slug}`} className="overlap_btn"></Link> */}
                     </li>
-                )
+                );
             })}
         </ul>
     )

@@ -9,6 +9,8 @@ import '@/components/homepage/placement/placement.css';
 import '@/components/homepage/research/research.css'
 import '@/components/homepage/faqs/faq.css'
 import '@/components/homepage/happenings/happenings.css'
+import ComingSoon from "@/components/common/comingSoon/ComingSoon";
+import DepartmentHeader from "@/components/header/DepartmentHeader";
 
 export default async function DepartmentHomePage({params, searchParams}:{params:Promise<{department:string}>; searchParams:Promise<{search?:string; duration?:string; school?:string;}>}) {
     const {...resolvedSearchParams} = await searchParams;
@@ -25,10 +27,11 @@ export default async function DepartmentHomePage({params, searchParams}:{params:
 
     const combineHTML = Object.values(cmsData).join('');
 
-    if(!cmsData || cmsData?.length === 0) return <SchoolNoData />
+    if(!cmsData || cmsData?.length === 0) return <ComingSoon />
 
     return (
         <>
+            <DepartmentHeader customClass="school_header" />
             <ReactParserDynamic html={combineHTML} searchParams={resolvedSearchParams} />
         </>
     )
