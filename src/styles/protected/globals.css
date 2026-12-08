@@ -521,7 +521,7 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
     position: absolute;
     inset: 0;
       background: linear-gradient(#000000 0%, #000 100%);
-    opacity: 0.4;
+    opacity: 0.6;
     pointer-events: none;
 }
 
@@ -626,4 +626,8 @@ filter:none;
   }
 
   .image, .image2{ opacity: 1;}
+}
+
+[data-load-trigger].read_less img {
+    transform: rotate(-90deg);
 }
