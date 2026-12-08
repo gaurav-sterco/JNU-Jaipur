@@ -1742,6 +1742,7 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .about_soet{ padding-block: 0;}
 .load_more_btn a, .load_more_btn .load_btn { font: var(--font-16); color: var(--color-cf); align-items: center; gap: 1.5rem; display: flex; }
 .load_more_btn a span img, .load_more_btn .load_btn span img { transform: rotate(90deg); }
+.load_more_btn.read_less_wrap span img{transform: rotate(-90deg);}
 .load_more_btn a span, .load_more_btn .load_btn span { border: 1px solid var(--color-cf); text-align: center; width: 3rem; height: 3rem; padding: .7rem 1rem; display: block; }
 .sch_dir_msg_author { padding-top: 3.2rem;}
 .research_paper{ margin-block: 8rem;}

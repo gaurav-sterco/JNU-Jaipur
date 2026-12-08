@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
   experimental: {
 
   },
+  serverExternalPackages: ['svg-captcha'],
   images: {
     unoptimized: true,
     remotePatterns: [

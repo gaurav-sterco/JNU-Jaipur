@@ -627,3 +627,7 @@ filter:none;
 
   .image, .image2{ opacity: 1;}
 }
+
+[data-load-trigger].read_less img {
+    transform: rotate(-90deg);
+}

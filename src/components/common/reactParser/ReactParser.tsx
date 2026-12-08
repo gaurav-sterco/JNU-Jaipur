@@ -30,6 +30,7 @@ import ApplyNowForm from '@/components/parser/applyNowForm/ApplyNowForm';
 import UserRegistration from '@/components/parser/register/UserRegistration';
 import RecaptchaProvider from '@/components/recaptcha/RecaptchaProvider';
 import SchoolPrograms from '@/components/parser/schoolPrograms/SchoolPrograms';
+// import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
     search?: string;
@@ -215,7 +216,7 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "recruiter_registration_form") return <RecruiterRegistrationForm  />;
                 if (domNode.attribs.id === "apply_now_form") return <ApplyNowForm  />;
                 if (domNode.attribs.id === "user_register") return <UserRegistration  />;
-                
+                // if (domNode.attribs.id === "department_enquiry_form") return <EnquiryForm />;
             }
         }
     }
