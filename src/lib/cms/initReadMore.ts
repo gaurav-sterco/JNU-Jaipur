@@ -62,7 +62,7 @@ export function InitReadMore(root: HTMLElement): () => void {
     const onClick = (e: Event) => {
       e.preventDefault();
       const active = hideContent
-        ? targets[0].hidden
+        ? targets[0].hidden === true
         : !moreTexts?.[0].classList.contains("active");
 
       targets.forEach((target) => {
