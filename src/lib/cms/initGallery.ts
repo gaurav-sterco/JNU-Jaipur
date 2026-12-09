@@ -15,8 +15,10 @@ export async function InitGallery(root: HTMLElement) {
 
     const { Fancybox } = await import("@fancyapps/ui");
 
-    // Bind Fancybox to all gallery elements
-    Fancybox.bind('[data-fancybox="gallery"]', {
+    const selector =
+      '[data-fancybox="gallery"], [data-fancybox="event-gallery"], [data-lightbox="event-gallery"]';
+
+    Fancybox.bind(selector, {
       Carousel: {
         infinite: true,
         Thumbs: false,

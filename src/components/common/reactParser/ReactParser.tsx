@@ -31,6 +31,9 @@ import UserRegistration from '@/components/parser/register/UserRegistration';
 import RecaptchaProvider from '@/components/recaptcha/RecaptchaProvider';
 import SchoolPrograms from '@/components/parser/schoolPrograms/SchoolPrograms';
 import DepartmentEnquiryForm from '@/components/parser/departmentForm/DepartmentEnquiryForm';
+import HomeEvents from '@/components/convocation/home/Events/HomeEvents';
+import ConvocationEventsSection from '@/components/convocation/home/ConvocationEventsSection';
+import ConvocationGallerySection from '@/components/convocation/home/ConvocationGallerySection';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -219,10 +222,12 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "apply_now_form") return <ApplyNowForm  />;
                 if (domNode.attribs.id === "user_register") return <UserRegistration  />;
                 if (domNode.attribs.id === "department_enquiry_form") return <DepartmentEnquiryForm />;
+                if (domNode.attribs.id === "convocation_events") return <ConvocationEventsSection data={data?.data?.modular?.['news-events']} />;
+                if (domNode.attribs.id === "convocation_gallery") return <ConvocationGallerySection data={data?.data?.modular?.gallery} />;
+                
             }
         }
     }
-
 
     return (
         <div id={containerId}>

@@ -27,6 +27,8 @@ import { initSOCSSIndustryTieSwiper } from "@/lib/cms/initSOCSSIndustryTieSwiper
 import { InitSchoolBannerSwiper } from "@/lib/cms/initSchoolBannerSwiper";
 import { initHomewhychooseSwiper } from "@/lib/cms/initHomewhychooseSwiper";
 import { initSchoolPlacementSwiper } from "@/lib/cms/initSchoolPlacementSwiper";
+import { InitConvocationHero } from "@/lib/cms/initConvocationHero";
+import { scheduleRefreshAOSSequence } from "@/components/common/aos";
 
 function waitForLayout() {
   return new Promise<void>((resolve) => {
@@ -71,8 +73,21 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
       }
 
       // Initialize gallery
-      if (root.querySelector('[data-fancybox="gallery"]')) {
+      if (
+        root.querySelector(
+          '[data-fancybox="gallery"], [data-fancybox="event-gallery"], [data-lightbox="event-gallery"]',
+        )
+      ) {
         const cleanup = await InitGallery(root);
+        cleanupFns.push(cleanup);
+      }
+
+      if (root.querySelector(".hero_swiper:not([data-swiper-init])")) {
+        const cleanup = await InitConvocationHero(root);
+        if (cancelled) {
+          cleanup();
+          return;
+        }
         cleanupFns.push(cleanup);
       }
 
@@ -232,6 +247,8 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
       if (root.querySelector(".common_accordion")) {
         cleanupFns.push(InitCommonAccordion(root));
       }
+
+      cleanupFns.push(scheduleRefreshAOSSequence());
     }
 
     init();
