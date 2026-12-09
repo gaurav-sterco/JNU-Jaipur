@@ -1831,3 +1831,66 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .our_department_list li:last-of-type{ border-right: 0;}
 
 .happ_card_image:after{ opacity: 0.6;}
+
+
+
+
+
+
+
+/* Beyond Classroom’s Section css */
+.beyond_classroom { padding-block: 20rem 0; }
+.beyond_classroom .beyond_title_header { text-align: center; }
+.beyond_classroom .beyond_title_header .font21 { margin-bottom: 2.4rem; color: var(--color-06); font-weight: 500; }
+.beyond_classroom .beyond_title_header .font42 { margin-bottom: 3.7rem; color: var(--color-cf); font-weight: var(--fw-300); }
+.beyond_classroom .beyond_title_header blockquote { font: var(--font-18); font-weight: 300; color: var(--color-23); margin-bottom: 3.7rem; padding-inline: 10rem; }
+.beyond_classroom .beyond_title_header a { border: 1px solid var(--color-cf); text-align: center; width: 3rem; height: 3rem; padding: .7rem 1rem; display: block; margin-inline: auto; }
+.auditorium_section .audi_btm_bx p { text-align: center; margin-top: 6.2rem; font: var(--font-16); font-weight: var(--fw-300); padding-inline: 17rem; }
+.academic_library .beyond_title_header { padding-inline: 2rem; }
+.beyond_auditorium_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 9.4rem; background-color: var(--color-23); padding-block: 1rem; }
+.beyond_auditorium_bx { display: grid; grid-template-columns: 83.4rem auto; gap: 1rem; }
+.beyond_stage_global { display: flex; align-items: center; flex-direction: column; padding-inline:4.6rem 3.2rem; justify-content: center; }
+.beyond_stage_global h4 { font: var(--font-60); color: var(--color-white); font-weight: 200; line-height: 1.03; }
+.beyond_stage_global p { font: var(--font-30); color: var(--color-white); font-weight: 200; margin-block: 2rem; }
+.beyond_stage_global a { min-width: 3rem; min-height: 3rem; width: 3rem; height: 3rem; border: 1px solid var(--color-white); text-align: center; display: block; padding: 0.7rem 1rem; margin-top: 3.2rem; }
+.beyond_stage_global a:hover { background-color: var(--color-white); }
+.beyond_stage_global a img { filter: brightness(0) invert(1); }
+.beyond_stage_global a:hover img { filter: brightness(1) invert(0); }
+.beyond_auditorium_bx figure img { height: 100%; object-fit: cover; }
+.beyond_auditorium_bx .acd_audi_slider .swiper-slide { position: relative; }
+.beyond_auditorium_bx .acd_audi_slider .swiper-slide img { opacity: 0.6; }
+.acd_audi_slider .slide_content { position: absolute; left: 4.1rem; bottom: 3.8rem; max-width: 53.3rem; z-index: 9; }
+.acd_audi_slider .slide_content p { color: var(--color-white); }
+.beyond_auditorium_grid_2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background-color: var(--color-23); padding-bottom: 1rem; }
+.beyond_audi_bx { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.beyond_audi_bluebx { background-color: var(--color-06); position: relative; padding: 4.3rem; }
+.beyond_audi_bluebx p { line-height: 2.6rem; font-weight: 300; color: var(--color-white); font: var(--font-18); font-weight: 300; max-width: 70%; }
+.beyond_audi_bluebx h3 { font: var(--font-56); font-weight: 400; margin-bottom: 1rem; line-height: 1.2; color: var(--color-white); }
+.beyond_audi_bluebx h3 sup { font: var(--font-30); font-weight: 400; top: -2.5rem; }
+.beyond_audi_whitebx { background-color: var(--color-white); position: relative; padding: 4.3rem; }
+.beyond_audi_whitebx p { color: var(--color-black); font: var(--font-24); line-height: 2.6rem; font-weight: 300; }
+.beyond_audi_whitebx h3 { font: var(--font-56); font-weight: 400; margin-bottom: 1rem; line-height: 1.2; color: var(--color-cf); }
+.beyond_audi_whitebx h3 sup { font: var(--font-30); font-weight: 400; top: -2.5rem; }
+.beyond_auditorium_grid_2 .bg-white { background-color: var(--color-white); }
+.beyond_audi_redbx { background-color: var(--color-white); position: relative; }
+.beyond_audi_redbx p { line-height: 2.6rem; font-weight: 300; color: var(--color-white); font: var(--font-18); max-width: 65%; }
+.beyond_audi_redbx h3 { font: var(--font-56); font-weight: 400; margin-bottom: 1rem; line-height: 1.2; color: var(--color-white); }
+.beyond_audi_redbx h3 sup { font: var(--font-30); font-weight: 400; top: -2.5rem; }
+.beyond_audi_redbx:after { position: absolute; top: 0; left: 0; background-color: #CF1E62; padding: 3.4rem 4.2rem; left: 0; bottom: 0; right: 0; content: ''; height: 100%; width: 100%; mix-blend-mode: multiply; opacity: 1; }
+.beyond_audi_redbx_overlay { position: absolute; top: 0; left: 0; padding: 3.4rem 4.2rem; left: 0; bottom: 0; right: 0; z-index: 9; }
+/* Beyond Classroom’s Section End */
+
+
+
+/* Global Dimensions Start */
+.global_dimen_gmain { padding-block: 12rem 11.9rem; background-color: var(--color-white); position: relative; }
+.global_dimen_gmain:before { content: ""; background: url(/images/global_dimen_pattren.webp) 0 0 / contain; max-width: 60rem; height: 100%; position: absolute; top: 0; left: 0; z-index: 9; width: 100%; }
+.global_dimen_gmain:after { content: ""; background-color: var(--color-cf); width: 60rem; height: 100%; position: absolute; top: 0; left: 0; z-index: 0; }
+.global_dimensionsmain{padding-bottom: 20rem;}
+.global_dimen_grid{display: grid;grid-template-columns: 49.2% auto;gap: 15rem;align-items: center;z-index: 9;position: relative;}
+.global_dimen_grid .globle_diem_rgt h5{color: var(--color-06);margin-bottom: 2.4rem;line-height: 2.7;}
+.global_dimen_grid .globle_diem_rgt h3{font-weight: var(--fw-300);line-height: 1.14;margin-bottom: 4.6rem;color: var(--color-cf);padding-right: 5rem;}
+.global_dimen_grid .globle_diem_rgt p{font: var(--font-16);font-weight: var(--fw-300);line-height: 1.62;margin-bottom: 3.6rem;padding-right: 6rem;}
+.global_dimen_grid .globle_diem_rgt a { border: 1px solid var(--color-cf); text-align: center; width: 3rem; height: 3rem; padding: .7rem 1rem; display: block; }
+
+/* Global Dimensions End */
