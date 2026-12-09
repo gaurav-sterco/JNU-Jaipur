@@ -1,4 +1,4 @@
-const MOBILE_QUERY = "(max-width: 767px)"; // match your breakpoint
+const MOBILE_QUERY = "(max-width: 991px)"; // match your breakpoint
 
 export function InitTabs(root: HTMLElement) {
   const tabGroups = root.querySelectorAll<HTMLElement>(".tabbed-content");

@@ -197,27 +197,24 @@ const MobileMenu = ({ isMobilemenu, setMobilemenu }: MobileMenuProps) => {
                             : undefined
                         }
                       >
-                       <div className="mobil_main_li">
-                         <Link
-                          href={item.url}
-                          onClick={closeMenu}
-                          {...linkProps(item)}
+                       <div className="mobil_main_li" aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.title}`}
+                            aria-expanded={isOpen}
+                            onClick={() =>
+                              setOpenMenu((prev) =>
+                                prev === item.url ? null : item.url
+                              )
+                            }>
+                         <button type="button"
                         >
                           {item.title}
-                        </Link>
+                        </button>
 
                         {/* arrow button only toggles the submenu */}
                         {hasChildren && (
                           <button
                             type="button"
                             className="submenu_toggle"
-                            aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.title}`}
-                            aria-expanded={isOpen}
-                            onClick={() =>
-                              setOpenMenu((prev) =>
-                                prev === item.url ? null : item.url
-                              )
-                            }
+                           
                           >
                             <span className="arrow" aria-hidden="true" />
                           </button>
