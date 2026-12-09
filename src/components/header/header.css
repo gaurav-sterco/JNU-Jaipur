@@ -189,7 +189,7 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
     .site_navbar{max-width: 29rem;}
     .sch_dropdown>.dropdown_toggle{ font: var(--font-18); min-width: 26.3rem;}
     .site_nav>li>a{ font: var(--font-21);}
-    .site_nav { gap: 3.5rem; }
+    .site_nav { gap: 3rem; }
     .nav_right button{padding-inline: 1.5rem;}
     
 

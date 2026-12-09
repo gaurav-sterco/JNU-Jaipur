@@ -560,7 +560,20 @@ to { stroke-dashoffset: 0; }
     .sbmrchwrap_caption{padding-top:6rem;margin-block:6rem 2.6rem;padding-inline:0;}
     .sbmrchwrap_caption > h5{margin-bottom:2.2rem;}
 }
+@media(max-width:991px){
+    .sbmrch_grid { grid-template-columns: 1fr; gap: 2rem; }
+    .sbmrch_caption { padding: 0;}
+    .sbmrch_caption:nth-child(odd) { padding: 0; }
+    .sbmrch_grid > figure:nth-child(1) { order: 1; }
+    .sbmrch_grid > .sbmrch_caption:nth-child(2) { order: 2; margin-bottom: 3rem; }
+    .sbmrch_grid > figure:nth-child(4) { order: 3;padding-inline: 0 0rem; }
+    .sbmrch_grid > .sbmrch_caption:nth-child(3) { order: 4; }
+    .sbmrchwrap_caption { padding-top: 3rem; margin-block: 3rem 2.6rem; }
+    .sbmrch_sec .sbmrch_wrapper .container { padding-inline: 0; }
+    .sbmrch_sec { padding-block: 3rem; }
 
+       
+}
 
 
 .sbmsrch_heighlight{position:relative;padding-bottom:10rem;z-index:1;}
@@ -573,13 +586,22 @@ to { stroke-dashoffset: 0; }
 .sbmsrch_hrighgrid .load_more_btn a span{border:1px solid var(--color-white);}
 .sbmsrch_hrighgrid .load_more_btn a span>img{filter:brightness(0) invert(1);}
 
-@media(max-width:1536px){
-    .sbmsrch_heighlight{padding-bottom:6rem;}
-    .sbmsrch_heighlight:after{max-height:35rem;}
-    .sbmsrch_hrighgrid > ul > li{padding:3.4rem 2.6rem;}
-    .sbmsrch_hrighgrid > ul{gap:1.9rem 1.5rem;padding-inline:0;}
-    .sbmsrch_hrighgrid .load_more_btn{padding-top:3.6rem;}
-}
+@media(max-width:1536px) {
+    .sbmsrch_heighlight { padding-bottom:6rem; }
+    .sbmsrch_heighlight:after { max-height:35rem; }
+    .sbmsrch_hrighgrid > ul > li { padding:3.4rem 2.6rem; }
+    .sbmsrch_hrighgrid > ul { gap:1.9rem 1.5rem; padding-inline:0; }
+    .sbmsrch_hrighgrid .load_more_btn { padding-top:3.6rem; }
+ }
+@media(max-width:991px) {
+    .sbmsrch_hrighgrid > ul { grid-template-columns: repeat(2, 1fr); }
+    .sbmsrch_heighlight { padding-bottom: 3rem; }
+   
+
+ }
+@media(max-width:767px) {
+    .sbmsrch_hrighgrid > ul { grid-template-columns: repeat(1, 1fr); }
+ }
 
 /* SOFD School About Start */
 
@@ -1160,34 +1182,10 @@ to { stroke-dashoffset: 0; }
 .global_outreach .global_reasearch{padding-block: 5rem 0;}
 }
 
+.education_facility_section { position: relative; }
+.education_facility_section::before { content: ""; position: absolute; top: -32rem; right: 0; width: 100%; height: 60rem; background-color: var(--color-cf); }
+.education_facility_section::after { content: ""; position: absolute; top:-32rem; right: 0; width: 100%; height: 60rem; background: url("/images/back_pattern.svg"); background-position: right 0 center; background-repeat: repeat; background-size: contain; opacity: 0.15; pointer-events: none; }
 
-
-.education_facility_section{ position: relative;}
-
-.education_facility_section::before {
-    content: "";
-    position: absolute;
-    top: -32rem;
-    right: 0;
-    width: 100%;
-    height: 60rem;
-    background-color: var(--color-cf);
-}
-
-.education_facility_section::after {
-    content: "";
-    position: absolute;
-    top:-32rem;
-    right: 0;
-    width: 100%;
-    height: 60rem;
-    background: url("/images/back_pattern.svg");
-    background-position: right 0 center;
-    background-repeat: repeat;
-    background-size: contain;
-    opacity: 0.15;
-    pointer-events: none;
-}
 
 .education_facility_section{ padding-bottom: 8rem;}
 .education_facility_grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 2.5rem; position: relative; z-index: 2;}
@@ -1207,12 +1205,38 @@ to { stroke-dashoffset: 0; }
 
 }
 @media (max-width:991px){
-        .scs_sch_about {
-        padding-block: 3rem 0;
-    }    .scs_sch_about .jnu_title_header {
-        padding-bottom: 2rem;
-    }
+    .scs_sch_about { padding-block: 3rem 0; }
+    .scs_sch_about .jnu_title_header { padding-bottom: 2rem; }
+    .school-school-of-education-about-soe .scss_vis_mis{margin-top: 3rem;}
+    .school-school-of-education-about-soe .sbm_misgrid .sbm_vision{padding: 2.5rem;}
+    .school-school-of-education-about-soe .scss_vis_mis .sbm_misgrid .sbm_mission{padding: 2.5rem;}
+    .school-school-of-education-about-soe .health_btom_grid{grid-template-columns: 1fr;}
+    .sbmtp_list{padding: 0;}
+    .sbmtp_list > .sbmtp_item{padding: 2.5rem;min-height: 100%;}
+    .sbmtp_list > .sbmtp_item > h5{margin-bottom: 1.5rem;}
+    .global_outreach .title_header > h5{margin-bottom: 1.5rem;}
+    .global_outreach .title_header{padding-bottom: 2rem;max-width: 100%;}
+    .global_outreach_grid{grid-template-columns: 1fr;gap: 3rem;margin-top: 3rem;}
+    .global_outreach_grid:after{display: none;}
+    .global_outreach_grid{border-bottom: none;}
+    .global_outreach_cnt{border-bottom: 0.1rem solid  #cecece;}
+    .global_outreach .global_reasearch{padding-block:2rem  0;}
+    .global_outreach{padding-block: 3rem;}
+    .global_outreach .global_reasearch > h5{margin-bottom: 2rem;}
+    .soe_education_grid ul{gap: 1.5rem;}
+    .soe_education_grid{margin-top: 3rem;}
+    .education_facility_section{padding-bottom:3rem;}
+
 }
+@media (max-width:767px) {
+ .soe_education_grid ul { grid-template-columns: 1fr; }
+.soe_education_grid ul li { min-height: 100%; }
+.education_facility_grid{grid-template-columns: 1fr;}
+.educ_grid_bx p{max-width: 100%;}
+.educ_grid_bx_2 p{max-width: 100%;padding-bottom: 2rem;}
+.educ_grid_bx, .educ_grid_bx_2{padding-inline: 0;}
+.educ_grid_bx_2:after{left: 0;}
+ }
 
 
 .solbs_about_ovr_img{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; align-items: center;}
@@ -1451,8 +1475,11 @@ to { stroke-dashoffset: 0; }
     .sasabt_grid { grid-template-columns: 1fr; gap: 1.5rem; }
     .sasabt_grid > figure { gap: 1.5rem; }
     .school-about-sohmct .sasabt_sec { padding-block: 3rem; }
-    .school-about-sohmct .sas_misgrid .sas_vision { padding-block: 1.5rem; }
+    .school-about-sohmct .sas_misgrid .sas_vision { padding-block: 1.5rem;padding-inline: 1.5rem; }
+    .school-about-sohmct .sas_misgrid .sas_mission{padding: 0 0 0 1.5rem;}
     .sohmct_high_grid ul { grid-template-columns: repeat(2, 1fr); gap: 1.5rem;padding-top: 0;}
+    .sohmct_high_grid ul > li{        min-height: 100%;
+        padding: 2rem;}
 
          
  }
@@ -1570,7 +1597,20 @@ to { stroke-dashoffset: 0; }
     .imsrc_facilities_img { padding-bottom: 8rem; }
     .imsrc_fct_grid ul h3{ margin-bottom: 1.5rem;}
 }
+@media (max-width:991px){
+    .imsrc_facilities { padding-block: 3rem 0; }
+    .imsrc_right { padding: 0; }
+    .imsrc_fct_grid { margin-top: 3rem; }
+    .imsrc_facilities_img { padding-bottom: 3rem; }
+    .imsrc_grid{grid-template-columns: 1fr;}
+    .imsrc_fct_grid{grid-template-columns: 1fr;}
+    .imsrc_facilities_grid{grid-template-columns: 1fr;}
+    .imcrc_cnt{max-width: 100%;}
 
+}
+@media (max-width:767px){
+    .imsrc_fct_grid ul{grid-template-columns: 1fr;}
+}
 .school-institute-for-medical-sciences-and-research-centre-about-imsrc .sch_vis_misgrid{ align-items: flex-start; margin-top: 12rem; }
 .school-institute-for-medical-sciences-and-research-centre-about-imsrc .sch_vis_misgrid .sch_vision h6{ max-width: 100%;}
 .school-institute-for-medical-sciences-and-research-centre-about-imsrc .sch_vis_misgrid .sch_vision { background-color: var(--color-cf); padding: 6rem 11.2rem 14.7rem 12.5rem; }
@@ -1607,6 +1647,18 @@ to { stroke-dashoffset: 0; }
     .expansion_bx { max-width: 100%; padding-left: 5rem; }
     .expansion_bx ul { margin-bottom: 2rem; }
 }
+@media (max-width:991px) {
+    .school-institute-for-medical-sciences-and-research-centre-about-imsrc .sch_vis_misgrid .sch_vision { padding: 2.4rem; margin-bottom: 0; }
+    .school-institute-for-medical-sciences-and-research-centre-about-imsrc .sch_vis_misgrid .sch_mission { padding: 0 0 0 2.4rem; }
+    .national_recognition { padding-block:2.5rem; }
+    .national_recognition_grid { grid-template-columns: 1fr; margin-top: 3rem; }
+    .national_recognition_bx { padding: 2.4rem; }
+    .national_recognition .national_recognition_grid:first-child { margin-bottom: 3rem; }
+    .expansion_bx { padding-left: 0; }
+
+
+ }
+
 
 
 .imsrc_campus_life{ position: relative; padding-block: 10.5rem 15rem;}
@@ -1667,12 +1719,42 @@ to { stroke-dashoffset: 0; }
     .integrated_research { padding: 4rem 3rem; }
 }
 
+@media (max-width:991px){
+        .imsrc_campus_life {
+        padding-block: 3rem;
+    }
+    .imsrc_campus_life .imsrc_campus_header h5{margin-bottom: 2.4rem;}
+    .imsrc_campus_life .imsrc_campus_header{padding-bottom: 2rem;}
+    .imsrc_campus_life_grid{grid-template-columns: 1fr;}
+    .looking_ahead_grid{margin-top: 3rem;grid-template-columns: 1fr;gap: 3rem;}
+    .looking_ahead_grid_bx{padding-left: 0;}
+    .school-institute-for-medical-sciences-and-research-centre-facilities .faci_grid figcaption p{padding-right: 0;}
+    .faci_grid figcaption{margin-top: 2.5rem;}
+    .school-institute-for-medical-sciences-and-research-centre-facilities .fac_reach{padding-block: 3rem;}
+    .school-institute-for-medical-sciences-and-research-centre-facilities .reach_grid{grid-template-columns: 1fr;}
+    .reach_grid2{grid-template-columns: 1fr;}
+    .school-institute-for-medical-sciences-and-research-centre-facilities .fac_reach_cont2{padding: 0;}
+    .fac_reach_cont{margin-right: 0;}
+    .school-institute-for-medical-sciences-and-research-centre-facilities .reach_grid .fac_reach_cont{order: 2;margin-bottom: 3rem;}
+    .integrated_research{padding: 3rem 1.3rem;}
+}
 
 
-
-
-
-
+@media (max-width:767px) {
+    .integrated_research ul { grid-template-columns: repeat(4, 1fr); gap: 2rem 2.5rem; }
+    .integrated_research ul li:after { right: 0; }
+    .integrated_commitment { padding-top: 3rem; }
+    .integrated_section { padding-bottom: 3rem; }
+    .faci_grid { grid-template-columns: 1fr; }
+    .health_facility > img { height: 44%; }
+ }
+@media (max-width:575px) {
+    .integrated_research ul { grid-template-columns: repeat(2, 1fr); }
+ }
+@media (max-width:480px) {
+    .integrated_research ul { grid-template-columns: repeat(1, 1fr); gap: 7rem; }
+    .integrated_research ul li:after { top: auto; bottom: -4rem; right: auto; transform: rotate(92deg); left: 46%; }
+ }
 
 
 
@@ -1779,11 +1861,12 @@ to { stroke-dashoffset: 0; }
 
 @media (max-width:1366px){
     .school-school-of-business-management .health_btom_msg:after{ width: 40rem;}
+    
 
 }
 
 @media (max-width:991px){
-    .school-school-of-business-management .about_soet { padding-block: 7rem 3rem; }
+    .school-school-of-business-management .about_soet { padding-block:  3rem; }
     .school-school-of-business-management .load_more_btn{ padding-top: 4rem;}
     .research_paper_grid { grid-template-columns: 100%; gap: 3rem; }
     .research_paper { margin-block: 3rem; }
@@ -1791,8 +1874,19 @@ to { stroke-dashoffset: 0; }
     .research_section .table_er { display: block !important; }
     .school-school-of-business-management .health_vision { padding-top: 0; }
     .school-school-of-business-management .sch_vis_misgrid { grid-template-columns: repeat(1, 1fr); gap: 0.5rem; display: grid; }
-    .school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 2rem 5rem 0; }
+    .school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 2rem 3.5rem 0; }
     .school-school-of-business-management .sch_value_grid{grid-template-columns: repeat(1, 1fr); padding-bottom: 4rem;}
+   .school-school-of-business-management .health_btom_grid { grid-template-columns: 1fr; }
+    .school-school-of-business-management .health_btom_grid figure { order: 2; position: relative; top: 0; }
+    .school-school-of-business-management .health_btom_msg:after { width: 100%; max-width: 100%; max-height: 40%; top: auto; bottom: 0; }
+    .school-school-of-business-management .health_btom_msg{padding-bottom: 3rem;}
+    .school-school-of-business-management .health_btom{        padding-block: 4rem;padding-inline: 0;}
+    .school-school-of-business-management .health_btom_content{margin: 0;}
+    .school-school-of-business-management .health_btom_msg{padding-block: 3rem;}
+    .school-school-of-business-management .sch_vis_misgrid .sch_vision{padding: 2.5rem;}
+    .school-school-of-business-management .sch_value_grid .sch_value{padding: 0 0 2rem 0;}
+    .school-school-of-business-management .sch_value_grid .sch_value:after{right: auto;}
+    
 }
 
 .research_grid_section{ display: grid; grid-template-columns: repeat(2, 1fr);margin-top: 5rem; gap: 3rem;}
@@ -1810,29 +1904,22 @@ to { stroke-dashoffset: 0; }
 .patent_design p{ font: var(--font-24);}
 .research_left p{ font: var(--font-24); color: var(--color-38);}
 
-
-.school-school-of-business-management .our_department_list:has(li:nth-child(7)) {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+@media (max-width:1536px){
 }
 
+@media (max-width:991px){
+.research_grid_section{grid-template-columns: 1fr;margin-top: 3rem;}
+.research_left ul li{padding-block: 2rem;}
+}
+@media (max-width:767px){}
+
+
+.school-school-of-business-management .our_department_list:has(li:nth-child(7)) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 /* 6 or fewer items: 3 columns */
-.school-school-of-business-management .our_department_list:not(:has(li:nth-child(7))) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.school-school-of-business-management .our_department_list li:nth-child(4n+4) {
-    border-right: 1px solid #70707040;
-}
-
-.school-school-of-business-management .our_department_list li:last-of-type{ border-right: 0;}
-
-.happ_card_image:after{ opacity: 0.6;}
-
-
+.school-school-of-business-management .our_department_list:not(:has(li:nth-child(7))) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.school-school-of-business-management .our_department_list li:nth-child(4n+4) { border-right: 1px solid #70707040; }
+.school-school-of-business-management .our_department_list li:last-of-type { border-right: 0; }
+.happ_card_image:after { opacity: 0.6; }
 
 
 
@@ -1927,13 +2014,13 @@ to { stroke-dashoffset: 0; }
 @media (max-width:991px){
         .global_dimensionsmain{margin-top: 3rem;padding-bottom: 3rem;}
         .global_dimen_grid{grid-template-columns: 1fr;}
-        .global_dimen_gmain:after{width: 100%;height: 40rem;}
+        .global_dimen_gmain:after{width: 100%;height: 40%;}
         .global_dimen_gmain:before{max-width: 100%;width: 100%;height: 40rem;}
         .global_dimen_gmain{padding-block: 3rem;}
         .global_dimen_grid{gap: 2.6rem;}
         .global_dimen_grid .globle_diem_rgt h5{margin-bottom: 1rem;}
         .global_dimen_grid .globle_diem_rgt h3,.global_dimen_grid .globle_diem_rgt p{margin-bottom: 1.5rem;padding: 0;}
 }
-@media (max-width:7686px){}
+@media (max-width:767px){}
 
 /* Global Dimensions End */

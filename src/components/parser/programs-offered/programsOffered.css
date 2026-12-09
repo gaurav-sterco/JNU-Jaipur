@@ -208,7 +208,7 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
    
     .program_over_left { display: none; }
     .program_over_right { width: 100%; padding: 0; }
-    .programs-page main { padding-top: 9.8rem; }
+    .programs-page main { padding-top: 6.7rem; }
     .program_details_section { padding-block: 3rem; }
     .program_overview { padding-block: 3rem; }
     #overview > h3 { margin-bottom: 2rem; }
