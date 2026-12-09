@@ -27,7 +27,7 @@ export default async function ConvocationPage() {
       <GallerySection /> */}
       <ReactParserDynamic
               html={combinedHtml}
-              data={data}
+              data={data} 
             />
     </>
   );
