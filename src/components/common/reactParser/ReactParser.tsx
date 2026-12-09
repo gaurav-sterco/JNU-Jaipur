@@ -223,7 +223,7 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "user_register") return <UserRegistration  />;
                 if (domNode.attribs.id === "department_enquiry_form") return <DepartmentEnquiryForm />;
                 if (domNode.attribs.id === "convocation_events") return <ConvocationEventsSection data={data?.data?.modular?.['news-events']} />;
-                if (domNode.attribs.id === "convocation_gallery") return <ConvocationGallerySection data={data?.data?.modular?.['news-events']} />;
+                if (domNode.attribs.id === "convocation_gallery") return <ConvocationGallerySection data={data?.data?.modular?.gallery} />;
                 
             }
         }
