@@ -7,6 +7,7 @@ import HeaderScroll from "./HeaderScroll";
 import HeaderNav from "./HeaderNav";
 import type { HamburgerMenuItem } from "./Header";
 import SchoolFilter from "../parser/schoolFilter/SchoolFilter";
+import MobileTabs from "./mobilemenu/MobileTabs";
 
 export interface ChildItemInterface {
   title: string;
@@ -121,7 +122,8 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
   const schoolId = (headerResponse.data as HeaderResponse)?.schoolId;
 
   return (
-    <HeaderScroll customClass={customClass}>
+    <>
+      <HeaderScroll customClass={customClass}>
       <div className="container-fluid">
         <div className="school_header_logo">
           <HeaderLogo />
@@ -143,5 +145,7 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
         
       </div>
     </HeaderScroll>
+    <MobileTabs />
+    </>
   );
 }
