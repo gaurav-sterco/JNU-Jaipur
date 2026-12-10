@@ -72,14 +72,21 @@
 .image_sec{padding-top: 0;}
 }
 
-@media (max-width:768px) {
+@media (max-width:767px) {
  .bottom_detail_grid { grid-template-columns: 1fr;gap: 2.7rem; }
  .last_heading h3{margin: 0;}
  .leadership_detail_section > .container-fluid{padding-inline: 1.5rem;}
  .welcome_text h1{font: var(--font-30);}
+     .detail_left {
+        padding: 1.5rem;
+    }    .content_sec {
+        padding: 1.5rem;
+    }
  }
 
-
+@media (max-width:575px){
+  .bottom_line{max-width: 36.8rem;width: 100%;}
+}
 
 
 .testimonials_detail_section { padding-block: 11rem; position: relative; }

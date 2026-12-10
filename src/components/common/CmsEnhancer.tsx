@@ -29,6 +29,7 @@ import { initHomewhychooseSwiper } from "@/lib/cms/initHomewhychooseSwiper";
 import { initSchoolPlacementSwiper } from "@/lib/cms/initSchoolPlacementSwiper";
 import { InitConvocationHero } from "@/lib/cms/initConvocationHero";
 import { scheduleRefreshAOSSequence } from "@/components/common/aos";
+import { InitSchoolReadMore } from "@/lib/cms/initSchoolReadMore";
 
 function waitForLayout() {
   return new Promise<void>((resolve) => {
@@ -242,6 +243,10 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
       // inside init(), with the others
       if (root.querySelector(".read-btn")) {
         cleanupFns.push(InitReadMore(root));
+      }
+
+      if (root.querySelector(".read-more-btn")) {
+        cleanupFns.push(InitSchoolReadMore(root));
       }
 
       if (root.querySelector(".common_accordion")) {

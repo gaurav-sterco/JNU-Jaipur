@@ -33,13 +33,19 @@
     .gallery_listing { padding-top:3rem;grid-template-columns: repeat(2,1fr); }
     .faculty_filter select { height: 3.8rem; padding-inline: 1.3rem 3rem; }
     .gallery_box { width: 100%; height:100%; }
-
+    .gallery_title{font: var(--font-21);}
+    
     
     }
 @media(max-width:767px) {
     .gallery_listing { padding-top:3rem;grid-template-columns: repeat(1,1fr); }
+    .gallery_info{padding-inline: 0;}
 
 }
+@media(max-width:575px) {.gallery_sec .faculty_filter{
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}}
 
 /* Galler End here */
 /* News & Events Start Here */

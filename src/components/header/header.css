@@ -1,4 +1,5 @@
 .main_header{position:fixed;top:0;left:0;width:100%;z-index:1090;padding-block:1.5rem;transition:all 0.5s ease;-webkit-transition:all 0.5s ease;-moz-transition:all 0.5s ease;-ms-transition:all 0.5s ease;-o-transition:all 0.5s ease;background-color:var(--color-f5);}
+.convocation_header{padding-block: 3.7rem 3rem;}
 /* School Home Page CSS Start */
 .main_header .logo_white{display: none;}
 .main_header.school_home_header .site_nav > li > a { color: var(--color-white); }
@@ -53,7 +54,7 @@
     .main_header.main_innerpage.header_fix .main_logo { display: none; }
     .main_header.main_innerpage.header_fix  .logo_white{ display: block!important; }
     .main_header.main_innerpage.header_fix .nav_right button img { filter: brightness(0) invert(); }
-    
+    .main_header.main_innerpage.header_fix .nav_right button.close_menu img{ filter: brightness() invert(0); }
 }
 
 
@@ -66,6 +67,7 @@
 .site_nav{display:flex;gap:7rem;margin-left:auto;padding:0;}
 .site_nav li{list-style:none;}
 .site_nav>li{position:relative;padding-bottom:2rem;margin-top:2rem;}
+.convocation_header .site_nav>li{    padding-bottom: 3rem; margin-top: 3rem;}
 .site_nav>li>a{font:var(--font-24);color:var(--color-black);font-weight:300;}
 .site_nav>li>a:hover{color:var(--color-06);}
 .site_nav>li>ul>li:not(:last-child){border-bottom:0.1rem solid rgba(0,0,0,0.1);}
@@ -184,12 +186,14 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
     .school-page main { padding-top: 9.7rem; }
     .main_header.school_header  .site_nav > li > a{font: var(--font-18);}
 }
-
+@media (max-width:1444px){
+.site_nav { gap: 2.2rem; }
+}
 @media (max-width:1366px){
     .site_navbar{max-width: 29rem;}
     .sch_dropdown>.dropdown_toggle{ font: var(--font-18); min-width: 26.3rem;}
     .site_nav>li>a{ font: var(--font-21);}
-    .site_nav { gap: 3rem; }
+    .site_nav { gap: 2.4rem; }
     .nav_right button{padding-inline: 1.5rem;}
     
 
