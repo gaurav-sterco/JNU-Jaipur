@@ -6,6 +6,12 @@ import type { HamburgerMenuItem, HeaderMenuItem } from "./Header";
 import HeaderMainNav from "./nav/HeaderMainNav";
 import { useIsDesktop } from "@/lib/useMediaQuery";
 
+const disclosureLinks = [
+  { title: "NCTE Mandatory Disclosure", url: "/mandatory-disclosures" },
+  { title: "Public Self Disclosure", url: "/disclosure" },
+  { title: "Information Under Clause B.1.11", url: "/information-under-clause" },
+];
+
 export default function HeaderNav({
   headerData,
   sidebarData,
@@ -29,17 +35,11 @@ export default function HeaderNav({
         {parentSlug!='school' && isDesktop && (
           <div className="header_right_top">
             <ul>
-              <li>
-                <Link href="/mandatory-disclosures">NCTE Mandatory Disclosure</Link>
-              </li>
-              <li>
-                <Link href="/disclosure">Public Self Disclosure</Link>
-              </li>
-              <li>
-                <Link href="/information-under-clause">
-                  Information Under Clause B.1.11
-                </Link>
-              </li>
+              {disclosureLinks.map((item) => (
+                <li key={item.url}>
+                  <Link href={item.url}>{item.title}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         )}
@@ -54,6 +54,9 @@ export default function HeaderNav({
             parentSlug={parentSlug}
             schoolId={schoolId}
             schoolMenu={mobileSchoolMenu}
+            mobileFooterLinks={
+              !parentSlug && !mobileSchoolMenu ? disclosureLinks : []
+            }
           />
         </div>
       </div>

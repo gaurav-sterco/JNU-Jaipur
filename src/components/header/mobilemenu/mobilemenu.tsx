@@ -16,6 +16,7 @@ interface MobileMenuProps {
   parentSlug?: string;
   schoolId?: number;
   schoolMenu: boolean;
+  mobileFooterLinks: LinkItem[];
 }
 
 type TabKey = "courses" | "admissions" | "contact";
@@ -80,6 +81,7 @@ const MobileMenu = ({
   parentSlug = "",
   schoolId,
   schoolMenu,
+  mobileFooterLinks,
 }: MobileMenuProps) => {
   // null = main navigation is shown
   const [activeTab, setActiveTab] = useState<TabKey | null>(null);
@@ -391,6 +393,13 @@ const MobileMenu = ({
                     onClick={closeMenu}
                     {...linkProps(item)}
                   >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+              {mobileFooterLinks.map((item) => (
+                <li key={item.url}>
+                  <Link href={item.url} onClick={closeMenu}>
                     {item.title}
                   </Link>
                 </li>

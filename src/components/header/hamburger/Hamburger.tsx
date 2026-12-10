@@ -26,12 +26,14 @@ export default function Hamburger({
   parentSlug = "",
   schoolId,
   schoolMenu,
+  mobileFooterLinks = [],
 }: {
   data: HamburgerMenuItem[];
   mainMenuData: HeaderMenuItem[];
   parentSlug?: string;
   schoolId?: number;
   schoolMenu: boolean;
+  mobileFooterLinks?: { title: string; url: string }[];
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobilemenu, setMobilemenu] = useState(false);
@@ -126,6 +128,7 @@ export default function Hamburger({
               parentSlug={parentSlug}
               schoolId={schoolId}
               schoolMenu={schoolMenu}
+              mobileFooterLinks={mobileFooterLinks}
             />
           </>
         )}
