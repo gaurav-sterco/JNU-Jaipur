@@ -1787,8 +1787,8 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .sch_vis_misgrid .sch_mission { padding: 6rem 12.5rem 0.8rem 10rem; }
 .school-school-of-business-management .sch_vis_misgrid h5 { margin-bottom: 5rem; color: var(--color-cf); font-weight: 500; }
 .school-school-of-business-management .sch_vis_misgrid .sch_vision h5 { color: var(--color-white); }
-.school-school-of-business-management .sch_vis_misgrid .sch_vision h6 { font: var(--font-21); color: var(--color-white); font-weight: 300; line-height: 1.8; }
-.school-school-of-business-management .sch_vis_misgrid .sch_mission ul li { font: var(--font-16); font-weight: var(--fw-300); margin-bottom:2.5rem; }
+.school-school-of-business-management .sch_vis_misgrid .sch_vision h6 { font: var(--font-18); color: var(--color-white); font-weight: 300; line-height: 1.8; }
+.school-school-of-business-management .sch_vis_misgrid .sch_mission ul li { font: var(--font-18); font-weight: var(--fw-300); margin-bottom:2.5rem; }
 .school-school-of-business-management .sch_vis_misgrid .sch_mission ul li:before{ background-color: var(--color-f2); width: 0.7rem; height: 0.7rem;}
 .school-school-of-business-management .sch_dir_msg { padding-block: 12rem 15rem; position: relative; padding-inline: 13.5rem; }
 .school-school-of-business-management .sch_dir_msg .container-fluid{ padding-inline: 0;}
@@ -1803,7 +1803,7 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .sch_value h5 { color: var(--color-cf); margin-bottom: 5rem; font-weight: 500; }
 .school-school-of-business-management .sch_value blockquote { color: var(--color-black); font: var(--font-30); font-weight: 200; max-width: 38.7rem; }
 .school-school-of-business-management .sch_value_grid { border-bottom: 1px solid var(--color-de); padding-inline: 12.5rem; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 2.5rem; padding-bottom: 12rem; display: grid; }
-.school-school-of-business-management .sch_value ul li { font: var(--font-16); font-weight: var(--fw-300); margin-bottom: 2.5rem; }
+.school-school-of-business-management .sch_value ul li { font: var(--font-18); font-weight: var(--fw-300); margin-bottom: 2.5rem; }
 
 
 .school-school-of-business-management thead > tr > th:nth-child(-n+2){ padding-inline: 2.3rem;}
@@ -1821,7 +1821,7 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .health_btom_grid figure:before{content:"";background:url(/images/quote.svg) no-repeat;width:15.4rem;height:11rem;position:absolute;top:-3.7rem;left:3rem;}
 .school-school-of-business-management .health_btom_content h5{font:var(--font-21);color:var(--color-cf);margin-bottom:3.2rem;font-weight:500;line-height:1.5;}
 .school-school-of-business-management .health_btom_content blockquote{font:var(--font-24);color:var(--color-black);margin-bottom:3.2rem;font-weight:300;line-height:1.5;}
-.school-school-of-business-management .health_btom_conbx p{font:var(--font-16);font-weight:300;}
+.school-school-of-business-management .health_btom_conbx p{font:var(--font-18);font-weight:300;}
 .school-school-of-business-management .health_btom_msg .load_more_btn{justify-content:flex-start;margin:3.2rem 0 0;padding:0;}
 .school-school-of-business-management .abt_social ul{padding:0;margin:0;display:flex;gap:1.2rem;}
 .school-school-of-business-management .abt_social ul li img{max-width:3.2rem;}
