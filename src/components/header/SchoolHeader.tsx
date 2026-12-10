@@ -141,6 +141,7 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
           headerData={schoolNavigationData}
           sidebarData={sidebarData}
           schoolId={schoolId}
+          mobileSchoolMenu
         />
         
       </div>

@@ -276,7 +276,7 @@ export default function MobileTabs() {
       title: "BROWSE BY SCHOOL",
       items: (schools ?? []).map((s) => ({
         title: s.name,
-        url: `/${s.slug}`, // TODO: adjust to your real school route
+        url: `/school/${s.slug}`,
       })),
     },
   ];

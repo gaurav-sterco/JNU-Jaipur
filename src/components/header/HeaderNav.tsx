@@ -12,12 +12,14 @@ export default function HeaderNav({
   parentSlug,
   schoolId,
   parentPath,
+  mobileSchoolMenu = false,
 }: {
   headerData: HeaderMenuItem[];
   sidebarData: HamburgerMenuItem[];
   parentSlug?: string;
   schoolId?: number;
   parentPath?: string;
+  mobileSchoolMenu?: boolean;
 }) {
   const isDesktop = useIsDesktop();
 
@@ -46,7 +48,13 @@ export default function HeaderNav({
           {isDesktop && (
             <HeaderMainNav headerData={headerData} parentSlug={parentSlug} schoolId={schoolId} />
           )}
-          <Hamburger data={sidebarData} parentSlug={parentSlug} />
+          <Hamburger
+            data={sidebarData}
+            mainMenuData={headerData}
+            parentSlug={parentSlug}
+            schoolId={schoolId}
+            schoolMenu={mobileSchoolMenu}
+          />
         </div>
       </div>
     </>

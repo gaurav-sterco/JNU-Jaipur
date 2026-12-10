@@ -3,16 +3,22 @@
 import { APPLY_NOW, BASE_URL } from "@/config/config";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { HamburgerMenuItem } from "../Header";
+import type { HamburgerMenuItem, HeaderMenuItem } from "../Header";
 import MobileMenu from "../mobilemenu/mobilemenu";
 import { useIsDesktop, useIsMobile } from "@/lib/useMediaQuery";
 
 export default function Hamburger({
   data,
+  mainMenuData,
   parentSlug = "",
+  schoolId,
+  schoolMenu,
 }: {
   data: HamburgerMenuItem[];
+  mainMenuData: HeaderMenuItem[];
   parentSlug?: string;
+  schoolId?: number;
+  schoolMenu: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobilemenu, setMobilemenu] = useState(false);
@@ -101,6 +107,11 @@ export default function Hamburger({
             <MobileMenu
               isMobilemenu={isMobilemenu}
               setMobilemenu={setMobilemenu}
+              mainMenuData={mainMenuData}
+              sidebarData={data}
+              parentSlug={parentSlug}
+              schoolId={schoolId}
+              schoolMenu={schoolMenu}
             />
           </>
         )}

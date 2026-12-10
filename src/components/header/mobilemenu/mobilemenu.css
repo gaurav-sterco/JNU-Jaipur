@@ -24,12 +24,17 @@
 
 .mobile_main_links li button { display: flex; justify-content: space-between; align-items: center; color: var(--color-cf); font: var(--font-21); font-weight: var(--fw-500); text-decoration: none; line-height: 1.4; }
 .mobile_main_links li button::after{background-color: transparent;}
+.school_mobile_navigation .mobile_main_links li .mobil_main_li > a { display: flex; align-items: center; color: var(--color-cf); font: var(--font-21); font-weight: var(--fw-500); text-decoration: none; line-height: 1.4; }
 /* .mobile_main_links li:not(:last-child) a { margin-bottom: 2.1rem; } */
 /* .mobile_main_links li a::after { content: ""; background-image: url(/images/icons/nav-arrow-next.svg); background-repeat: no-repeat; background-size: contain; width: 1.7rem; height: 1.2rem; display: inline-block; filter: brightness(0); } */
 /* .mobile_main_links li .submenu_toggle{min-width:1.2rem; height:1.2rem; padding-left: 2rem;} */
 .mobile_main_links li .submenu_toggle:after { content: ""; filter: brightness(0); background-color: #0000; background-image: url(/images/icons/nav-arrow-next.svg); background-repeat: no-repeat; background-size: contain; position: absolute; height: 1.1rem; width: 1.1rem; top:0.5rem; transition: all 0.3s; }
 .mobile_other_links { list-style: none; padding: 0; padding-top: 2.6rem; margin-top: 2.6rem; border-top: 0.1rem solid #D6D6D6; }
 .mobile_other_links li a { display: block; padding-bottom: 1.7rem; color: var(--color-black); font: var(--font-16); font-weight: var(--fw-300); }
+.school_mobile_navigation .mobile_sidebar_heading { display: block; margin-bottom: 1.2rem; color: var(--color-black); font: var(--font-16); font-weight: var(--fw-500); }
+.school_mobile_navigation .mobile_other_links ul.mobile_submenu { list-style: none; padding: 1rem 2rem; margin: 0 0 1.7rem; background: var(--color-white); border-radius: 0.5rem; }
+.school_mobile_navigation .mobile_other_links ul.mobile_submenu > li > a { padding-bottom: 1rem; margin-bottom: 1rem; }
+.school_mobile_navigation .mobile_other_links ul.mobile_submenu > li:not(:last-child) > a { border-bottom: 0.1rem dashed #ddd; }
 .mobile_menu_section { width: 100%; }
 .mobile_menu_section h4 { font: var(--font-14); font-weight: var(--fw-600); text-align: center; color: var(--color-black); letter-spacing: 2.1; margin-bottom: 2.4rem; }
 .mobile_menu_section ul { padding: 0; margin: 0; list-style: none; }
@@ -94,4 +99,3 @@
 .mobile_menu_content.courses .mobile_program_panel_content ul li::after { content: ""; position: absolute; top: 0.2rem; right: 0; display: inline-block; width: 1.7rem; height: 1.2rem; background: url(/images/icons/nav-arrow-next.svg) no-repeat center / contain; filter: brightness(0); }
 .mobile_program_panel_content ul li a { display: block; color: inherit; text-decoration: none; }
 .mobile_menu_status { padding: 1.7rem; color: var(--color-black); font: var(--font-14); }
-
