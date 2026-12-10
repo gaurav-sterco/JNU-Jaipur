@@ -38,6 +38,9 @@ interface ApiMenuItem {
   children?: ApiMenuItem[];
 }
 
+const isAdmissionMenuItem = (item: { title: string; slug: string }) =>
+  `${item.title} ${item.slug}`.toLowerCase().includes("admission");
+
 const linkProps = (item: LinkItem) =>
   item.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
@@ -84,29 +87,29 @@ const MobileMenu = ({
   const [fetchedMainMenus, setFetchedMainMenus] = useState<NavItem[] | null>(
     null
   );
-  const [bottomLinks, setBottomLinks] = useState<LinkItem[] | null>(null);
   const [loading, setLoading] = useState(!schoolMenu);
   const [error, setError] = useState(false);
 
-  const schoolMainMenus: NavItem[] = mainMenuData.map((item) => {
-    const url = buildUrl(
-      item,
-      item.slug.toLowerCase().includes("admission") ? "" : parentSlug
-    );
-    return {
-      title: item.title,
-      url:
-        item.slug.toLowerCase().includes("program") && schoolId !== undefined
-          ? `${url}?school=${schoolId}`
-          : url,
-      newTab: Number(item.target_blank) === 1,
-      children: (item.children ?? []).map((child) => ({
-        title: child.title,
-        url: buildUrl(child),
-        newTab: Number(child.target_blank) === 1,
-      })),
-    };
-  });
+  const schoolMainMenus: NavItem[] = mainMenuData
+    .filter((item) => !isAdmissionMenuItem(item))
+    .map((item) => {
+      const url = buildUrl(item, parentSlug);
+      return {
+        title: item.title,
+        url:
+          item.slug.toLowerCase().includes("program") && schoolId !== undefined
+            ? `${url}?school=${schoolId}`
+            : url,
+        newTab: Number(item.target_blank) === 1,
+        children: (item.children ?? [])
+          .filter((child) => !isAdmissionMenuItem(child))
+          .map((child) => ({
+            title: child.title,
+            url: buildUrl(child),
+            newTab: Number(child.target_blank) === 1,
+          })),
+      };
+    });
   const sidebarMenus: NavItem[] = sidebarData.map((item) => ({
     title: item.title,
     url: buildSidebarUrl(item, parentSlug),
@@ -117,46 +120,40 @@ const MobileMenu = ({
       newTab: Number(child.target_blank) === 1,
     })),
   }));
+  const bottomLinks: LinkItem[] = sidebarMenus
+    .filter((item) => item.children.length === 0)
+    .map(({ title, url, newTab }) => ({ title, url, newTab }));
   const mainMenus = schoolMenu ? schoolMainMenus : fetchedMainMenus ?? [];
 
   useEffect(() => {
     if (
       schoolMenu ||
       !isMobilemenu ||
-      (fetchedMainMenus !== null && bottomLinks !== null)
+      fetchedMainMenus !== null
     ) {
       return;
     }
 
     const controller = new AbortController();
 
-    Promise.all([
-      apiFetch("header", { signal: controller.signal }),
-      apiFetch("sidebar", { signal: controller.signal }),
-    ])
-      .then(([{ data: headerResponse }, { data: sidebarResponse }]) => {
+    apiFetch("header", { signal: controller.signal })
+      .then(({ data: headerResponse }) => {
         const header: ApiMenuItem[] = headerResponse?.header ?? [];
-        const sidebar: ApiMenuItem[] = sidebarResponse?.sidebar ?? [];
 
         setFetchedMainMenus(
-          header.map((item) => ({
-            title: item.title,
-            url: buildApiUrl(item),
-            newTab: Number(item.target_blank) === 1,
-            children: (item.children ?? []).map((child) => ({
-              title: child.title,
-              url: buildApiUrl(child),
-              newTab: Number(child.target_blank) === 1,
-            })),
-          }))
-        );
-        setBottomLinks(
-          sidebar
-            .filter((item) => !item.children?.length)
+          header
+            .filter((item) => !isAdmissionMenuItem(item))
             .map((item) => ({
               title: item.title,
               url: buildApiUrl(item),
               newTab: Number(item.target_blank) === 1,
+              children: (item.children ?? [])
+                .filter((child) => !isAdmissionMenuItem(child))
+                .map((child) => ({
+                  title: child.title,
+                  url: buildApiUrl(child),
+                  newTab: Number(child.target_blank) === 1,
+                })),
             }))
         );
       })
@@ -168,7 +165,7 @@ const MobileMenu = ({
       });
 
     return () => controller.abort();
-  }, [schoolMenu, isMobilemenu, fetchedMainMenus, bottomLinks]);
+  }, [schoolMenu, isMobilemenu, fetchedMainMenus]);
 
   // which main menu's children are expanded
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -179,7 +176,6 @@ const MobileMenu = ({
 
   const handleRetry = () => {
     setFetchedMainMenus(null);
-    setBottomLinks(null);
     setLoading(true);
     setError(false);
   };

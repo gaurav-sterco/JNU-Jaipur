@@ -7,6 +7,19 @@ import type { HamburgerMenuItem, HeaderMenuItem } from "../Header";
 import MobileMenu from "../mobilemenu/mobilemenu";
 import { useIsDesktop, useIsMobile } from "@/lib/useMediaQuery";
 
+const isAdmissionMenuItem = (item: HamburgerMenuItem) =>
+  `${item.title} ${item.slug}`.toLowerCase().includes("admission");
+
+const withoutAdmissionMenuItems = (
+  items: HamburgerMenuItem[]
+): HamburgerMenuItem[] =>
+  items
+    .filter((item) => !isAdmissionMenuItem(item))
+    .map((item) => ({
+      ...item,
+      children: withoutAdmissionMenuItems(item.children ?? []),
+    }));
+
 export default function Hamburger({
   data,
   mainMenuData,
@@ -25,11 +38,12 @@ export default function Hamburger({
   const [searchOpen, setSearchOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
+  const sidebarMenus = withoutAdmissionMenuItems(data);
 
-  const topMenus = data.filter(
+  const topMenus = sidebarMenus.filter(
     (item) => item.children && item.children.length > 0,
   );
-  const bottomMenus = data.filter(
+  const bottomMenus = sidebarMenus.filter(
     (item) => item.children && item.children.length === 0,
   );
 
@@ -108,7 +122,7 @@ export default function Hamburger({
               isMobilemenu={isMobilemenu}
               setMobilemenu={setMobilemenu}
               mainMenuData={mainMenuData}
-              sidebarData={data}
+              sidebarData={sidebarMenus}
               parentSlug={parentSlug}
               schoolId={schoolId}
               schoolMenu={schoolMenu}
