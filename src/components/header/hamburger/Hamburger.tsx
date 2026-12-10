@@ -3,27 +3,49 @@
 import { APPLY_NOW, BASE_URL } from "@/config/config";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { HamburgerMenuItem } from "../Header";
+import type { HamburgerMenuItem, HeaderMenuItem } from "../Header";
 import MobileMenu from "../mobilemenu/mobilemenu";
 import { useIsDesktop, useIsMobile } from "@/lib/useMediaQuery";
 
+const isAdmissionMenuItem = (item: HamburgerMenuItem) =>
+  `${item.title} ${item.slug}`.toLowerCase().includes("admission");
+
+const withoutAdmissionMenuItems = (
+  items: HamburgerMenuItem[]
+): HamburgerMenuItem[] =>
+  items
+    .filter((item) => !isAdmissionMenuItem(item))
+    .map((item) => ({
+      ...item,
+      children: withoutAdmissionMenuItems(item.children ?? []),
+    }));
+
 export default function Hamburger({
   data,
+  mainMenuData,
   parentSlug = "",
+  schoolId,
+  schoolMenu,
+  mobileFooterLinks = [],
 }: {
   data: HamburgerMenuItem[];
+  mainMenuData: HeaderMenuItem[];
   parentSlug?: string;
+  schoolId?: number;
+  schoolMenu: boolean;
+  mobileFooterLinks?: { title: string; url: string }[];
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobilemenu, setMobilemenu] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
+  const sidebarMenus = withoutAdmissionMenuItems(data);
 
-  const topMenus = data.filter(
+  const topMenus = sidebarMenus.filter(
     (item) => item.children && item.children.length > 0,
   );
-  const bottomMenus = data.filter(
+  const bottomMenus = sidebarMenus.filter(
     (item) => item.children && item.children.length === 0,
   );
 
@@ -101,6 +123,12 @@ export default function Hamburger({
             <MobileMenu
               isMobilemenu={isMobilemenu}
               setMobilemenu={setMobilemenu}
+              mainMenuData={mainMenuData}
+              sidebarData={sidebarMenus}
+              parentSlug={parentSlug}
+              schoolId={schoolId}
+              schoolMenu={schoolMenu}
+              mobileFooterLinks={mobileFooterLinks}
             />
           </>
         )}

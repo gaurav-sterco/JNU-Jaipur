@@ -343,3 +343,18 @@ tbody>tr>td:nth-child(n+3) {
 /* .gridbox_two{display: grid;grid-template-columns: repeat(2, 1fr);gap: 4rem;    align-items: start;}
 .gridbox_three{display: grid;grid-template-columns: repeat(3, 1fr);    align-items: start;}
 .gridbox_four{display: grid;grid-template-columns: repeat(4, 1fr);gap: 4rem;    align-items: start;} */
+
+
+.alumni_header_right .alumni-prev > svg, .alumni_header_right .alumni-next > svg{
+    display:block;
+}
+
+.swiper-navigation-icon {
+    color: red;
+    width: 11px !important;
+    height: 11px !important;
+}
+
+.alumni_header_right .alumni-prev:hover .swiper-navigation-icon, .alumni_header_right .alumni-next:hover .swiper-navigation-icon {
+    color: var(--color-white);
+}
