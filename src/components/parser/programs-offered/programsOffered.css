@@ -101,10 +101,9 @@
 .bba_sectble tbody > tr > td:nth-child(n+3){padding-inline:3.5rem;}
 .program_section_bx#overview .custm_bullets{display: grid;grid-template-columns: repeat(2, 1fr );gap: 0 3.5rem;}
 .program_section_bx#overview .custm_bullets li    {font: var(--font-16);margin-bottom: 0;}
-
 .programs-bachelor-of-arts .prgm_overview_bx li:nth-child(3) h3 sup { top: -1rem; }
-table { display: block !important; width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
- .progrm_filtersidebar {display: none;}
+table { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+.progrm_filtersidebar { display: none; }
 
 @media(max-width:1536px){
     .program_section{padding-block:6.7rem;}
@@ -136,7 +135,7 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     .program_overview { padding-block: 7rem; }
     .program_details_Bx blockquote { margin-block: 1.4rem 1rem; }
     .program_details_grid { gap: 0.6rem; }
-    .apply_admission_grid { grid-template-columns: 25% 51% auto; margin-top: 6rem; }
+    .apply_admission_grid { grid-template-columns:18% 56% auto; margin-top: 6rem;overflow: hidden; }
     .apply_contact .apply_now { margin-block: .2rem 0.4rem; }
     .apply_admission_grid .apply_cnt ul { gap: 1.8rem; }
     .career_bx { grid-template-columns: repeat(4, 1fr); }
@@ -146,7 +145,8 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     .career_bx li { padding: 2rem 3rem; }
     .career_bx li figure { max-width: 6rem; }
     .apply_admission_grid .apply_contact { padding-block: 2rem 0; }
-    .apply_admission_grid > figure { bottom: -0.3rem; }
+    .apply_admission_grid > figure {        bottom: -3.3rem;
+        left: -2rem;max-width: 16rem;    margin-left: 0;}
     .program_over_right .load_more_icon { padding-inline: 0; }
     .program_section_bx { margin-bottom: 5rem; }
     #peo, #po, #pso { padding-top: 0; }
@@ -157,12 +157,17 @@ table { display: block !important; width: 100% !important; overflow-x: auto !imp
     #teaching > p { margin-bottom: 3rem; }
     #pso .apply_admission_grid .apply_now { margin-block: .2rem .4rem; }
     .elgibility_grid .eligibility_left h5{font: var(--font-38);}
-    
+        
     .program_overview_grid{display: flex;gap: 0;}
     .program_over_left{width: 26%;padding-right: 1rem;}
     .program_over_right{width: 80%;padding-left: 5%;}
     .program_nav li:has(a.active):before{font: var(--font-12);padding-top: 0.5rem;}
+    #po > p, #pso > p, #peo > p{    margin-top: 2rem;
+    margin-bottom: 2rem;}
+    #peo > ul > li, #po > ul > li, #pso > ul > li{grid-template-columns: 8rem auto;    padding: 2.5rem;}
+    #curriculum .tabbed-content .tabs ul{gap: 2.5rem;}
  }
+ 
 @media(max-width:1366px) {
     .apply_admission_grid { grid-template-columns: auto 30% ; overflow: hidden;padding: 2rem; }
     .apply_admission_grid figure{display: none;}
