@@ -142,7 +142,7 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
 .school_header .hambur_btmsec{height:100%;}
 .school_header .hambur_btmsec:before{top:auto;bottom:0;}
 .school_header .hambur_btmsec:after{height:25rem;inset:auto;bottom:0;}
-.main_header.school_header  .nav_right button.close_menu img{filter: brightness() invert(0);}
+.main_header.school_header  .nav_right button.close_menu img{filter: brightness() invert(0);display: block;}
 .main_header.school_inner_header   .nav_right button img{filter: brightness() invert(0);}
 
 

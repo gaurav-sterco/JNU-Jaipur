@@ -17,3 +17,13 @@
     .leadership_Bx:after{max-width:15rem;height:0.2rem;}
     
 }
+@media(max-width:991px){
+    .leadership_section{padding-block:3rem;}
+    .leadership_grid{grid-template-columns: repeat(2, 1fr);}
+}
+@media(max-width:767px){
+    .leadership_grid{grid-template-columns: repeat(1, 1fr);}
+        .leadership_cnt {
+        padding-block: 1.2rem;
+    }
+}
