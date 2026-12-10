@@ -457,11 +457,11 @@ export default function MobileTabs() {
 
                     {activeTab === "admissions" && !isLoading && !hasError && (
                       <div className="mobile_admis_btns">
-                        <Link href="#" className="admi_brochure_btn">
+                        <Link  target="_blank" href="https://project-demo.in/jnu-jaipur/assets/img/page-file/1789449034_kUH22sINaFjEPVOylFM7.pdf" className="admi_brochure_btn">
                           <img src="../../images/icons/pdf-icon.svg" alt="pdf icon" />
                           Download Brochure
                         </Link>{" "}
-                        <Link href={APPLY_NOW || '/apply-now'} className="admi_applynow">
+                        <Link target="_blank" href={APPLY_NOW || '/apply-now'} className="admi_applynow">
                           Apply Now
                         </Link>
                       </div>
