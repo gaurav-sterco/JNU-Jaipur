@@ -39,7 +39,10 @@
     .faculty_filter{ padding-bottom: 1rem;grid-template-columns: repeat(2, 1fr);}
     .faculty_grid{grid-template-columns: repeat(2, 1fr);}
 }
-
-@media(max-width:414px){
+@media(max-width:575px){
     .faculty_grid{grid-template-columns: repeat(1, 1fr);}
+
 }
+/* @media(max-width:414px){
+    .faculty_grid{grid-template-columns: repeat(1, 1fr);}
+} */

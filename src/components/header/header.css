@@ -54,7 +54,7 @@
     .main_header.main_innerpage.header_fix .main_logo { display: none; }
     .main_header.main_innerpage.header_fix  .logo_white{ display: block!important; }
     .main_header.main_innerpage.header_fix .nav_right button img { filter: brightness(0) invert(); }
-    
+    .main_header.main_innerpage.header_fix .nav_right button.close_menu img{ filter: brightness() invert(0); }
 }
 
 
@@ -186,12 +186,14 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
     .school-page main { padding-top: 9.7rem; }
     .main_header.school_header  .site_nav > li > a{font: var(--font-18);}
 }
-
+@media (max-width:1444px){
+.site_nav { gap: 2.2rem; }
+}
 @media (max-width:1366px){
     .site_navbar{max-width: 29rem;}
     .sch_dropdown>.dropdown_toggle{ font: var(--font-18); min-width: 26.3rem;}
     .site_nav>li>a{ font: var(--font-21);}
-    .site_nav { gap: 3rem; }
+    .site_nav { gap: 2.4rem; }
     .nav_right button{padding-inline: 1.5rem;}
     
 
