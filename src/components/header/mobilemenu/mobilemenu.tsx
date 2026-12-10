@@ -120,9 +120,12 @@ const MobileMenu = ({
       newTab: Number(child.target_blank) === 1,
     })),
   }));
-  const bottomLinks: LinkItem[] = sidebarMenus
-    .filter((item) => item.children.length === 0)
-    .map(({ title, url, newTab }) => ({ title, url, newTab }));
+  const sidebarGroupMenus = sidebarMenus.filter(
+    (item) => item.children.length > 0
+  );
+  const sidebarLinkMenus = sidebarMenus.filter(
+    (item) => item.children.length === 0
+  );
   const mainMenus = schoolMenu ? schoolMainMenus : fetchedMainMenus ?? [];
 
   useEffect(() => {
@@ -244,7 +247,9 @@ const MobileMenu = ({
         {activeTab === null && (
           <div
             className={`mobile_main_navigation ${
-              schoolMenu ? "school_mobile_navigation" : ""
+              schoolMenu
+                ? "school_mobile_navigation"
+                : "main_mobile_navigation"
             }`}
           >
             {loading && !schoolMenu && (
@@ -328,22 +333,37 @@ const MobileMenu = ({
                   </li>
                 );
               })}
-            </ul>
+              {sidebarGroupMenus.map((item) => {
+                const isOpen = openMenu === `sidebar:${item.url}`;
+                const toggleMenu = () =>
+                  setOpenMenu((prev) =>
+                    prev === `sidebar:${item.url}` ? null : `sidebar:${item.url}`
+                  );
 
-            <ul className="mobile_other_links">
-              {(schoolMenu
-                ? sidebarMenus
-                : (bottomLinks ?? []).map((item) => ({
-                    ...item,
-                    children: [],
-                  }))
-              ).map((item) => (
-                <li key={item.url}>
-                  {item.children.length ? (
-                    <>
-                      <span className="mobile_sidebar_heading">
+                return (
+                  <li
+                    key={`sidebar:${item.url}`}
+                    className={`has_children ${isOpen ? "open" : ""}`}
+                  >
+                    <div className="mobil_main_li">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={toggleMenu}
+                      >
                         {item.title}
-                      </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="submenu_toggle"
+                        aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.title}`}
+                        aria-expanded={isOpen}
+                        onClick={toggleMenu}
+                      >
+                        <span className="arrow" aria-hidden="true" />
+                      </button>
+                    </div>
+                    {isOpen && (
                       <ul className="mobile_submenu">
                         {item.children.map((child) => (
                           <li key={child.url}>
@@ -357,16 +377,22 @@ const MobileMenu = ({
                           </li>
                         ))}
                       </ul>
-                    </>
-                  ) : (
-                    <Link
-                      href={item.url}
-                      onClick={closeMenu}
-                      {...linkProps(item)}
-                    >
-                      {item.title}
-                    </Link>
-                  )}
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <ul className="mobile_other_links">
+              {sidebarLinkMenus.map((item) => (
+                <li key={item.url}>
+                  <Link
+                    href={item.url}
+                    onClick={closeMenu}
+                    {...linkProps(item)}
+                  >
+                    {item.title}
+                  </Link>
                 </li>
               ))}
             </ul>
