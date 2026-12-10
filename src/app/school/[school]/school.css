@@ -1922,6 +1922,7 @@ to { stroke-dashoffset: 0; }
 
 .school-school-of-business-management .our_department_list:has(li:nth-child(7)) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 /* 6 or fewer items: 3 columns */
+.school-school-of-business-management .our_department_list li:nth-child(3) ,.school-school-of-business-management .our_department_list li:nth-child(6){border-right: none;}
 .school-school-of-business-management .our_department_list:not(:has(li:nth-child(7))) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .school-school-of-business-management .our_department_list li:nth-child(4n+4) { border-right: 1px solid #70707040; }
 .school-school-of-business-management .our_department_list li:last-of-type { border-right: 0; }
