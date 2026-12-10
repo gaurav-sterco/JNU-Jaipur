@@ -1,54 +1,26 @@
-import ReactParserDynamic from "@/components/common/reactParser/ReactParserDynamic";
-import apiFetch from "@/lib/api";
-import GalleryGrid from "./GalleryGrid";
-import '@/styles/convocation/convocation-home.css'
+import GalleryPageContent from "./GalleryPageContent";
 
-interface SearchParams{
-    search?:string;
-    duration?:string;
-    school?:string;
-    degree?:string;
-    specialization?:string;
+interface SearchParams {
+    page?: string;
+    search?: string;
+    duration?: string;
+    school?: string;
+    degree?: string;
+    specialization?: string;
 }
 
-interface GalleryDataInterface {
-    title:string;
-    thumbnail:string;
-    date:string | null;
-  image: string;
-  slug: string;
-  id: number;
-}
-
-interface GalleryResponseInterface {
-  status: boolean;
-  data: {
-    data: GalleryDataInterface[];
-    current_page: number;
-    last_page: number;
-  };
-}
-
-export default async function ConvocationAboutPage({params, searchParams}:{params:Promise<{slug:string}>, searchParams:Promise<SearchParams>}){
-    const {slug} = await params;
+export default async function ConvocationGalleryPage({
+    searchParams,
+}: {
+    searchParams: Promise<SearchParams>;
+}) {
     const resolvedSearchParams = await searchParams;
-    const {data, error} = await apiFetch(`convocation-gallery`);
+    const currentPage = Number(resolvedSearchParams.page) || 1;
 
-    if (error) {
-        throw new Error("Failed to load Galleries");
-    }
-
-    const galleryResponse = data as GalleryResponseInterface | null;
-    const galleryPage = galleryResponse?.data;
-    const galleryData = galleryPage?.data ?? [];
-    const combinedHtml = Object.values(data?.data?.sections ?? {}).join(''); 
-
-    return(
-        <div className="gallery_sec leadership_detail_section">
-            <div className="container">
-                <GalleryGrid galleryData={galleryPage ?? { data: [], current_page: 1, last_page: 1 }} />
-                <ReactParserDynamic html={combinedHtml} searchParams={resolvedSearchParams} />
-            </div>
-        </div>
-    )
+    return (
+        <GalleryPageContent
+            currentPage={currentPage}
+            searchParams={resolvedSearchParams}
+        />
+    );
 }
