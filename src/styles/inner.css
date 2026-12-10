@@ -17,6 +17,38 @@
 .leadership_Bx.pulication_sch_list .leadership_cnt:after { max-width: 100%; }
 .leadership-management .testimo_bottom ul{margin-bottom: 6rem;}
 
+/* convocation */
+
+.con_about_fullimg {
+    margin-top: 5.6rem;
+}
+
+.download_convation {
+    font: var(--font-16);
+    border: 1px solid var(--color-cf);
+    align-items: center;
+    gap: 1rem;
+    width: max-content;
+    margin-top: 4rem;
+    padding: 1rem 2rem;
+    font-weight: 500;
+    display: flex;
+}
+
+.download_convation:hover {
+    color: var(--color-cf);
+}
+
+.download_convation figure, .download_convation img {
+    max-width: 1.5rem;
+}
+
+.gallery_grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
 @media(max-width:1536px){
     .leadership_section{padding-block:7rem;}
     .leadership_grid{gap: 2rem 1rem;padding: 0;}
@@ -2489,6 +2521,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 
 /* Library */
 .library_top_sec .jnu_title_header blockquote{padding-inline:3rem;}
+.convocation-page .library_top_sec .jnu_title_header blockquote{padding:0;}
 .library_top_sec .jnu_title_header h5{padding-top:10.4rem;}
 .lbry_ovrvw_grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4rem;margin-top:5.6rem;}
 .lbry_ovrw_left,.lbry_ovrw_rght{display:flex;flex-direction:column;gap:2rem;}
@@ -2521,6 +2554,8 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .collabo_header .custm_bullets{margin-block:4.1rem 4.5rem;}
 .collabo_header .custm_bullets > li::before{content:"";position:absolute;width:0.8rem;height:0.8rem;background-color:#F9CE2E;left:-2rem;top:0.8rem;border-radius:50%;-webkit-border-radius:50%;}
 .collabo_header .custm_bullets > li{position:relative;list-style:none;font:var(--font-16);font-weight:300;margin-block:2.5rem;}
+.convocation-page .collabo_header p{font: var(--font-18); font-weight: 300;}
+.convocation-page .collabo_foundation{padding-block: 12rem;}
 
 @media(max-width:1536px){
     .collabo_classroom{padding-block:6.7rem 7rem;}

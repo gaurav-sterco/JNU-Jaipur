@@ -1,4 +1,4 @@
-import Header from "@/components/header/Header";
+import ConvocationHeader from "@/components/header/ConvocationHeader";
 import InnerHead from "@/components/header/InnerHead/InnerHead";
 import MainWrapper from "@/components/MainWrapper";
 import apiFetch from "@/lib/api";
@@ -17,7 +17,7 @@ export default async function ConvocationLayout({
 
   return (
     <>
-      <Header />
+      <ConvocationHeader />
       <MainWrapper>
         <main className="site_main">
           {/* <InnerHead headData={headData} /> */}
