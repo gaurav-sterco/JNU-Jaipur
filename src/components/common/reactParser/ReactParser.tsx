@@ -34,6 +34,7 @@ import DepartmentEnquiryForm from '@/components/parser/departmentForm/Department
 import HomeEvents from '@/components/convocation/home/Events/HomeEvents';
 import ConvocationEventsSection from '@/components/convocation/home/ConvocationEventsSection';
 import ConvocationGallerySection from '@/components/convocation/home/ConvocationGallerySection';
+import ConvocationContactForm from '@/components/parser/convocationContactForm/ConvocationContactForm';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -224,6 +225,7 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "department_enquiry_form") return <DepartmentEnquiryForm />;
                 if (domNode.attribs.id === "convocation_events") return <ConvocationEventsSection data={data?.data?.modular?.['news-events']} />;
                 if (domNode.attribs.id === "convocation_gallery") return <ConvocationGallerySection data={data?.data?.modular?.gallery} />;
+                if (domNode.attribs.id === "convocation_contact_form") return <ConvocationContactForm/>;
                 
             }
         }
