@@ -1,13 +1,18 @@
 "use server";
 
 import { API_URL } from "@/config/config";
-import apiFetch from "@/lib/api";
 import { verifyRecaptcha } from "@/lib/verifyRecaptcha";
 import { redirect } from "next/navigation";
 
 type FormState = {
   success: boolean;
   message: string;
+  errors?: Record<string, string[]>;
+};
+
+type ConvocationApiResponse = {
+  success?: boolean;
+  message?: string;
   errors?: Record<string, string[]>;
 };
 
@@ -19,13 +24,13 @@ export async function submitConvocationForm(
 ): Promise<FormState> {
   
   const token = str(formData.get("recaptchaToken"));
-//   if (!token || !(await verifyRecaptcha(token, "register_form"))) {
-//     return {
-//       success: false,
-//       message: "Captcha verification failed. Please try again.",
-//       errors: { captcha: ["Captcha verification failed"] },
-//     };
-//   }
+  if (!token || !(await verifyRecaptcha(token, "convocation_contact_form"))) {
+    return {
+      success: false,
+      message: "Captcha verification failed. Please try again.",
+      errors: { captcha: ["Captcha verification failed"] },
+    };
+  }
 
   const payload = new FormData();
   for(const key of ["name", "email", "phone", "course", "query"]){
@@ -41,7 +46,7 @@ export async function submitConvocationForm(
   // };
 
   let response: Response;
-  let data: any;
+  let data: ConvocationApiResponse;
 
   try{
     response = await fetch(`${API_URL}convocation-contact-form`, {
@@ -51,7 +56,7 @@ export async function submitConvocationForm(
       cache: "no-store",
     });
 
-    data = await response.json();
+    data = await response.json() as ConvocationApiResponse;
   }catch(e){
     console.error("Convocation form request failed:", e);
     return { success: false, message: "Something went wrong. Please try again.", errors: {} };

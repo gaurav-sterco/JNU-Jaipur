@@ -3,6 +3,7 @@
 import { submitConvocationForm } from "@/actions/submitConvocationForm";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { startTransition, useActionState, useState } from "react";
+import RecaptchaProvider from "@/components/recaptcha/RecaptchaProvider";
 
 const initialState = {
   success: false,
@@ -15,6 +16,14 @@ const initialState = {
 };
 
 export default function ConvocationContactForm() {
+  return (
+    <RecaptchaProvider>
+      <ConvocationContactFormContent />
+    </RecaptchaProvider>
+  );
+}
+
+function ConvocationContactFormContent() {
   const [state, formAction, isPending] = useActionState(
     submitConvocationForm,
     initialState,
@@ -26,20 +35,20 @@ export default function ConvocationContactForm() {
     e.preventDefault();
     setCaptchaError("");
 
-    // if(!ready){
-    //     setCaptchaError("Captcha is still loading. Please try again in a moment.");
-    //     return;
-    // }
+    if (!ready) {
+      setCaptchaError("Captcha is still loading. Please try again in a moment.");
+      return;
+    }
 
     const formData = new FormData(e.currentTarget);
 
-    // try{
-    //     const token = await getToken('register_form');
-    //     formData.set("recaptchaToken", token);
-    // }catch{
-    //     setCaptchaError("Captcha failed to load. Please refresh and try again.");
-    //     return;
-    // }
+    try {
+      const token = await getToken("convocation_contact_form");
+      formData.set("recaptchaToken", token);
+    } catch {
+      setCaptchaError("Captcha failed to load. Please refresh and try again.");
+      return;
+    }
 
     startTransition(() => formAction(formData));
   }
@@ -79,9 +88,13 @@ export default function ConvocationContactForm() {
             </figure>
           </div> */}
 
-          <button type="submit" disabled={isPending}>
+          <button type="submit" disabled={!ready || isPending}>
             {isPending ? "Submitting..." : "Submit"}
           </button>
+
+            {captchaError && (
+              <p role="alert" className="error_msg">{captchaError}</p>
+            )}
 
             {state.message && (
                 <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "error_msg"}>
