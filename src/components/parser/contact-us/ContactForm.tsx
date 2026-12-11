@@ -78,8 +78,10 @@ function ContactFormContent() {
                 {isPending ? "Submitting..." : "Submit"}
             </button>
             {captchaError && <span className="field_error">{captchaError}</span>}
-            {state.errors?.captcha && (
-                <span className="field_error">{state.errors.captcha[0]}</span>
+            {state.message && (
+                <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "error_msg"}>
+                    {state.message}
+                </p>
             )}
         </form>
     )
