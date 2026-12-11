@@ -34,7 +34,7 @@
 }
 @media(max-width:767px) {
     .research_grid { grid-template-columns: 1fr 1fr; }
-    .school_research_section .research_header { grid-template-columns: 100%; display: grid; }
+    .school_research_section .research_header { grid-template-columns: 100%; display: grid;gap: 3rem; }
     .school_research_section .research_header_right { width: 100%; }
     .school_research_counter { margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; width: 100%; }
     .school_research_counter li { text-align: center; }
