@@ -358,3 +358,5 @@ tbody>tr>td:nth-child(n+3) {
 .alumni_header_right .alumni-prev:hover .swiper-navigation-icon, .alumni_header_right .alumni-next:hover .swiper-navigation-icon {
     color: var(--color-white);
 }
+
+.contact_form_wrap .form_group { margin-bottom: 1.12rem; }

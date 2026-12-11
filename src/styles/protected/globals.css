@@ -421,6 +421,7 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
 
 
 .success_msg{
+  font:var(--font-16);
   color: #155724;
     background-color: #d4edda;
     position: relative;
@@ -434,6 +435,18 @@ ul.social_media_link li a:hover { transform: rotate(360deg); }
 
 .success_msg p{margin-bottom:0!important;}
 
+.error_msg{
+  font:var(--font-16);
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  position: relative;
+  padding: 2rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  margin-top:3rem;
+}
 
   /* ======================= DONT WRITE CSS IN THIS FILE================== */
 

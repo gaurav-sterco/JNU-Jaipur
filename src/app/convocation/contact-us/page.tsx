@@ -1,5 +1,6 @@
 import ReactParserDynamic from "@/components/common/reactParser/ReactParserDynamic";
 import apiFetch from "@/lib/api";
+import '@/styles/convocation/convocation-style.css'
 
 interface SearchParams{
     search?:string;
