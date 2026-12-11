@@ -61,7 +61,7 @@ export default async function ConvocationEventDetailPage({
         <div className="container">
           <div className="news_event_grid">
             <div className="news_detail">
-              {event.image ? (
+              {/* {event.image ? (
                 <div className="news_detail_image">
                   <Image
                     src={event.image}
@@ -72,7 +72,7 @@ export default async function ConvocationEventDetailPage({
                 </div>
               ) : (
                 <NoData />
-              )}
+              )} */}
 
               {description && (
                 <div className="details_data">
@@ -97,7 +97,7 @@ export default async function ConvocationEventDetailPage({
 
             <div className="related_news_sec">
               <h2>Related News</h2>
-              <RelatedNews data={relatedNews} />
+              <RelatedNews data={relatedNews} parentSlug="convocation/events" />
             </div>
 
           </div>

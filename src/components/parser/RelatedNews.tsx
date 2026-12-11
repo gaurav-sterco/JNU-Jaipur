@@ -18,7 +18,7 @@ const formatDate = (date: string) => {
     return `${day}.${month}.${year}`;
 };
 
-export default async function RelatedNews({data}:{data:NewsDataInterface[]}) {
+export default async function RelatedNews({data, parentSlug}:{data:NewsDataInterface[]; parentSlug:any}) {
     const relatedNews = data;
 
     return (
@@ -39,7 +39,7 @@ export default async function RelatedNews({data}:{data:NewsDataInterface[]}) {
                     <p dangerouslySetInnerHTML={{__html:item.name}} />
                     <Link
                         className="overlap_btn" 
-                        href={`${BASE_URL}news-events/${item.slug}`}>test</Link>
+                        href={`${BASE_URL}${parentSlug ? parentSlug : 'news-events'}/${item.slug}`}>test</Link>
                 </div>
             ))}
             
