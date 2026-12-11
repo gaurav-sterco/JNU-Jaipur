@@ -1,33 +1,54 @@
 "use client"
 
 import { submitContactForm } from "@/actions/submitContactForm";
-import { useActionState, useRef, useState } from "react"
-import ReCAPTCHA from "react-google-recaptcha";
+import { useRecaptcha } from "@/lib/useRecaptcha";
+import RecaptchaProvider from "@/components/recaptcha/RecaptchaProvider";
+import { startTransition, useActionState, useState } from "react";
 
 const initialState = {success:false, message:"", errors:{
-    name:'',
-    email:'',
-    phone:'',
-    captcha:'',
+    name: [] as string[],
+    email: [] as string[],
+    phone: [] as string[],
+    captcha: [] as string[],
 } };
 
 export default function ContactForm() {
-    const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
-    const recaptchaRef = useRef<ReCAPTCHA>(null);
-    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-    const [captchaClientError, setCaptchaClientError] = useState("");
+    return (
+        <RecaptchaProvider>
+            <ContactFormContent />
+        </RecaptchaProvider>
+    );
+}
 
-    function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        if (!captchaToken) {
-            e.preventDefault();
-            setCaptchaClientError("Please complete the captcha");
-        } else {
-            setCaptchaClientError("");
+function ContactFormContent() {
+    const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
+    const [captchaError, setCaptchaError] = useState("");
+    const { getToken, ready } = useRecaptcha();
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setCaptchaError("");
+
+        if (!ready) {
+            setCaptchaError("Captcha is still loading. Please try again in a moment.");
+            return;
         }
+
+        const formData = new FormData(e.currentTarget);
+
+        try {
+            const token = await getToken("contact_form");
+            formData.set("recaptchaToken", token);
+        } catch {
+            setCaptchaError("Captcha failed to load. Please refresh and try again.");
+            return;
+        }
+
+        startTransition(() => formAction(formData));
     }
 
     return (
-        <form action={formAction} onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
             <h3>Submit Your Request</h3>
 
             <div className="form-group">
@@ -53,29 +74,15 @@ export default function ContactForm() {
                 <textarea name="query" rows={3} placeholder="How can we help?" />
             </div>
 
-            <div className="form-group">
-                <div className="recaptcha_wrapper">
-                    <ReCAPTCHA
-                        ref={recaptchaRef}
-                        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
-                        onChange={(token) => {
-                            setCaptchaToken(token);
-                            if (token) setCaptchaClientError("");
-                        }}
-                        onExpired={() => setCaptchaToken(null)}
-                    />
-                </div>
-                <input type="hidden" name="captchaToken" value={captchaToken ?? ""} />
-                {(captchaClientError || (!captchaToken && state.errors?.captcha)) && (
-                    <span className="field_error">
-                        {captchaClientError || state.errors?.captcha?.[0]}
-                    </span>
-                )}
-            </div>
-            
-            <button type="submit" disabled={isPending}>
+            <button type="submit" disabled={!ready || isPending}>
                 {isPending ? "Submitting..." : "Submit"}
             </button>
+            {captchaError && <span className="field_error">{captchaError}</span>}
+            {state.message && (
+                <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "error_msg"}>
+                    {state.message}
+                </p>
+            )}
         </form>
     )
 }

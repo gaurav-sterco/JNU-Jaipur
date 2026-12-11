@@ -11,6 +11,7 @@ interface Option {
 interface NewsFilterProps {
     schools?: Option[]
     departments?: Option[]
+    yearOnly?: boolean
 }
 
 const getLastNYears = (n:number)=>{
@@ -18,7 +19,7 @@ const getLastNYears = (n:number)=>{
     return Array.from({length:n}, (_, i)=>currentYear - i)
 }
 
-export default function NewsFilter({schools = [], departments=[]}:NewsFilterProps) {
+export default function NewsFilter({schools = [], departments=[], yearOnly = false}:NewsFilterProps) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -37,7 +38,7 @@ export default function NewsFilter({schools = [], departments=[]}:NewsFilterProp
 
     return (
         <div className="faculty_filter">
-            {schools?.length > 0 && (
+            {!yearOnly && schools?.length > 0 && (
                 <div className="filter_Bx">
                     <div className="custom_select">
                         <select className="form-select" aria-label="Default select example" value={searchParams.get('school') ?? ''} onChange={(e)=>updateParams('school', e.target.value)}>
@@ -50,7 +51,7 @@ export default function NewsFilter({schools = [], departments=[]}:NewsFilterProp
                 </div>
             )}
 
-            {departments?.length > 0 && (
+            {!yearOnly && departments?.length > 0 && (
                 <div className="filter_Bx">
                     <div className="custom_select">
                         <select className="form-select" aria-label="Default select example" value={searchParams.get('department') ?? ''} onChange={(e)=>updateParams('department', e.target.value)}>

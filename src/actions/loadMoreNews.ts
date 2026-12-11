@@ -8,22 +8,25 @@ interface LoadMoreParams {
     school?: string
     department?: string
     date?: string
+    endpoint?: "news-events" | "convocation-news-events"
 }
 
-export async function loadMoreNews({page, school, department, date}:LoadMoreParams){
+export async function loadMoreNews({page, school, department, date, endpoint = "news-events"}:LoadMoreParams){
     const query = new URLSearchParams();
     query.set('page', String(page));
     if (school) query.set('school', school)
     if (department) query.set('department', department)
     if (date) query.set('date', date)
 
-    const {data, error} = await apiFetch(`news-events?${query.toString()}`)
+    const {data, error} = await apiFetch(`${endpoint}?${query.toString()}`)
 
     if (error) {
         return { data: [], hasMore: false, error: true }
     }
 
-    const newsAndEvents = data?.newsAndEvents
+    const newsAndEvents = endpoint === "convocation-news-events"
+        ? data?.data
+        : data?.newsAndEvents
 
     return{
         data:newsAndEvents?.data ?? [],

@@ -1,6 +1,8 @@
 "use server"
 import apiFetch from "@/lib/api"
 import { redirect } from "next/navigation"
+import { verifyRecaptcha } from "@/lib/verifyRecaptcha"
+import { API_URL } from "@/config/config"
 
 
 type ContactFormState = {
@@ -9,24 +11,10 @@ type ContactFormState = {
     errors?: Record<string, string[]>
 }
 
-async function verifyCaptcha(token: string): Promise<boolean> {
-    try {
-        const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${token}`,
-        });
-        const data = await res.json();
-        return data.success === true;
-    } catch {
-        return false;
-    }
-}
-
 export async function submitContactForm(prevState:ContactFormState, formData:FormData){
-    const captchaToken = formData.get("captchaToken") as string | null;
+    const captchaToken = String(formData.get("recaptchaToken") ?? "").trim();
 
-    if (!captchaToken || !(await verifyCaptcha(captchaToken))) {
+    if (!captchaToken || !(await verifyRecaptcha(captchaToken, "contact_form"))) {
         return {
             success: false,
             message: "Captcha verification failed. Please try again.",
@@ -42,12 +30,15 @@ export async function submitContactForm(prevState:ContactFormState, formData:For
         message: formData.get("query"),
     }
 
-    const {data, error} = await apiFetch(`contact-form`, {
+    const response = await fetch(`${API_URL}contact-form`, {
         method:"POST",
+        headers: { "Accept": "application/json", "Content-Type":"application/json" },
         body:JSON.stringify(payload)
     })
 
-    if(error || data?.success == false){
+    const data = await response.json()
+
+    if(!response.ok || data?.success == false){
         return {
             success:false,
             message:data?.message ?? 'Validation failed',

@@ -3,20 +3,27 @@
 import { submitConvocationForm } from "@/actions/submitConvocationForm";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { startTransition, useActionState, useState } from "react";
+import RecaptchaProvider from "@/components/recaptcha/RecaptchaProvider";
 
 const initialState = {
   success: false,
   message: "",
   errors: {
-    organization_name: [] as string[],
-    organization_working: [] as string[],
+    name: [] as string[],
     email: [] as string[],
-    mobile: [] as string[],
-    contact_person_name: [] as string[],
+    phone: [] as string[],
   },
 };
 
 export default function ConvocationContactForm() {
+  return (
+    <RecaptchaProvider>
+      <ConvocationContactFormContent />
+    </RecaptchaProvider>
+  );
+}
+
+function ConvocationContactFormContent() {
   const [state, formAction, isPending] = useActionState(
     submitConvocationForm,
     initialState,
@@ -28,20 +35,20 @@ export default function ConvocationContactForm() {
     e.preventDefault();
     setCaptchaError("");
 
-    // if(!ready){
-    //     setCaptchaError("Captcha is still loading. Please try again in a moment.");
-    //     return;
-    // }
+    if (!ready) {
+      setCaptchaError("Captcha is still loading. Please try again in a moment.");
+      return;
+    }
 
     const formData = new FormData(e.currentTarget);
 
-    // try{
-    //     const token = await getToken('register_form');
-    //     formData.set("recaptchaToken", token);
-    // }catch{
-    //     setCaptchaError("Captcha failed to load. Please refresh and try again.");
-    //     return;
-    // }
+    try {
+      const token = await getToken("convocation_contact_form");
+      formData.set("recaptchaToken", token);
+    } catch {
+      setCaptchaError("Captcha failed to load. Please refresh and try again.");
+      return;
+    }
 
     startTransition(() => formAction(formData));
   }
@@ -49,36 +56,51 @@ export default function ConvocationContactForm() {
   return (
     <>
       <div className="contact_form_wrap">
-        <form action={formAction}>
+        <form onSubmit={handleSubmit}>
           <h3 className="form_title">Submit Your Request</h3>
 
           <div className="form_group">
-            <input type="text" placeholder="Name" />
+            <input type="text" placeholder="Name*" name="name" />
+            {state.errors?.name && <span className="field_error">{state.errors.name[0]}</span>}
           </div>
 
           <div className="form_group">
-            <input type="email" placeholder="Email Address" />
+            <input type="email" placeholder="Email Address*" name="email" />
+            {state.errors?.email && <span className="field_error">{state.errors.email[0]}</span>}
           </div>
 
           <div className="form_group">
-            <input type="text" placeholder="Telephone Number" />
+            <input type="text" placeholder="Telephone Number*" name="phone" />
+            {state.errors?.phone && <span className="field_error">{state.errors.phone[0]}</span>}
           </div>
 
           <div className="form_group">
-            <input type="text" placeholder="Course Interested in" />
+            <input type="text" placeholder="Course Interested in" name="course" />
           </div>
 
           <div className="form_group">
-            <textarea rows={3} placeholder="How can we help?"></textarea>
+            <textarea rows={3} placeholder="How can we help?" name="query"></textarea>
           </div>
 
-          <div className="not_robo">
+          {/* <div className="not_robo">
             <figure>
               <img src="images/robo.svg" alt="" />
             </figure>
-          </div>
+          </div> */}
 
-          <button type="submit">Submit</button>
+          <button type="submit" disabled={!ready || isPending}>
+            {isPending ? "Submitting..." : "Submit"}
+          </button>
+
+            {captchaError && (
+              <p role="alert" className="error_msg">{captchaError}</p>
+            )}
+
+            {state.message && (
+                <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "error_msg"}>
+                    {state.message}
+                </p>
+            )}
         </form>
       </div>
 

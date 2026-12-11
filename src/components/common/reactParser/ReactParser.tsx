@@ -35,6 +35,7 @@ import HomeEvents from '@/components/convocation/home/Events/HomeEvents';
 import ConvocationEventsSection from '@/components/convocation/home/ConvocationEventsSection';
 import ConvocationGallerySection from '@/components/convocation/home/ConvocationGallerySection';
 import ConvocationContactForm from '@/components/parser/convocationContactForm/ConvocationContactForm';
+import ConvocationRelatedNews from '@/components/parser/ConvocationRelatedNews';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -198,7 +199,8 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
 
                 if (domNode.attribs.id === "programOffered") return <ProgramsOffered searchParams={searchParams ?? {}} />;
                 if (domNode.attribs.id === "contact_info") return <ContactInfo  />;
-                if (domNode.attribs.id === "sidebar_related_news") return <RelatedNews  />;
+                // if (domNode.attribs.id === "sidebar_related_news") return <RelatedNews  />;
+                // if (domNode.attribs.id === "convocation_related_news") return <ConvocationRelatedNews  />;
                 if (domNode.attribs.id === "school_placements") return <SchoolPlacements  />;
                 if (domNode.attribs.id === "school_research") return <SchoolResearch  />;
                 if (domNode.attribs.id === "school_home_alumni") return <SchoolAlumni  />;
