@@ -90,7 +90,7 @@ to { stroke-dashoffset: 0; }
 
     .about_soet{ padding-block: 10rem 0rem;}
     .soet_listing{ display: grid; grid-template-columns: repeat(3, 31.4rem); justify-content: space-between; list-style: none; padding: 0; row-gap: 5rem; margin-top: 3.2rem; }
-    .soet_listing li a{ font: var(--font-18); color: var(--color-cf); padding-left: 2rem; border-left: 0.4rem solid var(--color-f9); display: flex;}
+    .soet_listing li a,.soet_listing li { font: var(--font-18); color: var(--color-cf); padding-left: 2rem; border-left: 0.4rem solid var(--color-f9);    align-items: center; display: flex;}
     .soet_listing li a:hover{ color: var(--color-cf); cursor: auto;}
     .soet_link_list{ display: flex; margin-top: 8.1rem; padding: 0 0 2rem; align-items: center; position: relative;justify-content: space-between;}
     .soet_link{ display: flex; justify-content: space-between; list-style: none; gap: 11.3rem; padding: 0;}
