@@ -114,6 +114,7 @@
 .share_wrapper .social_buttons .email img { filter: invert(); }
 .news_event_grid { display: grid; grid-template-columns: 77.41% auto; }
 .news_detail { padding-right: 7.25rem; border-right: 1px solid var(--color-e2); }
+.news_detail .even_back{margin-top:8rem;}
 .details_data { margin-top: 5.4rem; }
 .details_data p { font: var(--font-16); line-height: 2.6rem; font-weight: 300; }
 .related_news_sec { padding-left: 7.25rem; }

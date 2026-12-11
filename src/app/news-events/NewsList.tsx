@@ -8,7 +8,7 @@ import { useState, useTransition } from "react"
 
 interface DataInterface {
     name: string
-    date: string
+    date: string | null
     id: number
     image: string
     slug: string
@@ -19,9 +19,10 @@ interface NewsListProps {
     hasMoreInitially: boolean
     slug: string
     filters: { school?: string; department?: string; date?: string }
+    endpoint?: "news-events" | "convocation-news-events"
 }
 
-export default function NewsList({ initialData, hasMoreInitially, slug, filters }: NewsListProps) {
+export default function NewsList({ initialData, hasMoreInitially, slug, filters, endpoint = "news-events" }: NewsListProps) {
     const [items, setItems] = useState<DataInterface[]>(initialData);
     const [page, setPage] = useState(1)
     const [hasMore, setHasMore] = useState(hasMoreInitially)
@@ -30,7 +31,7 @@ export default function NewsList({ initialData, hasMoreInitially, slug, filters 
     const handleLoadMore = () => {
         startTransition(async () => {
             const nextPage = page + 1
-            const result = await loadMoreNews({ page: nextPage, ...filters })
+            const result = await loadMoreNews({ page: nextPage, ...filters, endpoint })
 
             setItems((prev) => [...prev, ...result.data])
             setHasMore(result.hasMore)
@@ -54,7 +55,7 @@ export default function NewsList({ initialData, hasMoreInitially, slug, filters 
                                     }).replace(/ /g, '.')}</span>
                                 )}
                                 {item?.name && (
-                                    <h4>{item.name}</h4>
+                                    <h4 dangerouslySetInnerHTML={{ __html: item.name }} />
                                 )}
                             </div>
                             <Link className="overlap_btn" href={`${BASE_URL}${slug}/${item.slug}`}></Link>
