@@ -23,6 +23,7 @@ const cspHeader = `
     data:;
   connect-src 'self'
     https://project-demo.in
+    https://www.google.com
     https://www.google-analytics.com
     https://analytics.google.com
     https://stats.g.doubleclick.net
