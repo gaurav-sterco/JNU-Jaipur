@@ -96,7 +96,8 @@
     .placement_wrapper{background-color:transparent;padding-block:0;padding-inline: 0;}
     .placement_wrapper>.container{padding-inline:0;}
     .placement_header{text-align:center;}
-    .placement_header_right{display:none;}
+    .placement_header_right{grid-template-columns: 1fr;}
+    .placement_header_right a { width: 2.6rem; height: 2.6rem; margin-inline: auto; }
     .placement_right ul{display:block}
     .placement_right ul li{text-align:center;padding-bottom:2.7rem;}
     .placement_right ul li p{font:var(--fw-300) 1.6rem / 1.6 var(--stack);padding-top:0.8rem;padding-inline:2.5rem;}
