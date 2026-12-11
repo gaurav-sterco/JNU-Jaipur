@@ -8,7 +8,7 @@ import { BASE_URL } from '@/config/config';
 
 interface FeaturedNewsItem {
     id: number;
-    date?: string;
+    date?: string | null;
     name?: string;
     image?: string;
     slug: string;

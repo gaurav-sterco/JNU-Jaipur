@@ -8,6 +8,7 @@ import SchoolHeader from "@/components/header/SchoolHeader";
 import "@/components/header/InnerHead/innerHead.css";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
+import RelatedNews from "@/components/parser/RelatedNews";
 
 interface SearchParams {
   search?: string;
@@ -41,6 +42,7 @@ export default async function NewsDetailPage({
   const combinedHTML = Object.values(cmsData).join("") || "";
   const headData = data?.newsAndEvent?.detail ?? {};
   const schoolSlug = resolvedSearchParams.school;
+  const relatedNews = data?.relatedNews ?? [];
 
   return (
     <>
@@ -66,19 +68,31 @@ export default async function NewsDetailPage({
               </div>
             </div>
           </section>
-          {combinedHTML === "" ? (
-            <NoData />
-          ) : (
-            <>
-              <ReactParserDynamic
-                html={combinedHTML}
-                searchParams={resolvedSearchParams}
-              />
-              <div className="container">
-                <BackBtn />
+
+          <section className="news_event_detail_sec">
+            <div className="container">
+              <div className="news_event_grid">
+                <div className="news_detail">
+                {combinedHTML === "" ? (
+                  <NoData />
+                ) : (
+                  <>
+                    <ReactParserDynamic
+                      html={combinedHTML}
+                      searchParams={resolvedSearchParams}
+                    />
+                    <BackBtn />
+                  </>
+                )}
+                </div>
+
+                <div className="related_news_sec">
+                  <h2>Related News</h2>
+                  <RelatedNews data={relatedNews} />
+                </div>
               </div>
-            </>
-          )}
+            </div>
+          </section>
         </main>
       </MainWrapper>
     </>

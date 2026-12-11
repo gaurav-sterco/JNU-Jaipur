@@ -1,6 +1,4 @@
 import { BASE_URL } from "@/config/config";
-import apiFetch from "@/lib/api";
-import { getSlug } from "@/lib/getSlug"
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,10 +10,6 @@ interface NewsDataInterface{
     id:number;
 }
 
-interface ResponseDataInterface{
-    relatedNews:NewsDataInterface[]
-}
-
 const formatDate = (date: string) => {
     const d = new Date(date);
     const day = String(d.getDate()).padStart(2, "0");
@@ -24,17 +18,8 @@ const formatDate = (date: string) => {
     return `${day}.${month}.${year}`;
 };
 
-export default async function RelatedNews() {
-    const parentSlug = await getSlug(0);
-    const slug = await getSlug();
-
-    const {data, error} = await apiFetch(`${parentSlug}/${slug}`)
-
-    if(error){
-        throw new Error('Failed to fetch Related News Data')
-    }
-
-    const relatedNews = (data as ResponseDataInterface)?.relatedNews ?? [];
+export default async function RelatedNews({data}:{data:NewsDataInterface[]}) {
+    const relatedNews = data;
 
     return (
         <div className="related_news">
@@ -54,7 +39,7 @@ export default async function RelatedNews() {
                     <p dangerouslySetInnerHTML={{__html:item.name}} />
                     <Link
                         className="overlap_btn" 
-                        href={`${BASE_URL}${parentSlug}/${item.slug}`}>test</Link>
+                        href={`${BASE_URL}news-events/${item.slug}`}>test</Link>
                 </div>
             ))}
             
