@@ -1,5 +1,6 @@
 "use server";
 
+import { API_URL } from "@/config/config";
 import apiFetch from "@/lib/api";
 import { verifyRecaptcha } from "@/lib/verifyRecaptcha";
 import { redirect } from "next/navigation";
@@ -26,41 +27,41 @@ export async function submitConvocationForm(
 //     };
 //   }
 
-  // 2. Read fields
-  const payload = {
-    organization_name: str(formData.get("organization_name")),
-    organization_working: str(formData.get("organization_working")),
-    email: str(formData.get("email")),
-    mobile: str(formData.get("mobile")),
-    contact_person_name: str(formData.get("contact_person_name")),
-    gstin: str(formData.get("gstin")),
-    address: str(formData.get("address")),
-    city: str(formData.get("city")),
-    state: str(formData.get("state")),
-    country: str(formData.get("country")),
-  };
+  const payload = new FormData();
+  for(const key of ["name", "email", "phone", "course", "query"]){
+    payload.append(key, str(formData.get(key)))
+  }
 
-//   const errors: Record<string, string[]> = {};
-//   if (!payload.organization_name) errors.organization_name || ["Organization name is required"];
-//   if (!payload.organization_working) errors.organization_working = ["This field is required"];
-//   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) errors.email = ["Enter a valid email"];
-//   if (!/^\d{10}$/.test(payload.mobile)) errors.mobile = ["Enter a valid 10-digit mobile number"];
-//   if (!payload.contact_person_name) errors.contact_person_name = ["Contact person name is required"];
+  // const payload = {
+  //   name: str(formData.get("name")),
+  //   email: str(formData.get("email")),
+  //   phone: str(formData.get("phone")),
+  //   course: str(formData.get("course")),
+  //   query: str(formData.get("query")),
+  // };
 
-//   if (Object.keys(errors).length) {
-//     return { success: false, message: "Please fix the errors below.", errors };
-//   }
+  let response: Response;
+  let data: any;
 
-  const { data, error } = await apiFetch(`auth/register`, {
-    method: "POST",
-    body: JSON.stringify(payload),
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-  });
+  try{
+    response = await fetch(`${API_URL}convocation-contact-form`, {
+      method: "POST",
+      body: payload,
+      headers: { "Accept": "application/json" },
+      cache: "no-store",
+    });
 
-  if (error || data?.success === false) {
+    data = await response.json();
+  }catch(e){
+    console.error("Convocation form request failed:", e);
+    return { success: false, message: "Something went wrong. Please try again.", errors: {} };
+  }
+  
+
+  if (!response.ok || data?.success === false) {
     return {
       success: false,
-      message: data?.message ?? "Registration failed",
+      message: data?.message ?? "Form Submission failed",
       errors: data?.errors ?? {},
     };
   }
