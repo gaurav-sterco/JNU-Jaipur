@@ -83,7 +83,7 @@ export default async function NewsDetailPage({
                     />
                     <BackBtn />
                   </>
-                )}
+                )} 
                 </div>
 
                 <div className="related_news_sec">
