@@ -18,7 +18,7 @@ const formatDate = (date: string) => {
     return `${day}.${month}.${year}`;
 };
 
-export default async function RelatedNews({data, parentSlug}:{data:NewsDataInterface[]; parentSlug:any}) {
+export default async function RelatedNews({data, parentSlug}:{data:NewsDataInterface[]; parentSlug?:any}) {
     const relatedNews = data;
 
     return (
