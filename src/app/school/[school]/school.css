@@ -1810,8 +1810,8 @@ to { stroke-dashoffset: 0; }
 .item-content .table_er th, .item-content .table_er td{ border: 1px solid #ddd;}
 .school-school-of-business-management .sch_vis_misgrid .sch_vision:before { content: ""; z-index: 0; opacity: .4; background-image: url(/images/school_vision.svg); background-repeat: repeat; width: 22.5rem; height: 100%; position: absolute; top: 0; bottom: 0; right: 0; }
 
-.school-school-of-business-management .about_soet .school_title{ padding-bottom: 3rem;}
-.school-school-of-business-management .about_soet .school_title blockquote{ padding-bottom: 0;}
+.about_soet .school_title{ padding-bottom: 3rem;}
+ .about_soet .school_title blockquote{ padding-bottom: 0;}
 
 .school-school-of-business-management .health_btom{padding-block:16rem;padding-inline:13.5rem;position:relative;}
 .school-school-of-business-management .health_btom_msg{background:url(/images/director_msg.webp) 0 0 / cover;padding-top:12.5rem;position:relative;}
@@ -1827,7 +1827,7 @@ to { stroke-dashoffset: 0; }
 .school-school-of-business-management .abt_social ul li img{max-width:3.2rem;}
 .school-school-of-business-management .abt_social{margin-top:3.2rem;}
 .school-school-of-business-management .health_btom_content{margin:3rem 0;}
-.school-school-of-business-management .about_soet{ padding-block: 0;}
+ .about_soet{ padding-block: 0;}
 .load_more_btn a, .load_more_btn .load_btn { font: var(--font-16); color: var(--color-cf); align-items: center; gap: 1.5rem; display: flex; }
 .load_more_btn a span img, .load_more_btn .load_btn span img { transform: rotate(90deg); }
 .load_more_btn.read_less_wrap span img{transform: rotate(-90deg);}
