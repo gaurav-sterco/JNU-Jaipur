@@ -71,6 +71,105 @@
     pointer-events: auto;
 }
 
+.programs_dropdown {
+    position: relative;
+}
+
+.programs_mega_menu {
+    width: 78rem;
+    left: 50%;
+    transform: translate(-50%, 1rem);
+}
+
+.site_nav .programs_dropdown.active > .programs_mega_menu,
+.programs_dropdown:hover > .programs_mega_menu {
+    transform: translate(-50%, 0);
+}
+
+.programs_mega_layout {
+    display: grid;
+    grid-template-columns: 21rem 1fr;
+    min-height: 35rem;
+}
+
+.programs_degree_tabs {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 2.4rem 0;
+}
+
+.programs_degree_tabs button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--color-cf);
+    cursor: pointer;
+    font: var(--font-18);
+    text-align: left;
+    padding: 1.2rem 2.4rem;
+}
+
+.programs_degree_tabs button.active {
+    background: #fff7fa;
+    color: var(--color-cf);
+}
+
+.programs_mega_list {
+    max-height: 35rem;
+    overflow-y: auto;
+    padding: 1.8rem 2.4rem;
+}
+
+.programs_mega_list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.4rem;
+    row-gap: 0;
+    padding: 0;
+}
+
+.programs_mega_list ul li {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.programs_mega_list ul li a {
+    display: block;
+    color: var(--color-black);
+    font: var(--font-16);
+    line-height: 1.35;
+    padding: 1.1rem 0.4rem;
+}
+
+.programs_mega_list ul li a:hover {
+    color: var(--color-cf);
+}
+
+.programs_mega_status {
+    color: var(--color-23);
+    font: var(--font-16);
+    padding: 1.2rem;
+}
+
+.programs_mega_footer {
+    min-height: 7rem;
+    border-top: 0.3rem solid var(--color-fa);
+    display: flex;
+    align-items: center;
+    gap: 3.6rem;
+    padding: 1.4rem 2.4rem;
+}
+
+.programs_mega_footer strong {
+    margin-right: auto;
+    color: var(--color-black);
+    font: var(--font-21);
+    font-weight: 500;
+}
+
+.programs_mega_footer a {
+    color: var(--color-cf);
+    font: var(--font-16);
+}
+
 /* end new mega menu design css */
 
 @media (max-width:991px){
@@ -190,6 +289,11 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
 .nav_right button.hamb_btn:after{display: none;}
 
 @media(max-width:1536px) {
+    .programs_mega_menu{width:64rem;}
+    .programs_mega_layout{grid-template-columns:18rem 1fr;min-height:30rem;}
+    .programs_mega_list{max-height:30rem;}
+    .programs_degree_tabs button{font:var(--font-16);padding:1rem 1.8rem;}
+    .programs_mega_footer{gap:2.4rem;}
     .main_header{padding: 0;padding-top: 2rem;}
     .main_header:before{background:linear-gradient(to right,var(--color-fa) 0%,var(--color-fa) 37%,var(--color-06) 26.4%,var(--color-06) 100%);height:3px;}
     .main_header > .container-fluid{padding-inline:4.5rem;}
