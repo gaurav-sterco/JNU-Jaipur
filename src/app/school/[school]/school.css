@@ -167,6 +167,13 @@ to { stroke-dashoffset: 0; }
     .download_brochure::before { content: ""; position: absolute; inset: 0; background: var(--color-white); transform: translateX(-101%); transition: transform .4s ease; z-index: -1; }
     .download_brochure:hover { color: var(--color-black); }
     .download_brochure:hover::before { transform: translateX(0);}
+    .school_studyat_jnu  .program_view{border: 1px solid var(--color-cf);
+    text-align: center;
+    width: 3rem;
+    height: 3rem;
+    margin-inline: auto;
+    padding: .7rem 1rem;
+    display: block;margin-top: 3.5rem;}
 
 @media(max-width:1536px) {
     .school_studyat_jnu { margin-inline:-3.41rem; padding-block:3.4rem 5.6rem; }
@@ -1920,7 +1927,7 @@ to { stroke-dashoffset: 0; }
 @media (max-width:767px){}
 
 
- .our_department_list:has(li:nth-child(7)) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+ /* .our_department_list:has(li:nth-child(7)) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; } */
 /* 6 or fewer items: 3 columns */
  .our_department_list li:nth-child(3) ,.school-school-of-business-management .our_department_list li:nth-child(6){border-right: none;}
  .our_department_list:not(:has(li:nth-child(7))) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -1932,7 +1939,7 @@ to { stroke-dashoffset: 0; }
         transparent 100%
     ); pointer-events: none; z-index: 1; }
 .happ_card_image::after { content: ""; opacity: .87; pointer-events: none; background: linear-gradient(#0000 0%, #000 100%) no-repeat padding-box padding-box; position: absolute; height: 22rem; width: 100%; left: 0; top: auto; inset: auto; bottom: 0; }
-
+    .school_home_program .our_department_list {    grid-template-columns: repeat(3, 1fr);}
 
 
 /* Beyond Classroom’s Section css */
@@ -2067,7 +2074,7 @@ to { stroke-dashoffset: 0; }
 .sbm_main_hod_bg:after { content: ""; background: url(/images/school_dean_path.svg) right 0 center no-repeat; background-repeat: no-repeat; background-size: cover; width: 96.6rem; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.3; }
 .sbm_main_hod_bg { padding-block: 12.5rem; position: relative; }
 .sbm_hodmain .sbm_hodgrid { z-index: 9; grid-template-columns: 50rem auto; gap: 12.5rem;  display: grid; position: relative;align-items: start; }
-.sbm_hodmain .sbm_hodgrid  > figure { height: auto; position: sticky; top: 10rem; }
+.sbm_hodmain .sbm_hodgrid  > figure { height: auto; position: sticky; top: 10rem;     background: var(--color-fa);}
 .sbm_hodmain .sbm_hodgrid  .sbm_hod_content { margin: 3rem 0; }
 .sbm_hodmain .sbm_hodgrid  .sbmhod_btom_content figure { max-width: 4.8rem; margin-bottom: 2.1rem; max-height: 3.9rem; }
 .sbm_hodmain .sbm_hodgrid  .sbmhod_btom_content h5 { color: var(--color-cf); margin-bottom: 2.1rem; }
