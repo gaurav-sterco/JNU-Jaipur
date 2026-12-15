@@ -2166,7 +2166,7 @@ to { stroke-dashoffset: 0; }
 .sbm_resea_gridbx .res_pate_btm .res_patenlist:not(:last-child){margin-bottom: 3rem;}
 .sbm_resea_gridbx .res_pate_btm .res_patenlist h5 { color: var(--color-white); font: var(--fw-300);}
 .sbm_resea_gridbx:before { content: ""; background: url(/images/sbm_resech_pattern.webp) 0 0 / contain; max-width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 9; width: 100%; mix-blend-mode: overlay;}
-
+.sbm_resea_gridbx .res_pate_btm.grid_col2{display: grid;grid-template-columns: repeat(2, 1fr );gap: 0 2rem;}
 @media (max-width:1536px) {
     .sbmmain_research { padding-block: 9rem 0; }
     .sbmrgt_res_fact .sbm_rgt_factlist { grid-template-columns: repeat(3, 11.8rem); }
