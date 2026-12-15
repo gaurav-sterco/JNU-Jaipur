@@ -23,7 +23,7 @@ export interface HeaderMenuItem {
   target_blank: string;
   display_order?:number;
   children?: ChildItemInterface[];
-  mega_menu:{
+  mega_menu?: {
     name:string;
     content:string;
   } | null;
