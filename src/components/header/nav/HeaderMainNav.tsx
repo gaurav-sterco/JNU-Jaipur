@@ -81,7 +81,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                   className={[
                     isAdmission
                       ? "admission_dropdown"
-                      : hasChildren
+                      : hasChildren || hasMegaMenu
                         ? "site_dropdown"
                         : "",
                     isActive ? "nav_current" : "",
@@ -90,13 +90,18 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                     .filter(Boolean)
                     .join(" ")}
                   onMouseEnter={() => {
-                    if (isAdmission || hasChildren || hasMegaMenu) {
+                    if (isAdmission || hasMegaMenu || hasChildren) {
                       setOpenSlug(item.slug);
                     }
                   }}
-                  onMouseLeave={() => {
-                    if (isAdmission || hasChildren || hasMegaMenu) {
-                      setOpenSlug(null);
+                  onMouseLeave={(event) => {
+                    if (isAdmission || hasMegaMenu || hasChildren) {
+                      const nextTarget = event.relatedTarget as Node | null;
+                      if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
+                        setOpenSlug((currentSlug) =>
+                          currentSlug === item.slug ? null : currentSlug
+                        );
+                      }
                     }
                   }}
                 >
