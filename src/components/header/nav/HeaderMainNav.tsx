@@ -7,6 +7,7 @@ import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
 import DOMPurify from "isomorphic-dompurify";
+import ProgramsDropdown from "./ProgramsDropdown";
 
 export default function HeaderMainNav({headerData, parentSlug, schoolId}:{headerData:HeaderMenuItem[]; parentSlug?:string; schoolId?:number}) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
@@ -81,21 +82,22 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                   className={[
                     isAdmission
                       ? "admission_dropdown"
-                      : hasChildren || hasMegaMenu
+                      : isProgram || hasChildren || hasMegaMenu
                         ? "site_dropdown"
                         : "",
+                    isProgram ? "programs_dropdown" : "",
                     isActive ? "nav_current" : "",
                     isOpen ? "active" : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
                   onMouseEnter={() => {
-                    if (isAdmission || hasMegaMenu || hasChildren) {
+                    if (isAdmission || isProgram || hasMegaMenu || hasChildren) {
                       setOpenSlug(item.slug);
                     }
                   }}
                   onMouseLeave={(event) => {
-                    if (isAdmission || hasMegaMenu || hasChildren) {
+                    if (isAdmission || isProgram || hasMegaMenu || hasChildren) {
                       const nextTarget = event.relatedTarget as Node | null;
                       if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
                         setOpenSlug((currentSlug) =>
@@ -106,7 +108,11 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                   }}
                 >
                   <Link
-                    href={`${isProgram ? href + `?school=${schoolId}` : isAdmission ? `${BASE_URL}${item.overwrite_url || item.slug}` : href}`}
+                    href={`${isProgram
+                      ? `${href}${schoolId ? `?school=${schoolId}` : ""}`
+                      : isAdmission
+                        ? `${BASE_URL}${item.overwrite_url || item.slug}`
+                        : href}`}
                     target={getTarget(item)}
                     rel={getRel(item)}
                     onClick={(event) => handleHashLinkClick(event, href)}
@@ -116,6 +122,8 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
 
                   {isAdmission ? (
                     <AdmissionDropdown childrens={item.children} />
+                  ) : isProgram ? (
+                    <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
                   ) : hasMegaMenu ? (
                     <div className="mega_menu_dropdown">
                       <div
