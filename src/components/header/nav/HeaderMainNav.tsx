@@ -6,6 +6,7 @@ import { BASE_URL } from "@/config/config";
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
+import DOMPurify from "isomorphic-dompurify";
 
 export default function HeaderMainNav({headerData, parentSlug, schoolId}:{headerData:HeaderMenuItem[]; parentSlug?:string; schoolId?:number}) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
@@ -22,7 +23,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
       : `${BASE_URL}${item.slug}`;
   };
 
-  const getTarget = (item: HeaderMenuItem) =>
+  const getTarget = (item: { target_blank?: number | string | null }) =>
     Number(item.target_blank) === 1 ? "_blank" : undefined;
 
   const isAdmissionItem = (item: HeaderMenuItem) =>
@@ -31,7 +32,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
   const isProgramItem = (item: HeaderMenuItem) =>
     item.slug?.toLowerCase().includes("programs");
 
-  const getRel = (item: HeaderMenuItem) =>
+  const getRel = (item: { target_blank?: number | string | null }) =>
     Number(item.target_blank) === 1 ? "noopener noreferrer" : undefined;
 
   const handleHashLinkClick = (
@@ -68,6 +69,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                   pathname === `/${item.slug}`);
 
               const hasChildren = !!item.children && item.children.length > 0;
+              const hasMegaMenu = !!item.mega_menu?.content?.trim();
 
               const isAdmission = isAdmissionItem(item);
               const isOpen = openSlug === item.slug;
@@ -79,7 +81,7 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                   className={[
                     isAdmission
                       ? "admission_dropdown"
-                      : hasChildren
+                      : hasChildren || hasMegaMenu
                         ? "site_dropdown"
                         : "",
                     isActive ? "nav_current" : "",
@@ -88,13 +90,18 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
                     .filter(Boolean)
                     .join(" ")}
                   onMouseEnter={() => {
-                    if (isAdmission || hasChildren) {
+                    if (isAdmission || hasMegaMenu || hasChildren) {
                       setOpenSlug(item.slug);
                     }
                   }}
-                  onMouseLeave={() => {
-                    if (isAdmission || hasChildren) {
-                      setOpenSlug(null);
+                  onMouseLeave={(event) => {
+                    if (isAdmission || hasMegaMenu || hasChildren) {
+                      const nextTarget = event.relatedTarget as Node | null;
+                      if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
+                        setOpenSlug((currentSlug) =>
+                          currentSlug === item.slug ? null : currentSlug
+                        );
+                      }
                     }
                   }}
                 >
@@ -109,6 +116,14 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
 
                   {isAdmission ? (
                     <AdmissionDropdown childrens={item.children} />
+                  ) : hasMegaMenu ? (
+                    <div className="mega_menu_dropdown">
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: DOMPurify.sanitize(item.mega_menu?.content || ""),
+                        }}
+                      />
+                    </div>
                   ) : hasChildren ? (
                     <ul className="site_dropdown_menu">
                       {item.children!.map((innerItem, innerIdx) => {
