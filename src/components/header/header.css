@@ -44,6 +44,32 @@
 /* Inner page header css Mobile view */
 
 
+/* new mega menu design css */
+
+.mega_menu_dropdown{
+    background-color: var(--color-cf);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    flex-direction: column;
+    width: 40rem;
+    padding: 0;
+    transition: all .3s;
+    display: flex;
+    position: absolute;
+    top: 100%;
+    transform: translateY(1rem);
+    box-shadow: 0 2px 5px #0000001a;
+}
+
+
+.site_dropdown:hover > .mega_menu_dropdown{
+    opacity:1;
+    visibility: visible;
+    transform: translateY(0rem);
+}
+
+/* end new mega menu design css */
 
 @media (max-width:991px){
     .header_right_top{ display: none;}
