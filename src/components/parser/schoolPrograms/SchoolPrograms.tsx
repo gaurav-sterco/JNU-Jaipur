@@ -37,17 +37,20 @@ export default async function SchoolPrograms({
 
   return (
     <ul className="our_department_list">
-      {programs.map((program) => (
-        <li key={program.id}>
-          <span>
-            <Link
-              href={`/programs/${program.slug}?school=${schoolId}&schoolSlug=${params}`}
-            >
-              {program.name}
-            </Link>
-          </span>
-        </li>
-      ))}
+      {programs.map((program, programIdx) => {
+        if(programIdx < 6){
+            return <li key={program.id}>
+              <span>
+                <Link
+                  href={`/programs/${program.slug}?school=${schoolId}&schoolSlug=${params}`}
+                >
+                  {program.name}
+                </Link>
+              </span>
+            </li>
+        }
+        
+      })}
     </ul>
   );
 }

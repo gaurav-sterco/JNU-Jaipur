@@ -5,7 +5,6 @@ import NotFound from "@/app/not-found";
 import '@/styles/inner.css'
 
 export default async function InnerPageLayout({ children }: { children: React.ReactNode }) {
-    // Use first path segment so nested routes (e.g. /faculty/[slug]) still load section CMS head data
     const slug = await getSlug(0);
     const childSlug = await getSlug(-1);
     const {data, error} = await apiFetch(`cms/${slug}`);
