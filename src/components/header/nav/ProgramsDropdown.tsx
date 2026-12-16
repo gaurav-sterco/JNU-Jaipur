@@ -104,6 +104,14 @@ export default function ProgramsDropdown({
               </button>
             </>
           ))}
+
+          {/* <div className="explore_programs">
+            <Link
+              href={`${BASE_URL}programs`}
+            >
+              Explore All Programs
+            </Link>
+          </div> */}
         </div>
 
         <div className="programs_mega_list" role="tabpanel">
