@@ -26,7 +26,7 @@
 .school_slider_logo:not(:has(figure img)) { gap: 0; }
 .school_slider_logo:not(:has(figure img)) p {padding-left: 0; max-width: 40rem; border-left: 0; }
 
-.school_slider_logo p{font:var(--font-16);color:var(--color-white);font-weight:300;max-width:31rem;padding-block:1rem;border-left:1px solid #ccc;padding-left:3rem;}
+.school_slider_logo p{font:var(--font-18);color:var(--color-white);font-weight:300;max-width:31rem;padding-block:1rem;border-left:1px solid #ccc;padding-left:3rem;}
 .school_banner .school_swiper .swiper-slide:before{content:"";z-index:0;opacity:.69;background:linear-gradient(to right,#000 0%,#0000 100%) no-repeat;width:142.6rem;position:absolute;top:0;bottom:0;left:0;}
 .school_swiper .school_pagination { position: absolute; bottom: 10rem; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; align-items: center; gap: 12px; }
 .school_swiper .school_pagination .swiper-pagination-bullet { width: 24px; height: 24px; margin: 0 !important; background: transparent; opacity: 1; position: relative; display: flex; align-items: center; justify-content: center; }
