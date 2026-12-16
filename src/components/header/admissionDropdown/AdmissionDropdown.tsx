@@ -58,6 +58,7 @@ export default function AdmissionDropdown({ childrens }: { childrens: any }) {
               <li key={idx}>
                 <Link href={`${child?.overwrite_url || `${BASE_URL}${child.slug}`}`} target={child?.target_blank ? "_blank" : "_self"}>
                   {child.title}
+                  
                 </Link>
               </li>
             ))}

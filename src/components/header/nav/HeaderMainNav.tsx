@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { usePathname } from "next/navigation";
 import type { HeaderMenuItem } from "../Header";
@@ -8,8 +8,17 @@ import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
 import DOMPurify from "isomorphic-dompurify";
 import ProgramsDropdown from "./ProgramsDropdown";
+import { createPortal } from "react-dom";
 
-export default function HeaderMainNav({headerData, parentSlug, schoolId}:{headerData:HeaderMenuItem[]; parentSlug?:string; schoolId?:number}) {
+export default function HeaderMainNav({
+  headerData,
+  parentSlug,
+  schoolId,
+}: {
+  headerData: HeaderMenuItem[];
+  parentSlug?: string;
+  schoolId?: number;
+}) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const pathname = usePathname();
 
@@ -27,14 +36,26 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
   const getTarget = (item: { target_blank?: number | string | null }) =>
     Number(item.target_blank) === 1 ? "_blank" : undefined;
 
-  const isAdmissionItem = (item: HeaderMenuItem) =>
-    item.slug?.toLowerCase().includes("admission");
-
-  const isProgramItem = (item: HeaderMenuItem) =>
-    item.slug?.toLowerCase().includes("programs");
-
   const getRel = (item: { target_blank?: number | string | null }) =>
     Number(item.target_blank) === 1 ? "noopener noreferrer" : undefined;
+
+  const isAdmissionItem = (item: HeaderMenuItem) =>
+    !!item.slug?.toLowerCase().includes("admission");
+
+  const isProgramItem = (item: HeaderMenuItem) =>
+    !!item.slug?.toLowerCase().includes("programs");
+
+  const hasMegaMenuContent = (item: HeaderMenuItem) =>
+    !!item.mega_menu?.content?.trim();
+
+  // Backdrop is shown only when the open item actually renders a mega menu.
+  // Admission and programs items render their own dropdowns, so they are excluded.
+  const showBackdrop = headerData.some(
+    (item) =>
+      item.slug === openSlug &&
+      (hasMegaMenuContent(item) || isProgramItem(item)) &&
+      !isAdmissionItem(item)
+  );
 
   const handleHashLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -58,104 +79,108 @@ export default function HeaderMainNav({headerData, parentSlug, schoolId}:{header
     }
   };
 
-    return(
+  return (
+    <>
       <ul className="site_nav">
-            {headerData.map((item, idx) => {
-              const href = getHref(item);
+        {headerData.map((item, idx) => {
+          const href = getHref(item);
 
-              const isActive =
-                !item.overwrite_url &&
-                (pathname === href ||
-                  pathname === `${BASE_URL}${item.slug}` ||
-                  pathname === `/${item.slug}`);
+          const isActive =
+            !item.overwrite_url &&
+            (pathname === href ||
+              pathname === `${BASE_URL}${item.slug}` ||
+              pathname === `/${item.slug}`);
 
-              const hasChildren = !!item.children && item.children.length > 0;
-              const hasMegaMenu = !!item.mega_menu?.content?.trim();
+          const hasChildren = !!item.children && item.children.length > 0;
+          const hasMegaMenu = hasMegaMenuContent(item);
+          const isAdmission = isAdmissionItem(item);
+          const isProgram = isProgramItem(item);
+          const isOpen = openSlug === item.slug;
+          const hasDropdown =
+            isAdmission || isProgram || hasMegaMenu || hasChildren;
 
-              const isAdmission = isAdmissionItem(item);
-              const isOpen = openSlug === item.slug;
-              const isProgram = isProgramItem(item);
+          return (
+            <li
+              key={item.slug || idx}
+              className={[
+                isAdmission
+                  ? "admission_dropdown"
+                  : hasDropdown
+                    ? "site_dropdown"
+                    : "",
+                isProgram ? "programs_dropdown" : "",
+                isActive ? "nav_current" : "",
+                isOpen ? "active" : "",
+                hasMegaMenu ? item.slug : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              // Items without a dropdown clear any open one.
+              onMouseEnter={() => setOpenSlug(hasDropdown ? item.slug : null)}
+              onMouseLeave={() => setOpenSlug(null)}
+            >
+              <Link
+                href={
+                  isProgram
+                    ? `${href}${schoolId ? `?school=${schoolId}` : ""}`
+                    : isAdmission
+                      ? `${BASE_URL}${item.overwrite_url || item.slug}`
+                      : href
+                }
+                target={getTarget(item)}
+                rel={getRel(item)}
+                onClick={(event) => handleHashLinkClick(event, href)}
+              >
+                {item.title}
+              </Link>
 
-              return (
-                <li
-                  key={item.slug || idx}
-                  className={[
-                    isAdmission
-                      ? "admission_dropdown"
-                      : isProgram || hasChildren || hasMegaMenu
-                        ? "site_dropdown"
-                        : "",
-                    isProgram ? "programs_dropdown" : "",
-                    isActive ? "nav_current" : "",
-                    isOpen ? "active" : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  onMouseEnter={() => {
-                    if (isAdmission || isProgram || hasMegaMenu || hasChildren) {
-                      setOpenSlug(item.slug);
-                    }
-                  }}
-                  onMouseLeave={(event) => {
-                    if (isAdmission || isProgram || hasMegaMenu || hasChildren) {
-                      const nextTarget = event.relatedTarget as Node | null;
-                      if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
-                        setOpenSlug((currentSlug) =>
-                          currentSlug === item.slug ? null : currentSlug
-                        );
-                      }
-                    }
-                  }}
-                >
-                  <Link
-                    href={`${isProgram
-                      ? `${href}${schoolId ? `?school=${schoolId}` : ""}`
-                      : isAdmission
-                        ? `${BASE_URL}${item.overwrite_url || item.slug}`
-                        : href}`}
-                    target={getTarget(item)}
-                    rel={getRel(item)}
-                    onClick={(event) => handleHashLinkClick(event, href)}
-                  >
-                    {item.title}
-                  </Link>
+              {isAdmission ? (
+                <AdmissionDropdown childrens={item.children} />
+              ) : isProgram ? (
+                <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
+              ) : hasMegaMenu ? (
+                <div className="mega_menu_dropdown">
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(item.mega_menu?.content || ""),
+                    }}
+                  />
+                </div>
+              ) : hasChildren ? (
+                <ul className="site_dropdown_menu">
+                  {item.children!.map((innerItem, innerIdx) => {
+                    const childHref = innerItem.overwrite_url
+                      ? innerItem.overwrite_url
+                      : `${BASE_URL}${innerItem.slug}`;
 
-                  {isAdmission ? (
-                    <AdmissionDropdown childrens={item.children} />
-                  ) : isProgram ? (
-                    <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
-                  ) : hasMegaMenu ? (
-                    <div className="mega_menu_dropdown">
-                      <div
-                        dangerouslySetInnerHTML={{
-                          __html: DOMPurify.sanitize(item.mega_menu?.content || ""),
-                        }}
-                      />
-                    </div>
-                  ) : hasChildren ? (
-                    <ul className="site_dropdown_menu">
-                      {item.children!.map((innerItem, innerIdx) => {
-                        const childHref = innerItem.overwrite_url
-                          ? innerItem.overwrite_url
-                          : `${BASE_URL}${innerItem.slug}`;
+                    return (
+                      <li key={innerItem.slug || innerIdx}>
+                        <Link
+                          href={childHref}
+                          target={getTarget(innerItem)}
+                          rel={getRel(innerItem)}
+                        >
+                          {innerItem.title}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
 
-                        return (
-                          <li key={innerItem.slug || innerIdx}>
-                            <Link
-                              href={childHref}
-                              target={getTarget(innerItem)}
-                              rel={getRel(innerItem)}
-                            >
-                              {innerItem.title}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-    )
+      {showBackdrop && <div className="megamenu_backdrop" style={{ pointerEvents: "none" }} />}
+
+      {/* {showBackdrop &&
+        createPortal(
+          // pointerEvents: "none" stops the backdrop from stealing the hover
+          // and closing the dropdown.
+          <div className="megamenu_backdrop" style={{ pointerEvents: "none" }} />,
+          document.body
+        )} */}
+    </>
+  );
 }
