@@ -45,6 +45,9 @@ export default function HeaderMainNav({
   const isProgramItem = (item: HeaderMenuItem) =>
     !!item.slug?.toLowerCase().includes("programs");
 
+  const hasProgramsDropdown = (item: HeaderMenuItem) =>
+    !parentSlug && pathname === "/" && isProgramItem(item);
+
   const hasMegaMenuContent = (item: HeaderMenuItem) =>
     !!item.mega_menu?.content?.trim();
 
@@ -53,7 +56,7 @@ export default function HeaderMainNav({
   const showBackdrop = headerData.some(
     (item) =>
       item.slug === openSlug &&
-      (hasMegaMenuContent(item) || isProgramItem(item)) &&
+      (hasMegaMenuContent(item) || hasProgramsDropdown(item)) &&
       !isAdmissionItem(item)
   );
 
@@ -95,9 +98,10 @@ export default function HeaderMainNav({
           const hasMegaMenu = hasMegaMenuContent(item);
           const isAdmission = isAdmissionItem(item);
           const isProgram = isProgramItem(item);
+          const showProgramsDropdown = hasProgramsDropdown(item);
           const isOpen = openSlug === item.slug;
           const hasDropdown =
-            isAdmission || isProgram || hasMegaMenu || hasChildren;
+            isAdmission || showProgramsDropdown || hasMegaMenu || hasChildren;
 
           return (
             <li
@@ -108,7 +112,7 @@ export default function HeaderMainNav({
                   : hasDropdown
                     ? "site_dropdown"
                     : "",
-                isProgram ? "programs_dropdown" : "",
+                showProgramsDropdown ? "programs_dropdown" : "",
                 isActive ? "nav_current" : "",
                 isOpen ? "active" : "",
                 hasMegaMenu ? item.slug : "",
@@ -136,7 +140,7 @@ export default function HeaderMainNav({
 
               {isAdmission ? (
                 <AdmissionDropdown childrens={item.children} />
-              ) : isProgram ? (
+              ) : showProgramsDropdown ? (
                 <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
               ) : hasMegaMenu ? (
                 <div className="mega_menu_dropdown">
