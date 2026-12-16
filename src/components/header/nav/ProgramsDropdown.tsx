@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import apiFetch from "@/lib/api";
 import { APPLY_NOW, BASE_URL } from "@/config/config";
+import Image from "next/image";
 
 interface Degree {
   id: number;
@@ -29,7 +30,9 @@ export default function ProgramsDropdown({
 }) {
   const [degrees, setDegrees] = useState<Degree[]>([]);
   const [activeDegree, setActiveDegree] = useState<number | null>(null);
-  const [programsByDegree, setProgramsByDegree] = useState<Record<number, Program[]>>({});
+  const [programsByDegree, setProgramsByDegree] = useState<
+    Record<number, Program[]>
+  >({});
   const [loadedDegrees, setLoadedDegrees] = useState<Set<number>>(new Set());
   const [degreesLoaded, setDegreesLoaded] = useState(false);
 
@@ -41,7 +44,9 @@ export default function ProgramsDropdown({
     apiFetch("degree", { signal: controller.signal }).then(({ data }) => {
       if (controller.signal.aborted) return;
 
-      const degreeData = Array.isArray(data?.data) ? data.data as Degree[] : [];
+      const degreeData = Array.isArray(data?.data)
+        ? (data.data as Degree[])
+        : [];
       setDegrees(degreeData);
       setActiveDegree(degreeData[0]?.id ?? null);
       setDegreesLoaded(true);
@@ -57,20 +62,19 @@ export default function ProgramsDropdown({
 
     apiFetch(`programs?degree=${activeDegree}&page=1`, {
       signal: controller.signal,
-    })
-      .then(({ data }) => {
-        if (controller.signal.aborted) return;
+    }).then(({ data }) => {
+      if (controller.signal.aborted) return;
 
-        const programData = Array.isArray((data as ProgramsResponse | null)?.data)
-          ? (data as ProgramsResponse).data
-          : [];
+      const programData = Array.isArray((data as ProgramsResponse | null)?.data)
+        ? (data as ProgramsResponse).data
+        : [];
 
-        setProgramsByDegree((current) => ({
-          ...current,
-          [activeDegree]: programData,
-        }));
-        setLoadedDegrees((current) => new Set(current).add(activeDegree));
-      });
+      setProgramsByDegree((current) => ({
+        ...current,
+        [activeDegree]: programData,
+      }));
+      setLoadedDegrees((current) => new Set(current).add(activeDegree));
+    });
 
     return () => controller.abort();
   }, [isOpen, activeDegree, loadedDegrees]);
@@ -80,23 +84,32 @@ export default function ProgramsDropdown({
       <div className="programs_mega_layout">
         <div className="programs_degree_tabs" role="tablist">
           {degrees.map((degree) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeDegree === degree.id}
-              key={degree.id}
-              className={activeDegree === degree.id ? "active" : ""}
-              onMouseEnter={() => setActiveDegree(degree.id)}
-              onFocus={() => setActiveDegree(degree.id)}
-              onClick={() => setActiveDegree(degree.id)}
-            >
-              {degree.name}
-            </button>
+            <>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeDegree === degree.id}
+                key={degree.id}
+                className={activeDegree === degree.id ? "active" : ""}
+                onMouseEnter={() => setActiveDegree(degree.id)}
+                onFocus={() => setActiveDegree(degree.id)}
+                onClick={() => setActiveDegree(degree.id)}
+              >
+                <div className="prog_title">{degree.name}</div>
+                <p>
+                  {" "}
+                  Donec pede justo, fringilla vel, aliquet nec, vulputate eget,
+                  arcu
+                </p>
+              </button>
+            </>
           ))}
         </div>
 
         <div className="programs_mega_list" role="tabpanel">
-          {activeDegree && loadedDegrees.has(activeDegree) && programsByDegree[activeDegree]?.length ? (
+          {activeDegree &&
+          loadedDegrees.has(activeDegree) &&
+          programsByDegree[activeDegree]?.length ? (
             <ul>
               {programsByDegree[activeDegree].map((program) => (
                 <li key={program.id}>
@@ -123,17 +136,35 @@ export default function ProgramsDropdown({
       </div>
 
       <div className="programs_mega_footer">
-        <strong>Start Your Future-ready Career</strong>
-        <Link href="mailto:admissions@jnujaipur.ac.in">
-          admissions@jnujaipur.ac.in
-        </Link>
-        <Link
-          href={`${APPLY_NOW || "/apply-now"}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Apply Now
-        </Link>
+        <div className="programs_foolft">
+          <h4>Start Your Future-ready Career</h4>
+        </div>
+        <div className="programs_footrgt">
+          <ul>
+            <li>
+              <Link href="mailto:admissions@jnujaipur.ac.in">
+                admissions@jnujaipur.ac.in
+              </Link>
+            </li>
+            <li>
+              <Link href="mailto:admissions@jnujaipur.ac.in">
+               <figure>
+  <Image src="/images/pdf-icon.svg" alt="" width={15} height={19} />
+</figure>
+                    Download Prospectus
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={`${APPLY_NOW || "/apply-now"}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apply Now
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   );

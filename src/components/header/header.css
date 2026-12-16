@@ -45,130 +45,162 @@
 
 
 /* new mega menu design css */
-
-.mega_menu_dropdown{
-    background-color: var(--color-white);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    flex-direction: column;
-    width: auto;
-    padding: 0;
-    transition: all .3s;
-    display: flex;
-    position: absolute;
-    top: 100%;
-    transform: translateY(1rem);
-    box-shadow: 0 2px 5px #0000001a;
-}
-
-
+.mega_menu_dropdown { background-color: var(--color-white); opacity: 0; visibility: hidden; pointer-events: none; flex-direction: column; width: auto; padding: 0; transition: all .3s; display: flex; position: absolute; top: 100%; transform: translateY(1rem); box-shadow: 0 2px 5px #0000001a; }
 .site_nav .site_dropdown.active > .mega_menu_dropdown,
-.site_dropdown:hover > .mega_menu_dropdown{
-    opacity:1;
-    visibility: visible;
-    transform: translateY(0rem);
-    pointer-events: auto;
-}
-
-.programs_dropdown {
-    position: relative;
-}
-
-.programs_mega_menu {
-    width: 78rem;
-    left: 50%;
-    transform: translate(-50%, 1rem);
-}
-
+.site_dropdown:hover > .mega_menu_dropdown { opacity:1; visibility: visible; transform: translateY(0rem); pointer-events: auto; }
+.programs_dropdown { position: relative; }
+.programs_mega_menu { width: 137.1rem; left: 50%; transform: translate(-50%, 1rem);z-index: 9999; }
 .site_nav .programs_dropdown.active > .programs_mega_menu,
-.programs_dropdown:hover > .programs_mega_menu {
-    transform: translate(-50%, 0);
-}
+.programs_dropdown:hover > .programs_mega_menu { transform: translate(-50%, 0); }
+.programs_mega_layout { display: grid; grid-template-columns: 41.9rem 1fr; min-height: 35rem; }
+.programs_degree_tabs { background-color:#F6F6F6; padding-block: 6.1rem 6.8rem;}
+.programs_degree_tabs button { width: 100%; padding: 2.6rem  3.9rem 2.8rem 9.5rem;text-align: left;position: relative;  }
+.programs_degree_tabs button .prog_title{font: var(--font-21);color: var(--color-cf);margin-bottom: 1.1rem;line-height: 1.5;}
+.programs_degree_tabs button::after { content: ""; position: absolute; left: 9.5rem; right: 0; bottom: 0; height: 0.1rem; background-color: #dfdfdf; }
+.programs_degree_tabs button p{font: var(--font-14);color: var(--color-black);}
+.programs_degree_tabs button.active { background: var(--color-white); color: var(--color-cf); }
+.programs_mega_list { max-height: 69.2rem; overflow-y: auto; padding: 9.8rem 5.4rem 0 4.8rem; }
+.programs_mega_list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:2.4rem  4.3rem ;   padding: 0; }
+.programs_mega_list ul li { border-bottom: 1px dashed #DFDFDF; padding-bottom: 4.3rem;}
+.programs_mega_list ul li a { display: block; color: var(--color-black); font: var(--font-16); line-height: 1.35; padding: 1.1rem 0.4rem; }
+.programs_mega_list ul li a:hover { color: var(--color-cf); }
+.programs_mega_status { color: var(--color-23); font: var(--font-16); padding: 1.2rem; }
+.programs_mega_footer { min-height: 7rem; border-top: 0.3rem solid var(--color-fa); display: flex; align-items: center; gap: 3.6rem; padding: 1.4rem 2.4rem; }
+.programs_mega_footer strong { margin-right: auto; color: var(--color-black); font: var(--font-21); font-weight: 500; }
+.programs_mega_footer a { color: var(--color-cf); font: var(--font-16); }
 
-.programs_mega_layout {
-    display: grid;
-    grid-template-columns: 21rem 1fr;
-    min-height: 35rem;
-}
 
-.programs_degree_tabs {
-    border-right: 1px solid rgba(0, 0, 0, 0.08);
-    padding: 2.4rem 0;
-}
+.programs_mega_footer { display: flex; justify-content: space-between; align-items: center; padding: 4.6rem 5.5rem 4.5rem 9.5rem; position: relative; isolation: isolate; }
+.programs_mega_footer::after { content: ""; position: absolute; inset: 0; width: 100%; height: 100%; background: url("/images/academic_mega_bg_pattren.webp") center / cover no-repeat; z-index: -1; pointer-events: none; }
+.programs_mega_footer::before { content: ""; background: linear-gradient(
+        to right,
+        var(--color-fa) 0%,
+        var(--color-fa) 60%,
+        var(--color-cf) 60%,
+        var(--color-cf) 100%
+    ); width: 100%; height: 0.6rem; position: absolute; top: 0; left: 0; z-index: 1; }
+.programs_mega_footer .programs_foolft h4 { font: var(--font-32); margin-bottom: 0; }
+.programs_mega_footer .programs_footrgt ul { display: flex; gap: 5.4rem; margin-bottom: 0; }
+.programs_mega_footer .programs_footrgt ul li { display: flex; align-items: center; margin-bottom: 0; gap: 1rem; font: var(--font-18); }
+.programs_mega_footer .programs_footrgt ul li a {gap: 1.4rem; font: var(--font-18); color: var(--color-cf); font-weight: normal; position: relative; text-decoration: none;display: flex; align-items: center;}
+.programs_mega_footer .programs_footrgt ul li a:hover{color: var(--color-black);}
+.programs_mega_footer .programs_footrgt ul li:not(:last-child) a::before { content: ""; position: absolute; top: 50%; right: -3.5rem; transform: translateY(-50%); width: 0.6rem; height: 0.6rem; background-color: #f9ce2e; }
+.programs_mega_footer .programs_footrgt ul li:last-child a::after { content: ""; position: absolute; top: 50%; right: -1.5rem; transform: translateY(-50%); width: 0.5rem; height: 1rem; background: url("/images/academic_mega_arrow.webp") center / cover no-repeat; pointer-events: none; }
 
-.programs_degree_tabs button {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--color-cf);
-    cursor: pointer;
-    font: var(--font-18);
-    text-align: left;
-    padding: 1.2rem 2.4rem;
-}
 
-.programs_degree_tabs button.active {
-    background: #fff7fa;
-    color: var(--color-cf);
-}
 
-.programs_mega_list {
-    max-height: 35rem;
-    overflow-y: auto;
-    padding: 1.8rem 2.4rem;
-}
 
-.programs_mega_list ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.4rem;
-    row-gap: 0;
-    padding: 0;
-}
 
-.programs_mega_list ul li {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
+.programs_dropdown .mega_menu_dropdown::after { content: ""; position: absolute; top: -1.4rem; left: 50%; width: 3rem; height: 1.5rem; background: var(--color-white); clip-path: polygon(50% 0, 0 100%, 100% 100%); opacity: 0; visibility: hidden; transform: translateX(-50%); transition: opacity 0.3s ease, visibility 0.3s ease; }
+.site_nav .site_dropdown.programs_dropdown.active > .mega_menu_dropdown::after,
+.site_nav .site_dropdown.programs_dropdown:hover > .mega_menu_dropdown::after { opacity: 1; visibility: visible; }
+/* .site_nav .site_dropdown.programs_dropdown:hover > a{color:var(--color-white);z-index: 999;} */
 
-.programs_mega_list ul li a {
-    display: block;
-    color: var(--color-black);
-    font: var(--font-16);
-    line-height: 1.35;
-    padding: 1.1rem 0.4rem;
-}
 
-.programs_mega_list ul li a:hover {
-    color: var(--color-cf);
-}
+/* =========================================
+   ACADEMICS MEGA MENU
+========================================= */
+.megamenu_backdrop { position: fixed; inset: 0; width: 100%; height: 100vh; background-color: rgba(0, 0, 0, 0.4); z-index: 1091; }
+.site_nav li.academics:hover > a { color:var(--color-white); }
+.academics { position: relative; z-index: 1092; }
+.academics .mega_menu_dropdown { z-index: 1092; position: absolute; top: 100%; left: 50%; right: auto; width: 156.1rem; max-width: calc(100vw - 3rem); padding: 0; background: #fff; border: 0; border-radius: 0; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16); z-index: 999; overflow: visible; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 1rem); transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; }
+.site_nav .site_dropdown.academics.active > .mega_menu_dropdown,
+.site_nav .site_dropdown.academics:hover > .mega_menu_dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+.academics .mega_menu_dropdown::after { content: ""; position: absolute; top: -1.4rem; left: 50%; width: 3rem; height: 1.5rem; background: var(--color-white); clip-path: polygon(50% 0, 0 100%, 100% 100%); opacity: 0; visibility: hidden; transform: translateX(-50%); transition: opacity 0.3s ease, visibility 0.3s ease; }
+.site_nav .site_dropdown.academics.active > .mega_menu_dropdown::after,
+.site_nav .site_dropdown.academics:hover > .mega_menu_dropdown::after { opacity: 1; visibility: visible; }
+.academics_mega_menu { width: 100%; background: var(--color-white); }
+.academics_mega_container { position: relative; width: 100%; max-width: none; margin: 0; display: grid; grid-template-columns: 44.7rem 21.9rem 31.1rem 25.7rem; padding: 9.9rem 9.3rem 4.6rem 9.5rem; column-gap: 5.7rem; align-items: start;
+max-height:80rem;overflow-y: auto;overflow-x: hidden; }
+.academics_mega_menu h4 { color: var(--color-cf); font: var(--font-21); line-height: 1.3; margin-bottom: 2.5rem; }
+.academics_mega_menu h4 a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+.academics_mega_menu h4 a:hover { color: var(--color-black); }
+.academics_mega_menu .prentmenu ul { margin-top: 2rem; }
+.academics_mega_menu .prentmenu ul li a { color: var(--color-cf); font: var(--font-21); line-height: 1.3; }
+.academics_mega_menu ul { padding: 0; margin: 0; list-style: none; }
+.academics_mega_menu ul li { padding: 0; margin: 0 0 1.3rem; line-height: 0; }
+.academics_mega_menu ul li:last-child { margin-bottom: 0; }
+.academics_mega_menu ul li a { display: inline-block; font: var(--font-16); line-height: 1.3; font-weight: var(--fw-300); }
+.academics_mega_menu ul li a:hover { color: var(--color-cf); font-weight: var(--fw-400); }
+.academics_mega_menu .academics_schools_col > h4:not(:first-child) { margin-top: 0; margin-bottom: 2rem; }
+.academics_menu_block { margin-bottom: 3rem; }
+.academics_program_col .academics_menu_block:first-child,
+.academics_collabrotion_col .academics_menu_block:first-child,
+.academics_libary_block .academics_menu_block:first-child { min-height: 29rem; }
+.academics_program_col .academics_menu_block:last-child,
+.academics_collabrotion_col .academics_menu_block:last-child,
+.academics_libary_block .academics_menu_block:last-child { margin-bottom: 0; }
+.academics_libary_block .academics_menu_block:first-child { padding-left: 2.4rem; }
+.academics_library_card { display: block; width: 100%; position: relative; overflow: hidden; text-decoration: none; }
+.academics_library_card img { display: block; width: 100%; height: auto; }
+.academics_library_overlay { position: absolute; inset: 0; width: 100%; height: 100%; padding: 1.2rem; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.35) 45%,
+        rgba(0, 0, 0, 0.05) 100%
+    ); color: var(--color-white); }
+.academics_library_card .academics_lab_btm { display: flex; align-items: center; }
+.academics_library_card figure.arrow_icon { border: 1px solid var(--color-white); text-align: center; width: 3rem; height: 3rem; padding: 0.7rem 1rem; display: block; filter: brightness(0) invert(1); flex-shrink: 0; }
+.academics_library_overlay strong { display: block; font: var(--font-56); font-weight: normal; color: var(--color-white); }
+.academics_library_overlay span { display: block; font: var(--font-16); color: var(--color-white); font-weight: var(--fw-300); }
+.academic_mega_footer { display: flex; justify-content: space-between; align-items: center; padding: 4.6rem 9.3rem 4.5rem 9.5rem; position: relative; isolation: isolate; }
+.academic_mega_footer::after { content: ""; position: absolute; inset: 0; width: 100%; height: 100%; background: url("/images/academic_mega_bg_pattren.webp") center / cover no-repeat; z-index: -1; pointer-events: none; }
+.academic_mega_footer::before { content: ""; background: linear-gradient(
+        to right,
+        var(--color-fa) 0%,
+        var(--color-fa) 60%,
+        var(--color-cf) 60%,
+        var(--color-cf) 100%
+    ); width: 100%; height: 0.6rem; position: absolute; top: 0; left: 0; z-index: 1; }
+.academic_mega_footer .academic_foolft h4 { font: var(--font-32); margin-bottom: 0;color: var(--color-black); }
+.academic_mega_footer .academic_footrgt ul { display: flex; gap: 5.4rem; margin-bottom: 0; }
+.academic_mega_footer .academic_footrgt ul li { display: flex; align-items: center; margin-bottom: 0; gap: 1rem; font: var(--font-18); }
+.academic_mega_footer .academic_footrgt ul li a { font: var(--font-18); color: var(--color-cf); font-weight: normal; position: relative; text-decoration: none; }
+.academic_mega_footer .academic_footrgt ul li figure { width: 1.5rem; height: 1.9rem; margin: 0; flex-shrink: 0; }
+.academic_mega_footer .academic_footrgt ul li figure img { width: 100%; height: 100%; object-fit: contain; }
+.academic_mega_footer .academic_footrgt ul li a::after { content: ""; position: absolute; top: 50%; right: -1.5rem; transform: translateY(-50%); width: 0.5rem; height: 1rem; background: url("/images/academic_mega_arrow.webp") center / cover no-repeat; pointer-events: none; }
+.academic_mega_footer .academic_footrgt ul li:nth-child(2) a::after { content: none; }
+.academic_mega_footer .academic_footrgt ul li:not(:last-child) a::before { content: ""; position: absolute; top: 50%; right: -3.5rem; transform: translateY(-50%); width: 0.6rem; height: 0.6rem; background-color: #f9ce2e; }
 
-.programs_mega_status {
-    color: var(--color-23);
-    font: var(--font-16);
-    padding: 1.2rem;
-}
 
-.programs_mega_footer {
-    min-height: 7rem;
-    border-top: 0.3rem solid var(--color-fa);
-    display: flex;
-    align-items: center;
-    gap: 3.6rem;
-    padding: 1.4rem 2.4rem;
-}
+/* ==========================================
+   LARGE LAPTOP
+========================================== */
+@media (max-width: 1536px) {
+ .academics .mega_menu_dropdown { width: 125rem; }
+.academics_mega_container { padding: 4rem 3.5rem 2.5rem;max-height: 55rem; }
+.academics_program_col .academics_menu_block:first-child,
+.academics_collabrotion_col .academics_menu_block:first-child,
+.academics_libary_block .academics_menu_block:first-child { min-height: 23rem; }
+.academics_mega_container { column-gap: 2.5rem; grid-template-columns: 2fr 1fr 1.3fr 0.85fr; }
+.academic_mega_footer {  padding: 3rem; }
 
-.programs_mega_footer strong {
-    margin-right: auto;
-    color: var(--color-black);
-    font: var(--font-21);
-    font-weight: 500;
-}
+ }
 
-.programs_mega_footer a {
-    color: var(--color-cf);
-    font: var(--font-16);
-}
+ @media (max-width: 1366px) {
+
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* end new mega menu design css */
 
