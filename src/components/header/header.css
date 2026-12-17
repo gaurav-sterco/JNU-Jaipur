@@ -102,7 +102,9 @@
    ACADEMICS MEGA MENU
 ========================================= */
 .megamenu_backdrop { position: fixed; inset: 0; width: 100%; height: 100vh; background-color: rgba(0, 0, 0, 0.4); z-index: 1091; }
+/* .site_nav li.academics:hover > a { color:var(--color-white); z-index: 9999;} */
 .site_nav li.academics:hover > a , .site_nav li.programs_dropdown  > a:hover { color:var(--color-white);z-index: 9999; }
+
 .academics { position: relative; z-index: 1092; }
 
 /* Desktop mega menu: 992px and up */

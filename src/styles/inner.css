@@ -5000,3 +5000,38 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 /* About Seedling School of Nursing Page CSS End */
 
 
+
+
+/* GS17122026 */
+.social_resmain { padding-block: 12rem; }
+.social_resmain .jnu_title_header { margin-block: 0 5.6rem }
+.social_our_commgrid { border: none; grid-template-columns: repeat(2, 1fr); align-items: center; gap: 1.3rem; margin-top: 0; padding-top: 0; display: grid; }
+.soc_overimg { margin-bottom: 2.5rem; }
+.social_ourcom_rgt { max-width: 69rem; padding-inline: 13.5rem 0; }
+.social_ourcom_rgt .jnu_title_header { text-align: left; }
+.social_ourcom_rgt .jnu_title_header p { font: var(--font-16); font-weight: 300; line-height: 1.7; }
+.insti_initi_main { padding-block:0 12rem ; }
+.insti_initi_main .insti_initi_grid { grid-template-columns: 49.3% auto; align-items: center; gap: 15rem; display: grid; }
+.insti_initi_main .insti_initi_grid:first-child { border-top: 1px solid #dedede; padding-top: 12rem; }
+.insti_initi_grid  .insti_initi_rgtcontent .font42 { color: var(--color-23); margin-bottom: 2.6rem; font-weight: 300; }
+.insti_initi_rgtcontent .custm_bullets > li { font: var(--font-16); font-weight: 300; }
+.insti_initi_grid  .insti_initi_rgtcontent .font21 { color: var(--color-cf); margin-bottom: 3rem; font-weight: 500; }
+.insti_initi_grid  .insti_initi_rgtcontent p { font: var(--font-16); font-weight: 300; line-height: 1.7; }
+.some_notable { margin-top: 2.5rem; }
+.some_notagrid { grid-template-columns: 600fr 600fr; gap: 2.5rem; margin-bottom: 3.6rem; display: grid; }
+.some_notable h5 { color: var(--color-cf); font-weight: var(--fw-medium); padding-bottom: 2.4rem; }
+.some_notable p { font: var(--font-16); font-weight: 300; line-height: 1.6; }
+.social_roadmap { padding-block: 8rem 0; }
+.social_roadhead { text-align: center; }
+.social_roadhead h5 { color: var(--color-cf); margin-bottom: 3rem; font-weight: 500; }
+.social_roadgrid { grid-template-columns: repeat(3, 1fr); gap: 3rem; display: grid; }
+.social_roadgrid .social_roadbx { background-color: var(--color-white); text-align: center; padding: 5.5rem 5.5rem 8.7rem   5.5rem ; padding-inline: 5rem; position: relative; }
+.social_roadgrid .social_roadbx h4 { font: var(--font-24); color: var(--color-23); min-height: 7rem; margin-bottom: 2.4rem; font-weight: 300; line-height: 1.5; }
+.social_roadgrid .social_roadbx p { font: var(--font-16); line-height: 1.69; font-weight: var(--fw-300); }
+.social_roadgrid .social_roadbx:after { content: ""; z-index: 9; background: linear-gradient(to right, var(--color-fa) 0%, var(--color-fa) 70%, var(--color-cf) 70%, var(--color-cf) 100%); width: 64%; max-width: 63%; height: .2rem; margin: 0 auto; position: absolute; bottom: .1rem; left: 0; right: 0; }
+.social_amberchair{padding-block: 0 12rem;}
+.social_ambgrid { grid-template-columns: 49.19% auto; align-items: center; gap: 15rem; display: grid; }
+.social_ambgrid .social_ambrgt { max-width: 52.6rem; }
+.social_ambrgt .font21 { color: var(--color-cf); margin-bottom: 3.2rem; font-weight: 500; }
+.social_ambrgt p { font: var(--font-16); font-weight: var(--fw-300); }
+.social_ambrgt a { margin-top:3.5rem; }
