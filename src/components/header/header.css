@@ -61,7 +61,7 @@
 .programs_degree_tabs button.active { background: var(--color-white); color: var(--color-cf); }
 .programs_mega_list { max-height: 69.2rem; overflow-y: auto; padding: 9.8rem 5.4rem 0 4.8rem; }
 .programs_mega_list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:2.4rem  4.3rem ;   padding: 0; }
-.programs_mega_list ul li { border-bottom: 1px dashed #DFDFDF; padding-bottom: 4.3rem;}
+.programs_mega_list ul li { border-bottom: 1px dashed #DFDFDF; }
 .programs_mega_list ul li a { display: block; color: var(--color-black); font: var(--font-16); line-height: 1.35; padding: 1.1rem 0.4rem; }
 .programs_mega_list ul li a:hover { color: var(--color-cf); }
 .programs_mega_status { color: var(--color-23); font: var(--font-16); padding: 1.2rem; }
@@ -204,7 +204,7 @@ max-height:80rem;overflow-y: auto;overflow-x: hidden; }
 ========================================== */
 @media (max-width: 1536px) {
  .academics .mega_menu_dropdown { width: 125rem; }
-.academics_mega_container { padding: 4rem 3.5rem 2.5rem;max-height: 55rem; }
+.academics_mega_container { padding: 4rem 3.5rem 2.5rem;max-height: 46rem; }
 .academics_program_col .academics_menu_block:first-child,
 .academics_collabrotion_col .academics_menu_block:first-child,
 .academics_libary_block .academics_menu_block:first-child { min-height: 23rem; }
@@ -215,7 +215,6 @@ max-height:80rem;overflow-y: auto;overflow-x: hidden; }
 .programs_degree_tabs{padding-block: 2.5rem;}
 .programs_degree_tabs button .prog_title{margin-bottom: 0.5rem;}
 .explore_programs a img{width: 2.2rem;height: 2.2rem;}
-.programs_mega_list ul li{padding-bottom: 2.5rem;}
 .academic_mega_footer .academic_foolft h4{font: var(--font-24);}
  }
 
