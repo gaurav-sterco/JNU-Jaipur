@@ -19,6 +19,7 @@ export default function HeaderNav({
   schoolId,
   parentPath,
   mobileSchoolMenu = false,
+  programDrop=false
 }: {
   headerData: HeaderMenuItem[];
   sidebarData: HamburgerMenuItem[];
@@ -26,6 +27,7 @@ export default function HeaderNav({
   schoolId?: number;
   parentPath?: string;
   mobileSchoolMenu?: boolean;
+  programDrop?:boolean;
 }) {
   const isDesktop = useIsDesktop();
 
@@ -46,7 +48,7 @@ export default function HeaderNav({
         
         <div className="right_header_btm">
           {isDesktop && (
-            <HeaderMainNav headerData={headerData} parentSlug={parentSlug} schoolId={schoolId} />
+            <HeaderMainNav headerData={headerData} parentSlug={parentSlug} schoolId={schoolId} programDrop={programDrop} />
           )}
           <Hamburger
             data={sidebarData}

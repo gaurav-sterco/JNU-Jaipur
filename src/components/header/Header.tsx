@@ -93,7 +93,7 @@ export default async function Header() {
         <div className="container-fluid">
           <HeaderLogo />
 
-          <HeaderNav headerData={headerData} sidebarData={sidebarData} />
+          <HeaderNav headerData={headerData} sidebarData={sidebarData} programDrop={true} />
           
         </div>
       </HeaderScroll>
