@@ -5035,3 +5035,42 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .social_ambrgt .font21 { color: var(--color-cf); margin-bottom: 3.2rem; font-weight: 500; }
 .social_ambrgt p { font: var(--font-16); font-weight: var(--fw-300); }
 .social_ambrgt a { margin-top:3.5rem; }
+.social_event_tle {text-align: center;}
+.social_event_tle h5{ color: var(--color-cf); font-weight: var(--fw-medium); margin-bottom: 0;;}
+.social_eventmain{padding-bottom: 12rem;}
+.social_eventmain .am_chair_event_ist{margin-block: 4.5rem 0;}
+
+@media (max-width:1536px) {
+ .social_resmain { padding-block: 9rem; }
+.social_ourcom_rgt { padding-inline: 5rem 0; }
+.insti_initi_main .insti_initi_grid:first-child { padding-top: 7rem; }
+.insti_initi_main .insti_initi_grid { gap: 5rem; align-items: start; }
+.insti_initi_grid .insti_initi_rgtcontent .font21 { margin-bottom: 2rem; }
+.social_roadgrid .social_roadbx { padding: 3rem; }
+.social_ambgrid { gap: 7rem; }
+.social_amberchair { padding-block: 0 9rem; }
+.amchair_ev_content { padding-inline: 5.4rem 6.6rem; }
+.am_chair_event_ist .am_chair_evtbx:not(:last-child) { margin-bottom: 3rem; }
+.social_eventmain { padding-bottom: 7rem; }
+.social_eventmain .load_more_btn { padding-top: 3rem; }
+.am_chair_evtbx h5 { margin-block: 0 2.5rem; }
+ }
+
+@media (max-width:991px) {
+ .social_our_commgrid { grid-template-columns: 1fr; }
+.social_ourcom_rgt { max-width: 100%; padding: 0; }
+.social_resmain { padding-block: 3rem; }
+.social_our_commgrid.soc_gri2 .social_ourcom_rgt { order: 2; }
+.social_ourcom_rgt .jnu_title_header { margin-bottom: 2.5rem; }
+.insti_initi_main .insti_initi_grid:first-child { padding-top: 3rem; margin-bottom: 3rem; }
+.insti_initi_main .insti_initi_grid { grid-template-columns: 1fr; gap: 2.5rem; }
+.social_roadmap { padding-block: 3rem 0; }
+.social_roadgrid { grid-template-columns: 1fr 1fr; }
+.insti_initi_main { padding-block: 0 3rem; }
+.social_ambgrid { grid-template-columns: 1fr; }
+.social_amberchair { padding-block: 0 3rem; }
+ }
+ 
+@media (max-width:767px) {
+ .social_roadgrid { grid-template-columns: 1fr; }
+ }

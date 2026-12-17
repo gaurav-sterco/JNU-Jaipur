@@ -2028,7 +2028,7 @@ to { stroke-dashoffset: 0; }
 .global_dimen_gmain { padding-block: 12rem 11.9rem; background-color: var(--color-white); position: relative; }
 /* .global_dimen_gmain:before { content: ""; background: url(/images/global_dimen_pattren.webp) 0 0 / contain; max-width: 60rem; height: 100%; position: absolute; top: 0; left: 0; z-index: 9; width: 100%; } */
 /* .global_dimen_gmain:after { content: ""; background-color: var(--color-cf); width: 60rem; height: 100%; position: absolute; top: 0; left: 0; z-index: 0; } */
-.global_dimensionsmain{padding-bottom: 20rem;}
+.global_dimensionsmain{padding-top: 20rem;}
 .global_dimen_grid{display: grid;grid-template-columns: 49.3% auto;gap: 15rem;align-items: center;z-index: 9;position: relative;padding-inline: 12.5rem;}
 .global_dimen_grid .globle_diem_rgt h5{color: var(--color-06);margin-bottom: 2.4rem;line-height:1.4;font: var(--font-21);}
 .global_dimen_grid .globle_diem_rgt{max-width: 53.3rem;}
@@ -2039,7 +2039,7 @@ to { stroke-dashoffset: 0; }
 .global_dimen_grid .globle_diem_rgt a:hover img{filter: brightness(0) invert();}
 
 @media (max-width:1536px){
-    .global_dimensionsmain{padding-bottom: 7rem;}
+    .global_dimensionsmain{padding-top: 7rem;}
     .global_dimen_grid .globle_diem_rgt p,.global_dimen_grid .globle_diem_rgt h3{padding-right: 0;    margin-bottom: 3.6rem;}
     .global_dimen_grid{gap: 9rem;padding-inline: 6.5rem;}
     .global_dimen_gmain{padding-block: 10rem;}
