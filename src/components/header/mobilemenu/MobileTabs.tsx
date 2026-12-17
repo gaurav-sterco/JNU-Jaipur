@@ -223,9 +223,6 @@ export default function MobileTabs() {
     return () => controller.abort();
   }, [activeTab, contactInfo]);
 
-  // Early return AFTER all hooks
-  if (!isMobile) return null;
-
   const handleTabClick = (tab: TabKey) => {
     const nextTab = activeTab === tab ? null : tab;
 
@@ -347,6 +344,8 @@ export default function MobileTabs() {
       setContactError(false);
     } 
   };
+
+  if (!isMobile) return null;
 
   return (
     <>
