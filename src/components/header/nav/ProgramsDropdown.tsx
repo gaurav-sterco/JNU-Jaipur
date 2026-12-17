@@ -131,16 +131,14 @@ export default function ProgramsDropdown({
           ))}
 
           <div className="explore_programs">
-            <button
-                type="button"
-              >
+            
                 <Link
                   href={`${BASE_URL}programs`}
                 >
                   Explore All Programs
                   <img alt="arrow" src="/images/icons/nav-arrow-next.svg" loading="lazy" style={{width:"auto"}} />
                 </Link>
-              </button>
+             
           </div>
         </div>
 

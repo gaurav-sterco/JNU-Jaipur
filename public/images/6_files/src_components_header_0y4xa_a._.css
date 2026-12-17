@@ -127,6 +127,7 @@
   top: 1.8rem;
   right: -2rem;
   transform: translateZ(0);
+  
 }
 
 .site_nav li:last-child.site_dropdown > a:after {
