@@ -1,9 +1,17 @@
 "use client"
 import { BASE_URL } from "@/config/config";
 import Link from "next/link";
-import MobileTabs from "@/components/header/mobilemenu/MobileTabs";
+import dynamic from "next/dynamic";
+import { useIsMobile } from "@/lib/useMediaQuery";
+
+const MobileTabs = dynamic(
+    () => import("@/components/header/mobilemenu/MobileTabs"),
+    { ssr: false }
+);
 
 export default function FooterData({headerRes, quickLinksData, infoData}:{headerRes:any, quickLinksData:any, infoData:any}){
+    const isMobile = useIsMobile();
+
     return(
         <>
             <footer>
@@ -59,7 +67,7 @@ export default function FooterData({headerRes, quickLinksData, infoData}:{header
                     </div>
                 </div>
             </footer>
-            <MobileTabs />
+            {isMobile && <MobileTabs />}
         </>
     )
 }
