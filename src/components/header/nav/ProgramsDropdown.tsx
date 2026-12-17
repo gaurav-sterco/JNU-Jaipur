@@ -21,6 +21,12 @@ interface ProgramsResponse {
   data: Program[];
 }
 
+interface Info {
+  key: string;
+  value: string;
+  image: string | null;
+}
+
 export default function ProgramsDropdown({
   isOpen,
   schoolId,
@@ -35,6 +41,8 @@ export default function ProgramsDropdown({
   >({});
   const [loadedDegrees, setLoadedDegrees] = useState<Set<number>>(new Set());
   const [degreesLoaded, setDegreesLoaded] = useState(false);
+
+  const [infoData, setInfo] = useState<Info[]>([]);
 
   useEffect(() => {
     if (!isOpen || degreesLoaded) return;
@@ -60,7 +68,7 @@ export default function ProgramsDropdown({
 
     const controller = new AbortController();
 
-    apiFetch(`programs?degree=${activeDegree}&page=1`, {
+    apiFetch(`programs-menu?degree=${activeDegree}`, {
       signal: controller.signal,
     }).then(({ data }) => {
       if (controller.signal.aborted) return;
@@ -78,6 +86,23 @@ export default function ProgramsDropdown({
 
     return () => controller.abort();
   }, [isOpen, activeDegree, loadedDegrees]);
+
+  useEffect(() => {
+      if(!isOpen) return;
+
+      const controller = new AbortController();
+
+      apiFetch('info', {signal:controller.signal})
+      .then(({data})=>{
+        if (controller.signal.aborted) return;
+
+        setInfo(Array.isArray(data?.data) ? (data.data as Info[]) : [])
+      })
+
+      return ()=>controller.abort();
+  }, [isOpen]);
+
+  const getInfo = (key: string) => infoData?.find((i) => i.key === key);
 
   return (
     <div className="mega_menu_dropdown programs_mega_menu">
@@ -105,13 +130,16 @@ export default function ProgramsDropdown({
             </>
           ))}
 
-          {/* <div className="explore_programs">
-            <Link
-              href={`${BASE_URL}programs`}
-            >
-              Explore All Programs
-            </Link>
-          </div> */}
+          <div className="explore_programs">
+            
+                <Link
+                  href={`${BASE_URL}programs`}
+                >
+                  Explore All Programs
+                  <img alt="arrow" src="/images/icons/nav-arrow-next.svg" loading="lazy" style={{width:"auto"}} />
+                </Link>
+             
+          </div>
         </div>
 
         <div className="programs_mega_list" role="tabpanel">
@@ -145,26 +173,26 @@ export default function ProgramsDropdown({
 
       <div className="programs_mega_footer">
         <div className="programs_foolft">
-          <h4>Start Your Future-ready Career</h4>
+          <h4 dangerouslySetInnerHTML={{__html:getInfo('program_heading')?.value || "Start Your Future-ready Career"}} />
         </div>
         <div className="programs_footrgt">
           <ul>
             <li>
-              <Link href="mailto:admissions@jnujaipur.ac.in">
-                admissions@jnujaipur.ac.in
+              <Link href={`mailto:${getInfo("admission_mail")?.value || "admissions@jnujaipur.ac.in"}`}>
+                {getInfo("admission_mail")?.value || "admissions@jnujaipur.ac.in"}
               </Link>
             </li>
             <li>
-              <Link href="mailto:admissions@jnujaipur.ac.in">
+              <Link href={getInfo("brochure")?.value || "https://project-demo.in/jnu-jaipur-dev/assets/img/page-file/1789449034_kUH22sINaFjEPVOylFM7.pdf"} target="_blank">
                <figure>
-  <Image src="/images/pdf-icon.svg" alt="" width={15} height={19} />
-</figure>
-                    Download Prospectus
+                <Image src="/images/pdf-icon.svg" alt="" width={15} height={19} />
+              </figure>
+                  Download Prospectus
               </Link>
             </li>
             <li>
               <Link
-                href={`${APPLY_NOW || "/apply-now"}`}
+                href={`${APPLY_NOW || "https://apply.jnujaipur.ac.in"}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

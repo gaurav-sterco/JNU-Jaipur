@@ -8,16 +8,17 @@ import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
 import DOMPurify from "isomorphic-dompurify";
 import ProgramsDropdown from "./ProgramsDropdown";
-import { createPortal } from "react-dom";
 
 export default function HeaderMainNav({
   headerData,
   parentSlug,
   schoolId,
+  programDrop
 }: {
   headerData: HeaderMenuItem[];
   parentSlug?: string;
   schoolId?: number;
+  programDrop?:boolean;
 }) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const pathname = usePathname();
@@ -46,7 +47,7 @@ export default function HeaderMainNav({
     !!item.slug?.toLowerCase().includes("programs");
 
   const hasProgramsDropdown = (item: HeaderMenuItem) =>
-    !parentSlug && pathname === "/" && isProgramItem(item);
+    !!programDrop && isProgramItem(item);
 
   const hasMegaMenuContent = (item: HeaderMenuItem) =>
     !!item.mega_menu?.content?.trim();
@@ -140,7 +141,7 @@ export default function HeaderMainNav({
 
               {isAdmission ? (
                 <AdmissionDropdown childrens={item.children} />
-              ) : showProgramsDropdown ? (
+              ) : isProgram && showProgramsDropdown ? (
                 <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
               ) : hasMegaMenu ? (
                 <div className="mega_menu_dropdown">
@@ -177,14 +178,6 @@ export default function HeaderMainNav({
       </ul>
 
       {showBackdrop && <div className="megamenu_backdrop" style={{ pointerEvents: "none" }} />}
-
-      {/* {showBackdrop &&
-        createPortal(
-          // pointerEvents: "none" stops the backdrop from stealing the hover
-          // and closing the dropdown.
-          <div className="megamenu_backdrop" style={{ pointerEvents: "none" }} />,
-          document.body
-        )} */}
     </>
   );
 }

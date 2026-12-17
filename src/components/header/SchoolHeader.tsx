@@ -7,7 +7,6 @@ import HeaderScroll from "./HeaderScroll";
 import HeaderNav from "./HeaderNav";
 import type { HamburgerMenuItem } from "./Header";
 import SchoolFilter from "../parser/schoolFilter/SchoolFilter";
-import MobileTabs from "./mobilemenu/MobileTabs";
 
 export interface ChildItemInterface {
   title: string;
@@ -146,7 +145,6 @@ export default async function SchoolHeader({parentSlug, slug, customClass}:Schoo
         
       </div>
     </HeaderScroll>
-    <MobileTabs />
     </>
   );
 }

@@ -5,7 +5,6 @@ import apiFetch from "@/lib/api";
 import "./header.css";
 import HeaderScroll from "./HeaderScroll";
 import HeaderNav from "./HeaderNav";
-import MobileTabs from "./mobilemenu/MobileTabs";
 
 export interface ChildItemInterface {
   title: string;
@@ -93,11 +92,10 @@ export default async function Header() {
         <div className="container-fluid">
           <HeaderLogo />
 
-          <HeaderNav headerData={headerData} sidebarData={sidebarData} />
+          <HeaderNav headerData={headerData} sidebarData={sidebarData} programDrop={true} />
           
         </div>
       </HeaderScroll>
-      <MobileTabs />
     </>
   );
 }

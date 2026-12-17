@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BASE_URL } from "@/config/config";
 import Image from "next/image";
-import MobileTabs from "./mobilemenu/MobileTabs";
 import "./header.css";
 import HeaderScroll from "./HeaderScroll";
 
@@ -93,7 +92,6 @@ export default async function ConvocationHeader() {
           </div>
         </div>
       </HeaderScroll>
-      <MobileTabs />
     </>
   );
 }
