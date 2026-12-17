@@ -287,7 +287,7 @@ body:has(.side_hamburger.is-open) .site_nav{transform:translateY(var(--hamb-widt
 .nav_right button::after{top:0.4rem;bottom:0.4rem;right:0;background-color:#6e6e6e;position:absolute;content:"";width:1px;}
 .hamb_btn:last-child::after{display:none;}
 /* Hamburger Menu side panel */
-.hamburger_menu{position:fixed;inset:0;background:#000000BD;opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:1000;height:100vh}
+.hamburger_menu{position:fixed;inset:0;background:#000000BD;opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:1111;height:100vh}
 .hamburger_menu.is-open{opacity:1;pointer-events:auto;}
 .hamburger_menu_header{background:#fff;width:100%;max-width:132.3rem;transition:transform .45s;transform:translateY(-40px);margin-right:0;margin-left:auto;}
 .hamburger_menu.is-open .hamburger_menu_header{transform:translateY(0);}
