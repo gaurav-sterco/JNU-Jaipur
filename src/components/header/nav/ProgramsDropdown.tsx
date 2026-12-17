@@ -68,7 +68,7 @@ export default function ProgramsDropdown({
 
     const controller = new AbortController();
 
-    apiFetch(`programs?degree=${activeDegree}&page=1`, {
+    apiFetch(`programs-menu?degree=${activeDegree}`, {
       signal: controller.signal,
     }).then(({ data }) => {
       if (controller.signal.aborted) return;
@@ -101,8 +101,6 @@ export default function ProgramsDropdown({
 
       return ()=>controller.abort();
   }, [isOpen]);
-
-  console.log('infoData',infoData);
 
   const getInfo = (key: string) => infoData?.find((i) => i.key === key);
 
