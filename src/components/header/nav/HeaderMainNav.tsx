@@ -7,6 +7,12 @@ import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import AdmissionDropdown from "../admissionDropdown/AdmissionDropdown";
 import DOMPurify from "isomorphic-dompurify";
+import parse, {
+  attributesToProps,
+  domToReact,
+  type HTMLReactParserOptions,
+  Element,
+} from "html-react-parser";
 import ProgramsDropdown from "./ProgramsDropdown";
 
 export default function HeaderMainNav({
@@ -83,6 +89,52 @@ export default function HeaderMainNav({
     }
   };
 
+  const megaMenuParserOptions: HTMLReactParserOptions = {
+    replace(domNode) {
+      if (!(domNode instanceof Element) || domNode.name !== "a") {
+        return;
+      }
+
+      const href = domNode.attribs.href?.trim();
+      if (!href || /^javascript:/i.test(href)) {
+        return <></>;
+      }
+
+      const isExternal =
+        /^https?:\/\//i.test(href) ||
+        /^mailto:/i.test(href) ||
+        /^tel:/i.test(href);
+      const props = attributesToProps(domNode.attribs);
+
+      if (isExternal) {
+        return (
+          <a
+            {...props}
+            href={href}
+          >
+            {domToReact(
+              domNode.children as unknown as Parameters<typeof domToReact>[0],
+              megaMenuParserOptions
+            )}
+          </a>
+        );
+      }
+
+      return (
+        <Link
+          {...props}
+          href={href}
+          onClick={(event) => handleHashLinkClick(event, href)}
+        >
+          {domToReact(
+            domNode.children as unknown as Parameters<typeof domToReact>[0],
+            megaMenuParserOptions
+          )}
+        </Link>
+      );
+    },
+  };
+
   return (
     <>
       <ul className="site_nav">
@@ -145,11 +197,12 @@ export default function HeaderMainNav({
                 <ProgramsDropdown isOpen={isOpen} schoolId={schoolId} />
               ) : hasMegaMenu ? (
                 <div className="mega_menu_dropdown">
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: DOMPurify.sanitize(item.mega_menu?.content || ""),
-                    }}
-                  />
+                  <div>
+                    {parse(
+                      DOMPurify.sanitize(item.mega_menu?.content || ""),
+                      megaMenuParserOptions
+                    )}
+                  </div>
                 </div>
               ) : hasChildren ? (
                 <ul className="site_dropdown_menu">

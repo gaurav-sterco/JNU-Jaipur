@@ -36,6 +36,7 @@ import ConvocationEventsSection from '@/components/convocation/home/ConvocationE
 import ConvocationGallerySection from '@/components/convocation/home/ConvocationGallerySection';
 import ConvocationContactForm from '@/components/parser/convocationContactForm/ConvocationContactForm';
 import ConvocationRelatedNews from '@/components/parser/ConvocationRelatedNews';
+import Link from 'next/link';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -124,13 +125,13 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
     const { href: _href, ...restProps } = attributesToProps(domNode.attribs) as any;
 
     return (
-        <a
+        <Link
             {...restProps}
             href={finalHref}
             {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
             {domToReact(domNode.children as any, options)}
-        </a>
+        </Link>
     );
 }
 
