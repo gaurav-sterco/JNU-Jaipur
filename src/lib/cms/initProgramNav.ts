@@ -59,10 +59,26 @@ function initSingleNav(nav: HTMLElement, root: HTMLElement) {
     }
 
     let ticking = false;
+    let pendingTarget: HTMLElement | null = null;
+    let pendingLink: HTMLAnchorElement | null = null;
+    let pendingTimeout: number | undefined;
+
     function onScroll() {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
+            if (pendingTarget && pendingLink) {
+                const rect = pendingTarget.getBoundingClientRect();
+                if (Math.abs(rect.top - 120) <= 24) {
+                    setActive(pendingLink);
+                    pendingTarget = null;
+                    pendingLink = null;
+                    if (pendingTimeout) window.clearTimeout(pendingTimeout);
+                }
+                ticking = false;
+                return;
+            }
+
             const active = getActiveSection();
             if (active) {
                 const link = findLinkFor(active);
@@ -83,12 +99,23 @@ function initSingleNav(nav: HTMLElement, root: HTMLElement) {
 
         const href = target.getAttribute("href");
         if (href) {
-            const el = scope.querySelector(href) ?? document.querySelector(href);
+            const el = scope.querySelector<HTMLElement>(href) ?? document.querySelector<HTMLElement>(href);
 
-            el?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-            });
+            if (el) {
+                pendingTarget = el;
+                pendingLink = target as HTMLAnchorElement;
+                if (pendingTimeout) window.clearTimeout(pendingTimeout);
+                pendingTimeout = window.setTimeout(() => {
+                    if (pendingLink) setActive(pendingLink);
+                    pendingTarget = null;
+                    pendingLink = null;
+                }, 1500);
+
+                el.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
 
             history.pushState(null, "", href);
         }
@@ -103,6 +130,7 @@ function initSingleNav(nav: HTMLElement, root: HTMLElement) {
     return () => {
         nav.removeEventListener("click", onNavClick);
         window.removeEventListener("scroll", onScroll);
+        if (pendingTimeout) window.clearTimeout(pendingTimeout);
     };
 }
 
