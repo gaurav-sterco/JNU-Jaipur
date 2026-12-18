@@ -30,6 +30,7 @@ import { initSchoolPlacementSwiper } from "@/lib/cms/initSchoolPlacementSwiper";
 import { InitConvocationHero } from "@/lib/cms/initConvocationHero";
 import { scheduleRefreshAOSSequence } from "@/components/common/aos";
 import { InitSchoolReadMore } from "@/lib/cms/initSchoolReadMore";
+import { initCmsPlacementSlider } from "@/lib/cms/initCmsPlacementSlider";
 
 function waitForLayout() {
   return new Promise<void>((resolve) => {
@@ -134,6 +135,15 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
 
       if (root.querySelector(".school_placement_logo_swiper")) {
         const cleanup = await InitPlacementSwiper(root);
+        if (cancelled) {
+          cleanup();
+          return;
+        }
+        cleanupFns.push(cleanup);
+      }
+
+      if (root.querySelector(".placement_slider.cms-placement-slider:not([data-swiper-init])")) {
+        const cleanup = await initCmsPlacementSlider(root);
         if (cancelled) {
           cleanup();
           return;
