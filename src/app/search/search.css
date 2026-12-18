@@ -1,0 +1,41 @@
+/* ========= search page ================= */
+.search_listing_section { padding:10rem 0; }
+.search_listing_section .search-heading {color: var(--color-cf); margin-bottom: 5rem; font-weight: 500;}
+.results-list { flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; display: flex; }
+.results-list .result-item { cursor: pointer; border-bottom: 1px dashed #ccc; justify-content: space-between; align-items: center; transition: background .2s; display: flex; }
+.results-list .result-item:hover { background-color: #ececec; }
+.results-list .result_link { align-items: center; width: 100%; padding: 4rem 2rem; display: flex; }
+.results-list .result_link .result-content { flex: 1; }
+.results-list .result-title { font: var(--font-20);}
+
+@media(max-width:1500px){
+    .search_listing_section{
+        padding: 5rem 0;
+    }
+
+    .search_listing_section .search-heading{
+        margin-bottom: 2rem;
+    }
+
+    .results-list .result_link{
+        padding: 2rem 1rem;
+    }
+}
+
+@media(max-width:991px){
+    .search_listing_section{
+        padding: 3rem 0;
+    }
+}
+
+@media(max-width:767px){
+    .results-list .result-title{
+        font: var(--font-14);
+    }
+
+    .results-list .result_link{
+        padding:1.5rem 0.5rem;
+    }
+}
+
+/* ========= search page ================= */
