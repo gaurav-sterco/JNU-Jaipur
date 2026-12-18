@@ -7,6 +7,7 @@
 .results-list .result_link { align-items: center; width: 100%; padding: 4rem 2rem; display: flex; }
 .results-list .result_link .result-content { flex: 1; }
 .results-list .result-title { font: var(--font-20);}
+.result-content small{font-weight: 300; display: block; line-height: 1.8rem; margin-top:1rem;}
 
 @media(max-width:1500px){
     .search_listing_section{
@@ -35,6 +36,10 @@
 
     .results-list .result_link{
         padding:1.5rem 0.5rem;
+    }
+
+    .result-content small{
+        margin-top:0.3rem;
     }
 }
 

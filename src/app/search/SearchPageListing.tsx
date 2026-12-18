@@ -75,6 +75,9 @@ export default async function SearchPageListing({
                     {item.title && (
                       <h3 className="result-title">{item.title}</h3>
                     )}
+                    {item?.slug && (
+                      <small>({item.slug})</small>
+                    )}
                     {/* {item.type && (
                       <p className="result-description">
                         {formatType(item.type)}
