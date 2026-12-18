@@ -10,7 +10,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
 import Link from "next/link";
-import { BASE_URL } from "@/config/config";
 
 export interface TestimonialDataInterface {
     name: string;
@@ -224,7 +223,10 @@ function TestimonialCard({ item, params }: { item: TestimonialDataInterface; par
                         <h6>{item.course}</h6>
                         <p>{item.year}</p>
                     </figcaption>
-                      <Link href={`${BASE_URL}school/${params || ''}/testimonials/${item.slug}`} className="overlap_btn"></Link>
+                      <Link
+                        href={`/testimonials/${encodeURIComponent(item.slug)}${params ? `?school=${encodeURIComponent(params)}` : ''}`}
+                        className="overlap_btn"
+                      ></Link>
                 </div>
                 {/* <a href="#" className="overlap_btn" aria-label={item.name} /> */}
             </div>

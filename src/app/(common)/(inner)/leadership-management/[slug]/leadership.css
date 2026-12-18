@@ -100,6 +100,7 @@
 .testimonials_content_sec .author_details{ padding-bottom: 5rem;}
 .testimonials_path{background: url(/images/director_msg.webp) 0 0 / cover; padding-top:10rem; position: relative;}
 .testimonials_path:after { content: ""; background: url(/images/school_dean_path.svg) left 0 center; background-color: var(--color-06); width: 28%; height: 100%; position: absolute; top: 0; left: 0; background-size: contain; }
+.testimonials_detail_section .even_back{margin-top:6rem;}
 
 
 @media (max-width:1536px) {

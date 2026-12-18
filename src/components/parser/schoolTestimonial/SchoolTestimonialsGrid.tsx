@@ -123,7 +123,7 @@ export default function SchoolTestimonialsGrid({
               )}
               {/* <div className="school_testimonial_detail_link">
                 <Link
-                  href={`/school/${encodeURIComponent(schoolSlug)}/testimonials/${encodeURIComponent(testimonial.slug)}`}
+                  href={`/testimonials/${encodeURIComponent(testimonial.slug)}?school=${encodeURIComponent(schoolSlug)}`}
                   aria-label={`Read ${testimonial.name}'s testimonial`}
                 >
                   Read story <span aria-hidden="true">→</span>
@@ -195,6 +195,13 @@ function VideoTestimonialCard({
           {!testimonial.course && !testimonial.year && (
             <p>{testimonial.type || category}</p>
           )}
+          <Link
+            href={`/testimonials/${encodeURIComponent(testimonial.slug)}?school=${encodeURIComponent(schoolSlug)}`}
+            aria-label={`Read ${testimonial.name}'s testimonial`}
+            className="school_testimonial_detail_link"
+          >
+            Read testimonial
+          </Link>
         </figcaption>
       </div>
       
@@ -238,7 +245,11 @@ function QuoteTestimonialCard({
           )}
         </figcaption>
       </div>
-      <Link className="overlap_btn" href={`/school/${encodeURIComponent(schoolSlug)}/testimonials/${encodeURIComponent(testimonial.slug)}`}></Link>
+      <Link
+        className="overlap_btn"
+        href={`/testimonials/${encodeURIComponent(testimonial.slug)}?school=${encodeURIComponent(schoolSlug)}`}
+        aria-label={`Read ${testimonial.name}'s testimonial`}
+      />
     </div>
   );
 }
