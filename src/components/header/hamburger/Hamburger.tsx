@@ -2,6 +2,7 @@
 
 import { APPLY_NOW, BASE_URL } from "@/config/config";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { HamburgerMenuItem, HeaderMenuItem } from "../Header";
 import MobileMenu from "../mobilemenu/mobilemenu";
@@ -38,6 +39,10 @@ export default function Hamburger({
   const [isOpen, setIsOpen] = useState(false);
   const [isMobilemenu, setMobilemenu] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchError, setSearchError] = useState("");
+
+  const router = useRouter();
 
   const closeMenu = () => setIsOpen(false);
   const sidebarMenus = withoutAdmissionMenuItems(data);
@@ -51,6 +56,35 @@ export default function Hamburger({
 
   const isDesktop = useIsDesktop();
   const isMobile = useIsMobile();
+
+  // ---------- Global search ----------
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    setSearchError("");
+  };
+
+  const handleSearch = () => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return;
+    if (trimmed.length < 3) {
+      setSearchError("Please enter at least 3 characters");
+      return;
+    }
+    closeSearch();
+    router.push(`${BASE_URL}search?q=${encodeURIComponent(trimmed)}`);
+  };
+
+  // Close search popup on Escape
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSearch();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [searchOpen]);
+  // -----------------------------------
 
   useEffect(() => {
     document.body.classList.toggle("hamburger-overlay", isOpen);
@@ -141,18 +175,29 @@ export default function Hamburger({
             <button
               type="button"
               className="search_close"
-              onClick={() => setSearchOpen(false)}
+              onClick={closeSearch}
               aria-label="Close search"
             >
               <span></span>
               <span></span>
             </button>
 
-            <form className="search_form">
+            <form
+              className="search_form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSearch();
+              }}
+            >
               <input
                 type="text"
                 placeholder="Search here..."
+                value={searchQuery}
                 autoFocus={searchOpen}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (e.target.value.trim().length >= 3) setSearchError("");
+                }}
               />
 
               <button
@@ -167,6 +212,16 @@ export default function Hamburger({
                 />
               </button>
             </form>
+
+            {searchError && (
+              <p
+                className="search_error"
+                role="alert"
+                style={{ color: "#b7b7b7", fontSize: "12px", marginTop: "0.5rem" }}
+              >
+                {searchError}
+              </p>
+            )}
           </div>
         </div>
       )}
