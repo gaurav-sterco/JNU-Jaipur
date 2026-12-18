@@ -5067,10 +5067,22 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .social_roadmap { padding-block: 3rem 0; }
 .social_roadgrid { grid-template-columns: 1fr 1fr; }
 .insti_initi_main { padding-block: 0 3rem; }
-.social_ambgrid { grid-template-columns: 1fr; }
+.social_ambgrid { grid-template-columns: 1fr;gap: 3rem; }
 .social_amberchair { padding-block: 0 3rem; }
+.social_resmain .jnu_title_header{margin-bottom: 3rem;}
+.insti_initi_grid .insti_initi_rgtcontent .font42{margin-bottom: 2rem;}
+ .social_ambrgt .font21{margin-bottom: 2rem;}
+ .social_eventmain .am_chair_event_ist{margin-block: 2.5rem 0;}
+ .amchair_ev_content{padding: 2rem;}
+ .am_chair_evtbx h5{margin-bottom: 1.5rem;}
+.social_eventmain{padding-bottom: 3rem;}
+.social_roadgrid .social_roadbx h4{min-height: 5rem;}
+
  }
  
 @media (max-width:767px) {
  .social_roadgrid { grid-template-columns: 1fr; }
+ .some_notagrid{margin-bottom: 2.5rem;grid-template-columns: 100%;}
+ .social_roadgrid .social_roadbx h4{min-height: auto;margin-bottom: 1.5rem;}
+
  }
