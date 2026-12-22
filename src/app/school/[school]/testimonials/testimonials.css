@@ -24,7 +24,7 @@
 .school_testimonial_quote_card .success_speak_bx_flex h6 { color: var(--color-black); }
 .school_testimonial_quote_card .success_speak_bx_flex p { margin: 0; color: #231f20; font: var(--font-14); font-weight: 200; }
 .school_testimonial_quote_card .success_speak_bx_flex span { flex-shrink: 0; }
-.school_testimonial_quote_card .success_speak_bx_flex span img { width: 5.4rem; height: 5.4rem; margin: 0; border-radius: 50%; object-fit: cover; }
+.school_testimonial_quote_card .success_speak_bx_flex span img { width: 5.4rem; height: 5.4rem; margin: 0; border-radius: 50%; object-fit: cover;    border: 1px solid #eee; }
 .school_testimonial_detail_link { text-align: right; }
 .school_testimonial_detail_link a { color: var(--color-cf); font: var(--font-14); font-weight: 600; }
 .school_testimonial_detail_link a:hover { color: var(--color-black); }

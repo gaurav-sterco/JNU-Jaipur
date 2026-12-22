@@ -4808,13 +4808,15 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .radio_sec > img{z-index:-1;background-color:#cf1e62;position:absolute;top:0;left:0;right:0;}
 .radio_sec{position:relative;}
 .radio_sec{padding-top:12.1rem;text-align:center;}
+.media_comp_sec{padding-bottom: 12rem;}
 .radio_ttl{max-width:83%;margin:0 auto 7.3rem;}
 .radio_ttl h4{font:var(--font-21);color:var(--color-white);margin-bottom:2.4rem;font-weight:500;}
 .radio_ttl p{font:var(--font-16);color:var(--color-white);font-weight:300;}
 .digital_sec{padding-block:0 17.3rem;}
 .radio_post_grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem;margin-top:2.5rem;}
-.radio_post_list figure{position:relative;}
-.radio_post_list figure figcaption{position:absolute;left:0;right:0;bottom:0;}
+.radio_post_list figure{position:relative;position: relative;}
+.radio_post_list figure::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height:40%; background: linear-gradient(to top, rgba(0, 0, 0, 1), transparent); z-index: 1; }
+.radio_post_list figure figcaption{position:absolute;left:0;right:0;bottom:0;z-index: 9;}
 .radio_post_list figure figcaption h4{font:var(--font-21);color:var(--color-cf);margin-bottom:5rem;font-weight:500;}
 .radio_post_list{background-color:var(--color-white);}
 .radio_conts{padding-block:4rem 4rem;padding-inline:13rem;text-align:center;}
@@ -5086,3 +5088,17 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
  .social_roadgrid .social_roadbx h4{min-height: auto;margin-bottom: 1.5rem;}
 
  }
+
+ .media_beyond_detail .sbmrch_caption h5.font21 {
+    color: var(--color-cf);
+    margin-bottom: 5rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+.beyond_facili_media.health_facility > img { top: 0; height: 100%; }
+.beyond_facili_media.health_facility { padding-block: 10rem; margin: 0; }
+.beyond_facili_media.health_facility .faci_cont h4 { color: var(--color-white); }
+.beyond_facili_media.health_facility .faci_cont p { color: var(--color-white); margin-bottom: 4rem; text-align: center; font: var(--font-16); font-weight: var(--fw-300); }
+.media_fac_reserach.fac_reach { padding-bottom: 12rem; }
+.media_fac_reserach.fac_reach .fac_reach_para h5.font21 { font: var(--font-21); color: var(--color-cf); margin-bottom: 2.4rem; font-weight: 500; }
+.media_fac_reserach.fac_reach .fac_reach_cont { margin-right: 12rem; }
