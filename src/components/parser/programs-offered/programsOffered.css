@@ -74,6 +74,9 @@
 .program_nav{position:relative;padding-left:3.5rem;}
 .program_nav::before{content:"";position:absolute;left:1rem;top:0;bottom:0;width:2px;background:#f3b4c9;}
 .program_nav li{position:relative;margin-bottom:5rem;}
+.program_nav li.faq_tab[class~="1"]{
+    display:none;
+}
 .program_nav li::before{content:"";position:absolute;left:-3.5rem;top:0.1rem;width:2.4rem;height:2.4rem;border:0.1rem solid var(--color-cf);border-radius:50%;background:#fff;z-index:2;font-size:1rem;text-align:center;padding-top:0.3rem;color:var(--color-cf);}
 .program_nav li:has(a.active)::before{background:var(--color-cf);width:3rem;height:3rem;left:-3.8rem;padding-top:0.3rem;font:var(--font-15);}
 .program_nav li::before{content:attr(data-number);}
