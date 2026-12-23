@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/common/ScrollToTop";
 import RouteProgress from "@/components/loader/RouteProgress";
 const Footer = dynamic(()=>import("@/components/footer/Footer"));
 import '@/styles/protected/globals.css'
+import RememberSchool from "@/components/common/RememberSchool";
 
 
 const stackSansText = Stack_Sans_Text({
@@ -46,6 +47,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <RouteProgress />
+        <RememberSchool />
         <Providers>
           <AosProvider>
             {children}

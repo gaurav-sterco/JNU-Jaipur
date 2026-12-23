@@ -4,6 +4,7 @@ import FAQs from "@/components/homepage/faqs/FAQs";
 import SchoolHeader from "@/components/header/SchoolHeader";
 import apiFetch from "@/lib/api";
 import { getSlug } from "@/lib/getSlug";
+import { cookies } from "next/headers";
 
 interface SearchParams{
     search?:string;
@@ -25,10 +26,13 @@ export default async function ProgramDetailPage({params, searchParams}:{params:P
     const combinedHtml = Object.values(pageData?.cms ?? {}).join('');
 
     const {faqs:modularFAQ} = pageData?.modular ?? {};
-    const schoolSlug = resolvedSearchParams.schoolSlug;
+    const cookieValue = (await cookies()).get("programSchool")?.value;
+// A cookie can be edited by the visitor, so allow only slug characters
+const schoolSlug = cookieValue && /^[a-z0-9-]+$/.test(cookieValue) ? cookieValue : undefined;
 
     return(
         <>
+        <div />
             {schoolSlug && (
                 <SchoolHeader
                     parentSlug="school"
