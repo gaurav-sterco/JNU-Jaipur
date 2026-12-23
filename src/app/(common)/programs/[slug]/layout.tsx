@@ -9,9 +9,9 @@ export default async function ProgramInnerPageLayout({ children, params }: { chi
     const mainSlug = await getSlug(0);
     const {data, error} = await apiFetch(`${mainSlug}/${slug}`);
 
-    if(error || !data.status){
-        return <NotFound />;
-    }
+    // if(error || !data.status){
+    //     return <NotFound />;
+    // }
 
     const headData = data?.data?.detail;
 
