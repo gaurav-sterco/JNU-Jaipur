@@ -2052,6 +2052,8 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .am_chair_evtbx p{font:var(--font-16);font-weight:var(--fw-300);}
 .amchair_ev_content{padding-inline:13.4rem 15.6rem;}
 .am_chair_evtbx .am_evt_date{border:0.1rem solid var(--color-cf);padding:.8rem 1.6rem;}
+.am_chair_event_ist .amchair_ev_content{padding-block: 4rem;}
+.am_chair_event_ist .am_chair_evtbx  figure, .am_chair_event_ist .am_chair_evtbx  figure img{height: 100%;}
 .am_chair_event_ist .am_chair_evtbx:not(:nth-last-child(1)){margin-bottom:4.9rem;}
 @media(max-width:1536px) {
     .am_chair_event_ist { padding-left: 0; margin-block: 4.5rem 6.5rem; }
@@ -3899,8 +3901,15 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .goveringbody_main .fundacc_heading{border-bottom: 1px dashed var(--color-d5);}
 .goveringbody_main .fundacc_item.fundacc_active .fundacc_heading{border-bottom: 0.1rem solid transparent;}
 .goveringbody_main .fundacc_heading h5{color: var(--color-23);     font: var(--font-21);}
-.goveringbody_main .fundacc_inner{padding: 0 3.8rem 5rem 6.8rem;}
-
+.goveringbody_main .fundacc_inner { padding: 0 3.8rem 5rem 6.8rem; }
+.soe_alumni_maintble .fundacc_item { margin-top: 2rem; }
+.soe_alumni_maintble .fundacc_item.fundacc_active { background-color: var(--color-white); border-bottom: .1rem solid #0000; border-radius: 1rem; }
+.soe_alumni_maintble .fundacc_item { border-bottom: 1px dashed var(--color-d5); }
+.soe_alumni_maintble .fundacc_item h4 { left: -2.5rem; transform: translateY(-50%); }
+.soe_alumni_maintble .fundacc_item.fundacc_active h4:before { content: "−"; }
+.soe_alumni_maintble .fundacc_item.fundacc_active h4{color: var(--color-cf);}
+.soe_alumni_maintble .fundacc_inner{    padding-inline: 3rem;padding-block: 0 3rem;}
+.soe_alumni_maintble .container > .font21{color: var(--color-cf);margin-bottom: 3.5rem;}
 @media(max-width:991px) {
  .goveringbody_main .funded_resetitle { padding-top: 4rem; }
 .gover_bdybx { grid-template-columns: 1fr; gap: 2rem; }
