@@ -19,7 +19,6 @@ export default function HeaderScroll({
     const isSchoolScopedDetail =
         !customClass &&
         (
-            pathname.startsWith('/faculty/') ||
             pathname.startsWith('/alumni/') ||
             pathname.startsWith('/testimonials/')
         ) &&

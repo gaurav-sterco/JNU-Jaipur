@@ -6,18 +6,20 @@ import { useEffect } from "react";
 export default function RememberSchool() {
   useEffect(() => {
     const remember = (event: Event) => {
-      const link = (event.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!link || !/^\/programs\/[^/]+$/.test(link.pathname)) return;
+  const link = (event.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+  const section = link?.pathname.match(/^\/(programs|faculty)\/[^/]+$/)?.[1];
+  if (!section) return;
+  const cookie = section === "programs" ? "programSchool" : "facultySchool";
 
-      const current = window.location.pathname;
-      // From one program detail page to another: keep the same school
-      if (/^\/programs\/[^/]+$/.test(current)) return;
+  const current = window.location.pathname;
+  // From one detail page to another: keep the saved school
+  if (/^\/(programs|faculty)\/[^/]+$/.test(current)) return;
 
-      const school = current.match(/^\/school\/([^/]+)/)?.[1];
-      document.cookie = school
-        ? `programSchool=${school}; path=/; SameSite=Lax`
-        : "programSchool=; path=/; max-age=0";
-    };
+  const school = current.match(/^\/school\/([^/]+)/)?.[1];
+  document.cookie = school
+    ? `${cookie}=${school}; path=/; SameSite=Lax`
+    : `${cookie}=; path=/; max-age=0`;
+};
 
     // click: normal and keyboard. The others: "open in new tab"
     const events = ["click", "auxclick", "contextmenu"];
