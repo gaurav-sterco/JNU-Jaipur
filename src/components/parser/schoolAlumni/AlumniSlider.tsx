@@ -11,8 +11,7 @@ interface PlacementSliderPropsInterface {
 
 export default function AlumniSlider({ data, schoolSlug }: PlacementSliderPropsInterface) {
   const hasMultiple = data.length > 3;
-  const alumniDetailHref = (slug?: string) =>
-    `${BASE_URL}alumni/${slug}${schoolSlug ? `?school=${encodeURIComponent(schoolSlug)}` : ""}`;
+  const alumniDetailHref = (slug?: string) => `${BASE_URL}alumni/${slug}`;
 
   return (
 
