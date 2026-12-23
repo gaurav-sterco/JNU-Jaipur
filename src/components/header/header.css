@@ -1,5 +1,6 @@
 
 body:has(.faculty_school_header) .main_header:not(.school_header){display:none;}
+body:has(.testimonial_school_header) .main_header:not(.school_header){display:none;}
 .main_header{position:fixed;top:0;left:0;width:100%;z-index:1090;padding-block:1.5rem;transition:all 0.5s ease;-webkit-transition:all 0.5s ease;-moz-transition:all 0.5s ease;-ms-transition:all 0.5s ease;-o-transition:all 0.5s ease;background-color:var(--color-f5);}
 .convocation_header{padding-block: 3.7rem 3rem;}
 /* School Home Page CSS Start */

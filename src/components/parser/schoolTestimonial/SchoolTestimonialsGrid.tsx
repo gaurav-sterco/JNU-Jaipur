@@ -196,7 +196,7 @@ function VideoTestimonialCard({
             <p>{testimonial.type || category}</p>
           )}
           <Link
-            href={`/testimonials/${encodeURIComponent(testimonial.slug)}?school=${encodeURIComponent(schoolSlug)}`}
+            href={`/testimonials/${encodeURIComponent(testimonial.slug)}`}
             aria-label={`Read ${testimonial.name}'s testimonial`}
             className="school_testimonial_detail_link"
           >
@@ -247,7 +247,7 @@ function QuoteTestimonialCard({
       </div>
       <Link
         className="overlap_btn"
-        href={`/testimonials/${encodeURIComponent(testimonial.slug)}?school=${encodeURIComponent(schoolSlug)}`}
+        href={`/testimonials/${encodeURIComponent(testimonial.slug)}`}
         aria-label={`Read ${testimonial.name}'s testimonial`}
       />
     </div>

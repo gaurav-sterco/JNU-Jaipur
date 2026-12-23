@@ -17,12 +17,9 @@ export default function HeaderScroll({
     const pathname = usePathname()
     const searchParams = useSearchParams()
     const isSchoolScopedDetail =
-        !customClass &&
-        (
-            pathname.startsWith('/alumni/') ||
-            pathname.startsWith('/testimonials/')
-        ) &&
-        Boolean(searchParams.get('school'))
+    !customClass &&
+    pathname.startsWith('/alumni/') &&
+    Boolean(searchParams.get('school'))
 
     const isHomePage = pathname === '/'
     const isProgramPage = pathname.includes('program')
