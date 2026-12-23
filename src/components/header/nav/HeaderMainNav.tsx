@@ -179,7 +179,7 @@ export default function HeaderMainNav({
               <Link
                 href={
                   isProgram
-                    ? `${href}${schoolId ? `?school=${schoolId}` : ""}`
+                    ? `${href}`
                     : isAdmission
                       ? `${BASE_URL}${item.overwrite_url || item.slug}`
                       : href

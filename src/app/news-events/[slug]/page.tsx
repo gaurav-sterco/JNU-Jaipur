@@ -9,6 +9,7 @@ import "@/components/header/InnerHead/innerHead.css";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
 import RelatedNews from "@/components/parser/RelatedNews";
+import { cookies } from "next/headers";
 
 interface SearchParams {
   search?: string;
@@ -41,7 +42,8 @@ export default async function NewsDetailPage({
   const cmsData = data?.newsAndEvent?.cms ?? [];
   const combinedHTML = Object.values(cmsData).join("") || "";
   const headData = data?.newsAndEvent?.detail ?? {};
-  const schoolSlug = resolvedSearchParams.school;
+  const cookieValue = (await cookies()).get("newsSchool")?.value;
+const schoolSlug = cookieValue && /^[a-z0-9-]+$/.test(cookieValue) ? cookieValue : undefined;
   const relatedNews = data?.relatedNews ?? [];
 
   return (

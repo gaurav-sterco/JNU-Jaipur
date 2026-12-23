@@ -71,14 +71,7 @@ export default function ProgramsListing({
               <div className="program_bx_left">
                 <h4>
                   <Link
-                    href={`${BASE_URL}programs/${item.slug}${
-                      schoolSlug
-                        ? `?${new URLSearchParams({
-                            ...(filters.school ? { school: filters.school } : {}),
-                            schoolSlug,
-                          }).toString()}`
-                        : ""
-                    }`}
+                    href={`${BASE_URL}programs/${item.slug}`}
                   >
                     {item.name}
                   </Link>

@@ -139,7 +139,7 @@ export default function SchoolAlumniGrid({
                   {alumniItem.slug && (
                     <Link
                       className="overlap_btn"
-                      href={`${BASE_URL}alumni/${alumniItem.slug}?school=${encodeURIComponent(school)}`}
+                      href={`${BASE_URL}alumni/${alumniItem.slug}`}
                     />
                   )}
                 </div>

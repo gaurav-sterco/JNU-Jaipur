@@ -5,6 +5,8 @@ import NewsList from './NewsList';
 import "@/app/(common)/(inner)/(happenings)/happenings.css";
 import { BASE_URL } from '@/config/config';
 import { hasNextPage, type PaginationMetadata } from '@/lib/pagination';
+import { filterNews } from '@/actions/loadMoreNews';
+import SchoolNewsSection from './SchoolNewsSection';
 
 interface DataInterface {
     name: string;
@@ -81,33 +83,16 @@ export default async function NewsEventsPage({ params, searchParams }: PageProps
     const newsAndEvents = (data as NewsResponseInterface)?.newsAndEvents;
     const featuredNews = (data as NewsResponseInterface)?.featuredNewsAndEvents ?? [];
 
-    console.log('newsAndEvents',newsAndEvents);
+    const initial = await filterNews({ school: String(schoolId) });
 
     return (
         <div className="gallery_sec leadership_detail_section">
             <div className="container">
-                <NewsFilter
-                    fixedSchoolId={schoolId}
+                <SchoolNewsSection
+                    schoolId={String(schoolId)}
                     departments={departmentData?.data ?? []}
+                    initial={initial}
                 />
-                {featuredNews.length > 0 && (
-                    <FeaturedNews data={featuredNews} slug="news-events" schoolSlug={school} />
-                )}
-
-                {newsAndEvents?.data?.length === 0 ? (
-                    <div className="news_empty_state">
-                        <p>No news or events found{department || date ? ' for the selected filters.' : '.'}</p>
-                    </div>
-                ) : (
-                    <NewsList
-                        key={`${schoolId}-${department ?? ''}-${date ?? ''}`}
-                        initialData={newsAndEvents?.data ?? []}
-                        slug={`${BASE_URL}news-events`}
-                        filters={{ school: String(schoolId), department, date }}
-                        schoolSlug={school}
-                        hasMoreInitially={hasNextPage(newsAndEvents)}
-                    />
-                )}
             </div>
         </div>
     )

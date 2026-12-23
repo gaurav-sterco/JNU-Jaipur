@@ -4,6 +4,7 @@ import apiFetch from "@/lib/api"
 import { getSlug } from "@/lib/getSlug"
 import { notFound } from "next/navigation";
 import SchoolHeader from "@/components/header/SchoolHeader";
+import { cookies } from "next/headers";
 
 interface SearchParams {
     search?: string;
@@ -25,11 +26,13 @@ export default async function FacultyDetail({ searchParams }: FacultyDetailProps
     }
 
     const combinedHTML = Object.values(data?.faculty?.cms).join('') || '';
-    const school = resolvedSearchParams.school;
+    const cookieValue = (await cookies()).get("facultySchool")?.value;
+    const school = cookieValue && /^[a-z0-9-]+$/.test(cookieValue) ? cookieValue : undefined;
 
     return (
         <>
-            {school && <SchoolHeader parentSlug="school" slug={school} customClass="school_inner_header school_header" />}
+        <div />
+            {school && <SchoolHeader parentSlug="school" slug={school} customClass="school_inner_header school_header faculty_school_header" />}
             <ReactParserDynamic html={combinedHTML} searchParams={resolvedSearchParams} />
         </>
     );

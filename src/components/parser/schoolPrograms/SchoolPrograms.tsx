@@ -42,7 +42,7 @@ export default async function SchoolPrograms({
             return <li key={program.id}>
               <span>
                 <Link
-                  href={`/programs/${program.slug}?school=${schoolId}&schoolSlug=${params}`}
+                  href={`/programs/${program.slug}`}
                 >
                   {program.name}
                 </Link>
