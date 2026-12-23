@@ -63,11 +63,7 @@ export default function FeaturedNews({ data, slug, schoolSlug }: { data: Feature
                             </div>
                             <Link
                                 className="overlap_btn"
-                                href={`${BASE_URL}${slug}/${item.slug}${
-                                    schoolSlug
-                                        ? `?school=${encodeURIComponent(schoolSlug)}`
-                                        : ""
-                                }`}
+                                href={`${BASE_URL}${slug}/${item.slug}`}
                             ></Link>
                         </div>
                     </SwiperSlide >

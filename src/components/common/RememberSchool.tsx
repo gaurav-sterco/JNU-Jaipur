@@ -7,13 +7,17 @@ export default function RememberSchool() {
   useEffect(() => {
     const remember = (event: Event) => {
   const link = (event.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
-  const section = link?.pathname.match(/^\/(programs|faculty)\/[^/]+$/)?.[1];
+  const section = link?.pathname.match(/^\/(programs|faculty|news-events)\/[^/]+$/)?.[1];
   if (!section) return;
-  const cookie = section === "programs" ? "programSchool" : "facultySchool";
+  const cookie = {
+  programs: "programSchool",
+  faculty: "facultySchool",
+  "news-events": "newsSchool",
+}[section];
 
   const current = window.location.pathname;
   // From one detail page to another: keep the saved school
-  if (/^\/(programs|faculty)\/[^/]+$/.test(current)) return;
+  if (/^\/(programs|faculty|news-events)\/[^/]+$/.test(current)) return;
 
   const school = current.match(/^\/school\/([^/]+)/)?.[1];
   document.cookie = school

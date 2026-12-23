@@ -84,7 +84,7 @@ function HappeningCard({ item, variant, params }: { item: NewsEvent; variant: "i
 
             <p className="happ_card_title">{item.name}</p>
 
-            <Link href={`${BASE_URL}news-events/${item.slug}?school=${params}`} className="overlap_btn" aria-label={item.name}></Link>
+            <Link href={`${BASE_URL}news-events/${item.slug}`} className="overlap_btn" aria-label={item.name}></Link>
         </div>
     )
 }

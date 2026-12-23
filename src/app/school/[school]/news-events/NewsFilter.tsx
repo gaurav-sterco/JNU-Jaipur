@@ -1,15 +1,15 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
- 
 interface Option {
     id: string | number
     name: string;
 }
 
 interface NewsFilterProps {
-    fixedSchoolId: string | number
     departments?: Option[]
+    department: string
+    date: string
+    onChange: (name: "department" | "date", value: string) => void
 }
 
 const getLastNYears = (n:number)=>{
@@ -17,31 +17,15 @@ const getLastNYears = (n:number)=>{
     return Array.from({length:n}, (_, i)=>currentYear - i)
 }
 
-export default function NewsFilter({fixedSchoolId, departments=[]}:NewsFilterProps) {
-    const searchParams = useSearchParams();
-    const pathname = usePathname();
-    const router = useRouter();
+export default function NewsFilter({ departments = [], department, date, onChange }: NewsFilterProps) {
     const years = getLastNYears(10)
-
-    const updateParams = (key:string, value:string)=>{
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('school', String(fixedSchoolId));
-        if(value){
-            params.set(key, value)
-        }else{
-            params.delete(key)
-        }
-        params.delete('page')
-        const query = params.toString()
-        router.push(query ? `${pathname}?${query}` : pathname)
-    }
 
     return (
         <div className="faculty_filter school_events_filter">
             {departments?.length > 0 && (
                 <div className="filter_Bx">
                     <div className="custom_select">
-                        <select className="form-select" aria-label="Filter by Department" value={searchParams.get('department') ?? ''} onChange={(e)=>updateParams('department', e.target.value)}>
+                        <select className="form-select" aria-label="Filter by Department" value={department} onChange={(e)=>onChange('department', e.target.value)}>
                             <option value="">Filter by Department</option>
                             {departments?.map((item)=>(
                                 <option key={item.id} value={item.id}>{item.name}</option>
@@ -54,7 +38,7 @@ export default function NewsFilter({fixedSchoolId, departments=[]}:NewsFilterPro
             
             <div className="filter_Bx">
                 <div className="custom_select">
-                    <select className="form-select" aria-label="Filter by Year" value={searchParams.get('date') ?? ''} onChange={(e)=>updateParams('date', e.target.value)}>
+                    <select className="form-select" aria-label="Filter by Year" value={date} onChange={(e)=>onChange('date', e.target.value)}>
                         <option value="">Filter by Year</option>
                         {years.map((y) => (
                             <option key={y} value={y}>{y}</option>
