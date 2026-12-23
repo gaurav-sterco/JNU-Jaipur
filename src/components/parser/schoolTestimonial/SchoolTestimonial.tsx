@@ -224,7 +224,7 @@ function TestimonialCard({ item, params }: { item: TestimonialDataInterface; par
                         <p>{item.year}</p>
                     </figcaption>
                       <Link
-                        href={`/testimonials/${encodeURIComponent(item.slug)}${params ? `?school=${encodeURIComponent(params)}` : ''}`}
+                        href={`/testimonials/${encodeURIComponent(item.slug)}`}
                         className="overlap_btn"
                       ></Link>
                 </div>

@@ -100,7 +100,7 @@ const MobileMenu = ({
         title: item.title,
         url:
           item.slug.toLowerCase().includes("program") && schoolId !== undefined
-            ? `${url}?school=${schoolId}`
+            ? url
             : url,
         newTab: Number(item.target_blank) === 1,
         children: (item.children ?? [])

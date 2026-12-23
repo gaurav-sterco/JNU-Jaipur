@@ -4,6 +4,7 @@ import apiFetch from "@/lib/api";
 import SchoolHeader from "@/components/header/SchoolHeader";
 import BackBtn from "@/components/common/BackBtn";
 import "@/app/(common)/(inner)/leadership-management/[slug]/leadership.css";
+import { cookies } from "next/headers";
 
 interface TestimonialDetail {
   name: string;
@@ -27,12 +28,12 @@ interface TestimonialDetailResponse {
 
 export default async function TestimonialDetailPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ school?: string }>;
 }) {
-  const [{ slug }, { school }] = await Promise.all([params, searchParams]);
+  const { slug } = await params;
+  const cookieValue = (await cookies()).get("testimonialSchool")?.value;
+  const school = cookieValue && /^[a-z0-9-]+$/.test(cookieValue) ? cookieValue : undefined;
   const { data, error } = await apiFetch(
     `testimonials/${encodeURIComponent(slug)}`,
   );
@@ -49,11 +50,12 @@ export default async function TestimonialDetailPage({
 
   return (
     <>
+    <div />
       {school && (
         <SchoolHeader
           parentSlug="school"
           slug={school}
-          customClass="school_inner_header school_header"
+          customClass="school_inner_header school_header testimonial_school_header"
         />
       )}
       <section className="testimonials_detail_section">

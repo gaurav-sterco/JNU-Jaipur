@@ -1,9 +1,17 @@
 "use client";
 
+import { useSchoolPrograms } from "@/context/SchoolProgramsContext";
 import apiFetch from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 
 type AccordionOption = {
   id: string | number; // widened: string for fallback items, number for API items
@@ -158,30 +166,46 @@ export default function ProgramsLeftFilter({
 
     return dynamicAccordionData.filter(
       (item) =>
-        item.options.length > 0 &&
-        !(hideSchoolFilter && item.key === "school"),
+        item.options.length > 0 && !(hideSchoolFilter && item.key === "school"),
     );
   }, [data, hideSchoolFilter]);
 
+  const schoolPrograms = useSchoolPrograms();
+
   const [selected, setSelected] = useState(() => {
     const initial: any = {};
-    searchParams.forEach((value, key) => {
-      if (key !== "search") initial[key] = value.split(',').filter(Boolean);
+    const source = schoolPrograms
+      ? new URLSearchParams(schoolPrograms.filters as Record<string, string>)
+      : searchParams;
+    source.forEach((value, key) => {
+      if (key !== "search") initial[key] = value.split(",").filter(Boolean);
     });
     return initial;
   });
 
   const handleSelect = (filterKey: string, optionId: string | number) => {
     const value = String(optionId);
-    setSelected((prev: any) => { 
+    setSelected((prev: any) => {
       const current = prev[filterKey] ?? [];
-      const next = current.includes(value) ? current.filter((v:any)=>v !== value) : [...current, value]
+      const next = current.includes(value)
+        ? current.filter((v: any) => v !== value)
+        : [...current, value];
 
       return { ...prev, [filterKey]: next };
     });
   };
 
   const applyFilters = () => {
+    if (schoolPrograms) {
+      schoolPrograms.setFilters((prev) => ({
+        search: prev.search,
+        duration: selected.duration?.join(","),
+        specialization: selected.specialization?.join(","),
+        degree: selected.degree?.join(","),
+      }));
+      return;
+    }
+
     const params = new URLSearchParams();
     const search = searchParams.get("search");
     if (search) params.set("search", search);
@@ -196,10 +220,16 @@ export default function ProgramsLeftFilter({
 
     startTransition(() => {
       router.push(query ? `${pathname}?${query}` : pathname);
-    })
+    });
   };
 
   const resetFilters = () => {
+    if (schoolPrograms) {
+      setSelected({});
+      schoolPrograms.setFilters((prev) => ({ search: prev.search }));
+      return;
+    }
+
     const school = hideSchoolFilter ? searchParams.get("school") : null;
     const nextSelected = school
       ? { school: school.split(",").filter(Boolean) }
@@ -216,7 +246,6 @@ export default function ProgramsLeftFilter({
   useEffect(() => {
     isDataLoading(isPending);
   }, [isPending, isDataLoading]);
-
 
   contentRefs.current = contentRefs.current.slice(0, accordionData.length);
 
@@ -243,8 +272,6 @@ export default function ProgramsLeftFilter({
   // }
 
   if (accordionData.length === 0) return null;
-
-
 
   return (
     <>
@@ -284,7 +311,9 @@ export default function ProgramsLeftFilter({
                             name={item.key}
                             id={inputId}
                             value={option.slug ?? String(option.id)}
-                            checked={(selected[item.key] ?? []).includes(String(option.id))}
+                            checked={(selected[item.key] ?? []).includes(
+                              String(option.id),
+                            )}
                             onChange={() => handleSelect(item.key, option.id)}
                           />
 

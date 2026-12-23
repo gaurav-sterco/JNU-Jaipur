@@ -1,5 +1,6 @@
 "use client"
 
+import { useSchoolPrograms } from "@/context/SchoolProgramsContext";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react"
 
@@ -7,7 +8,10 @@ export default function ProgramSearch({isDataLoading}:{isDataLoading:(val:boolea
     const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
-    const [searchQuery, setSearchQuery] = useState(searchParams.get("search") ?? "");
+    const schoolPrograms = useSchoolPrograms();
+    const [searchQuery, setSearchQuery] = useState(
+        schoolPrograms ? (schoolPrograms.filters.search ?? "") : (searchParams.get("search") ?? "")
+    );
     const [debouncedQuery, setDebouncedQuery] = useState(searchQuery);
     const [isPending, startTransition] = useTransition();
 
@@ -19,7 +23,18 @@ export default function ProgramSearch({isDataLoading}:{isDataLoading:(val:boolea
         return () => clearTimeout(timer);
     }, [searchQuery]);
 
+    
+
     useEffect(() => {
+
+        if (schoolPrograms) {
+            schoolPrograms.setFilters((prev) =>
+                debouncedQuery === (prev.search ?? "") ? prev : { ...prev, search: debouncedQuery }
+            );
+            return;
+        }
+
+        
         const params = new URLSearchParams(searchParams.toString());
         const current = params.get("search") ?? "";
         if (debouncedQuery === current) return;

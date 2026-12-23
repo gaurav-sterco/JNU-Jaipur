@@ -34,3 +34,19 @@ export async function loadMoreNews({page, school, department, date, endpoint = "
         currentPage: newsAndEvents?.current_page ?? page,
     }
 } 
+
+export async function filterNews({ school, department, date }: { school: string; department?: string; date?: string }) {
+    const query = new URLSearchParams({ school });
+    if (department) query.set('department', department)
+    if (date) query.set('date', date)
+
+    const { data, error } = await apiFetch(`news-events?${query.toString()}`)
+
+    if (error) throw new Error('Failed to load news and events')
+
+    return {
+        news: data?.newsAndEvents?.data ?? [],
+        featured: data?.featuredNewsAndEvents ?? [],
+        hasMore: hasNextPage(data?.newsAndEvents),
+    }
+}

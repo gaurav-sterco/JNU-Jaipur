@@ -18,10 +18,9 @@ interface NewsListProps {
     hasMoreInitially: boolean
     slug: string
     filters: { school?: string; department?: string; date?: string }
-    schoolSlug: string
 }
 
-export default function NewsList({ initialData, hasMoreInitially, slug, filters, schoolSlug }: NewsListProps) {
+export default function NewsList({ initialData, hasMoreInitially, slug, filters }: NewsListProps) {
     const [items, setItems] = useState<DataInterface[]>(initialData);
     const [page, setPage] = useState(1)
     const [hasMore, setHasMore] = useState(hasMoreInitially)
@@ -59,7 +58,7 @@ export default function NewsList({ initialData, hasMoreInitially, slug, filters,
                             </div>
                             <Link
                                 className="overlap_btn"
-                                href={`${slug}/${item.slug}?school=${encodeURIComponent(schoolSlug)}`}
+                                href={`${slug}/${item.slug}`}
                             ></Link>
                         </div>
                     ))}

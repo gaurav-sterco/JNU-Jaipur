@@ -13,6 +13,16 @@ export function middleware(request: NextRequest) {
     );
   }
 
+  if (/^\/school\/[^/]+\/programs$/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    ['school', 'search', 'duration', 'degree', 'specialization'].forEach((key) =>
+      url.searchParams.delete(key)
+    );
+    if (url.search !== request.nextUrl.search) {
+      return NextResponse.redirect(url, 301);
+    }
+  }
+
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', pathname);
 

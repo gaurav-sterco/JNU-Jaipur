@@ -104,7 +104,7 @@ export default function FacultyGrid({ data, loadFacultyAction, fixedSchoolId, sc
                                 </div>
                                 {item?.slug && (
                                     <Link
-                                        href={`${BASE_URL}faculty/${item.slug}${schoolSlug ? `?school=${encodeURIComponent(schoolSlug)}` : ''}`}
+                                        href={`${BASE_URL}faculty/${item.slug}`}
                                         className="overlap_btn"
                                     ></Link>
                                 )}

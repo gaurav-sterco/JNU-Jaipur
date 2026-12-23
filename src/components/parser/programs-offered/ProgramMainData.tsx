@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { loadMorePrograms } from "@/actions/loadMorePrograms";
+import { useSchoolPrograms } from "@/context/SchoolProgramsContext";
 import ProgramsLeftFilter from "./ProgramsLeftFilter";
 import ProgramsListing from "./ProgramsListing";
 import type { ProgramsDataInterface } from "./ProgramsOffered";
@@ -31,6 +34,19 @@ export default function ProgramMainData({
 }: ProgramPropsInterface) {
   const [loading, isDataLoading] = useState(false);
   const [sidebarfilter, setsidebarfilter] = useState(false);
+
+  const schoolPrograms = useSchoolPrograms();
+  const filters = schoolPrograms
+  ? { school: schoolPrograms.schoolId, ...schoolPrograms.filters }
+  : { search, school, duration, degree, specialization };
+
+  const hasContextFilters = Object.values(schoolPrograms?.filters ?? {}).some(Boolean);
+
+  const filtered = useQuery({
+    queryKey: ["school-programs", filters],
+    queryFn: () => loadMorePrograms(1, filters),
+    enabled: hasContextFilters,
+  });
 
   const toggleSidebar = () => {
     setsidebarfilter((prev) => !prev);
@@ -71,13 +87,13 @@ export default function ProgramMainData({
         </div>
 
         <ProgramsListing
-          key={`${search ?? ""}-${school ?? ""}-${duration ?? ""}-${degree ?? ""}-${specialization ?? ""}`}
-          programsData={programsData}
-          currentSlug={currentSlug}
-          schoolSlug={schoolSlug}
-          filters={{ search, school, duration, degree, specialization }}
-          hasMoreInitially={Boolean(data?.next_page_url)}
-          loading={loading}
+            key={JSON.stringify(filters)}
+            programsData={hasContextFilters ? (filtered.data?.data ?? []) : programsData}
+            currentSlug={currentSlug}
+            schoolSlug={schoolSlug}
+            filters={filters}
+            hasMoreInitially={hasContextFilters ? Boolean(filtered.data?.hasMore) : Boolean(data?.next_page_url)}
+            loading={loading || filtered.isLoading}
         />
       </div>
     </>
