@@ -3811,6 +3811,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .course-eligibility-fee .abu_committ_mainsec  .jnu_title_header{display: none;}
 .patent_publi_main { padding-block: 12rem; }
 .patent_publi_main .patent_table_sec .jnu_title_header{text-align: left;}
+.patent_publi_main .patent_table_sec p{font: var(--font-18); font-weight: var(--fw-300);}
 .patent_publi_main .patent_table_sec .jnu_title_header blockquote{margin-bottom: 3rem;}
 .patent_publi_main .patent_table_sec:not(:last-child) { padding-bottom: 7rem; }
 .nirf_overview {padding-top: 12rem;}
