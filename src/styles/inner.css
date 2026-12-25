@@ -399,6 +399,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 #faqs.faq_section { margin-bottom: 0; }
 .prgm_apply_btn { padding-top: 2rem; }
 .program_over_left .download_carriculum { font: var(--font-18); font-weight: 400; padding: 1rem 2.5rem; }
+.pro_care_pgrid { grid-template-columns: repeat(2, 1fr); gap: 2.6rem; margin: 0; padding: 0; display: grid; }
+.pro_care_pgrid  .pro_care_col { background: var(--color-white); font: var(--font-16); text-align: center; padding-block: 4.8rem 5.5rem; padding-inline: 4.1rem; font-weight: 300; line-height: 1.6; list-style: none; position: relative; }
+.pro_care_pgrid .pro_care_col h6 { font: var(--font-21); margin-bottom: 2.7rem; font-weight: 300; line-height: 1.3; display: block; }
+#career  .pro_care_pgrid .pro_care_col p { padding-right: 0; margin-bottom: 0;font: var(--font-16);font-weight: var(--fw-300); }
+
 /* ================Campus Life-Academic Campus============= */
 .academic_classroom { padding-block: 11rem 20rem; position: relative; }
 .academic_classroom::before { background-image: url(/images/back_pattern.svg); background-size: contain; position: absolute; top: 0; left: 0; bottom: 0; background-repeat: repeat; content: ""; height: 83.77rem; width: 100%; content: ""; z-index: -1; }
