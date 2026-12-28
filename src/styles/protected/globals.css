@@ -318,7 +318,7 @@ thead>tr>th:not(:last-child){border-right:0.1rem solid #EFF1F2;}
 thead>tr>th:not(:last-child){border-right:0.1rem solid #EFF1F2;}
 .border-0 thead>tr>th:not(:last-child){border-right:0rem solid #EFF1F2;}
 thead>tr>th{font:var(--font-20);font-weight:300;color:var(--color-white);letter-spacing:0.04rem;padding-block:1.25rem;text-align:left;}
-thead>tr>th:nth-child(-n+2){padding-inline:3.9rem;}
+thead>tr>th:nth-child(-n+2){padding-inline:2.3rem;}
 thead>tr>th:nth-child(n+3){padding-inline:2.5rem;}
 .item-content thead>tr:nth-child(1){background-color:rgba(0,63,138,0.16);  
 }
