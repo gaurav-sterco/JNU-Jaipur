@@ -1,18 +1,25 @@
 "use client"
 
 import { submitUserRegistrationForm } from "@/actions/submitUserRegistration";
+import RecaptchaProvider from "@/components/recaptcha/RecaptchaProvider";
 import { useRecaptcha } from "@/lib/useRecaptcha";
 import { startTransition, useActionState, useState } from "react"
 
-const initialState = {success:false, message:"", errors:{
-    organization_name: [] as string[],
-    organization_working: [] as string[],
-    email: [] as string[],
-    mobile: [] as string[],
-    contact_person_name: [] as string[],
-}};
+const initialState = {
+    success:false, 
+    message:"", 
+    errors:{} as Record<string, string[]>
+}
 
-export default function UserRegistration() {
+export default function UserRegistration(){
+    return(
+        <RecaptchaProvider>
+            <UserRegistrationContent />
+        </RecaptchaProvider>
+    )
+}
+
+function UserRegistrationContent() {
     const [state, formAction, isPending] = useActionState(submitUserRegistrationForm, initialState);
     const [captchaError, setCaptchaError] = useState("");
     const { getToken, ready } = useRecaptcha();
@@ -21,78 +28,27 @@ export default function UserRegistration() {
         e.preventDefault();
         setCaptchaError("");
 
-        // if(!ready){
-        //     setCaptchaError("Captcha is still loading. Please try again in a moment.");
-        //     return;
-        // }
+        if(!ready){
+            setCaptchaError("Captcha is still loading. Please try again in a moment.");
+            return;
+        }
 
         const formData = new FormData(e.currentTarget);
 
-        // try{
-        //     const token = await getToken('register_form');
-        //     formData.set("recaptchaToken", token);
-        // }catch{
-        //     setCaptchaError("Captcha failed to load. Please refresh and try again.");
-        //     return;
-        // }
+        try{
+            const token = await getToken('register_form');
+            formData.set("recaptchaToken", token);
+        }catch{
+            setCaptchaError("Captcha failed to load. Please refresh and try again.");
+            return;
+        }
 
         startTransition(()=>formAction(formData));
         
     }
 
     return (
-        // <form action={formAction} onSubmit={handleSubmit}>
-        //     <h3>Submit Your Request</h3>
-
-        //     <div className="form-group">
-        //         <input type="text" name="name" placeholder="Name" />
-        //         {state.errors?.name && <span className="field_error">{state.errors.name[0]}</span>}
-        //     </div>
-
-        //     <div className="form-group">
-        //         <input type="email" name="email" placeholder="Email Address" />
-        //         {state.errors?.email && <span className="field_error">{state.errors.email[0]}</span>}
-        //     </div>
-            
-        //     <div className="form-group">
-        //         <input type="text" name="phone" placeholder="Telephone Number" />
-        //         {state.errors?.phone && <span className="field_error">{state.errors.phone[0]}</span>}
-        //     </div>
-            
-        //     <div className="form-group">
-        //         <input type="text" name="course" placeholder="Course Interested in" />
-        //     </div>
-            
-        //     <div className="form-group">
-        //         <textarea name="query" rows={3} placeholder="How can we help?" />
-        //     </div>
-
-        //     <div className="form-group">
-        //         <div className="recaptcha_wrapper">
-        //             <ReCAPTCHA
-        //                 ref={recaptchaRef}
-        //                 sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
-        //                 onChange={(token) => {
-        //                     setCaptchaToken(token);
-        //                     if (token) setCaptchaClientError("");
-        //                 }}
-        //                 onExpired={() => setCaptchaToken(null)}
-        //             />
-        //         </div>
-        //         <input type="hidden" name="captchaToken" value={captchaToken ?? ""} />
-        //         {(captchaClientError || (!captchaToken && state.errors?.captcha)) && (
-        //             <span className="field_error">
-        //                 {captchaClientError || state.errors?.captcha?.[0]}
-        //             </span>
-        //         )}
-        //     </div>
-            
-        //     <button type="submit" disabled={isPending}>
-        //         {isPending ? "Submitting..." : "Submit"}
-        //     </button>
-        // </form>
-
-        <form action={formAction} onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
                 <div className="container">
                     <div className="conf_topsec">
                         <div className="comfrm_grid">
@@ -221,6 +177,7 @@ export default function UserRegistration() {
                         <button type="submit" disabled={!ready || isPending}>
                             {isPending ? "Submitting..." : "Submit"}
                         </button>
+                        {captchaError && <span className="field_error">{captchaError}</span>}
                         {state.message && (
                             <p role={state.success ? "status" : "alert"} className={state.success ? "success_msg" : "field_error"}>
                                 {state.message}
