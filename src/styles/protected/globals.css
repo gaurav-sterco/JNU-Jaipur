@@ -216,6 +216,12 @@ h5{font:var(--font-21);color: var(--color-black); font-weight: var(--fw-medium);
 h6{font:var(--font-18);color: var(--color-black);}
 blockquote{margin:0;}
 
+.frm_chcbx{
+  display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
 /* absolute top-full left-0 w-full bg-white  rounded shadow mt-2 max-h-[30rem] overflow-y-auto z-50 */
 
 
