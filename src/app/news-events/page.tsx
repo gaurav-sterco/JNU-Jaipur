@@ -80,7 +80,7 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
 
   return (
     <>
-    <Header />
+      <Header />
       <main className="site_main">
         <InnerHead headData={headData} />
 
