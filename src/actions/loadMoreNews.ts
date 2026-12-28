@@ -2,13 +2,14 @@
 
 import apiFetch from "@/lib/api"
 import { hasNextPage } from "@/lib/pagination"
+import { getImageProxyUrl } from "@/lib/imageProxy"
 
 interface LoadMoreParams {
     page: number
     school?: string
     department?: string
     date?: string
-    endpoint?: "news-events" | "convocation-news-events"
+    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events"
 }
 
 export async function loadMoreNews({page, school, department, date, endpoint = "news-events"}:LoadMoreParams){
@@ -26,10 +27,28 @@ export async function loadMoreNews({page, school, department, date, endpoint = "
 
     const newsAndEvents = endpoint === "convocation-news-events"
         ? data?.data
-        : data?.newsAndEvents
+        : endpoint === "extra-curricular"
+            ? data?.extraCurricular
+            : endpoint === "industrial-visit"
+                ? data?.industrialVisit
+                : endpoint === "blog"
+                    ? data?.data
+                    : data?.newsAndEvents
+
+    const dataItems = (newsAndEvents?.data ?? []).map((item: Record<string, unknown>) =>
+        endpoint === "blog"
+            ? {
+                id: item.id,
+                name: item.title,
+                date: item.date,
+                image: getImageProxyUrl(item.image as string),
+                slug: item.slug,
+            }
+            : item
+    )
 
     return{
-        data:newsAndEvents?.data ?? [],
+        data:dataItems,
         hasMore:hasNextPage(newsAndEvents),
         currentPage: newsAndEvents?.current_page ?? page,
     }
