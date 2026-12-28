@@ -113,7 +113,11 @@ to { stroke-dashoffset: 0; }
     .why_sms_mainsec .whs_sms_adva >ul >li { background: var(--color-white); font: var(--font-16); text-align: center; padding-block: 4.8rem 5.5rem; padding-inline: 4.1rem; font-weight: 300; line-height: 1.6; list-style: none; position: relative; }
     .why_sms_mainsec .whs_sms_adva >ul >li:before { background: linear-gradient(to right, var(--color-cf) 0%, var(--color-cf) 40%, var(--color-cf) 40%, var(--color-cf) 100%); width: 17%; max-width: 17%; }
     .why_sms_mainsec .whs_sms_adva >ul >li span { font: var(--font-21); margin-bottom: 2.7rem; font-weight: 300; line-height: 1.3; display: block; }
-    .why_sms_mainsec .whs_sms_adva ul.custm_bullets li { text-align: left; display: block; }
+    .why_sms_mainsec .whs_sms_adva ul.custm_bullets li { text-align: left; display: block;font: var(--font-16);
+    font-weight: var(--fw-300); }
+    .why_sms_mainsec .whs_sms_adva ul.custm_bullets li:not(:last-child) {
+    margin-bottom: 2rem;
+}
     .acad_mic_partner { margin-top:6rem ; }
     .why_sms_mainsec .acad_mic_partner .acd_partner_grid { display: grid; grid-template-columns: repeat(4 , 1fr); gap: 3rem; align-items: center; margin-top: 3rem; }
     .acad_mic_partner .acd_partner_grid  .logo_bx { padding: 1.5rem;position: relative; }
@@ -143,6 +147,20 @@ to { stroke-dashoffset: 0; }
     .soet_link { gap: 2.3rem; }
     .soet_link li a:after { right: -1.9rem; }
     .soet_link li{text-align: center;}
+    .sops_pedogogy ul{grid-template-columns: repeat(2, 1fr);gap: 1.5rem;}
+    .sops_pedogogy ul li{padding-block: 2.8rem 3.5rem; padding-inline: 3.1rem;}
+    .sops_pedogogy ul li span{margin-bottom: 1.5rem;}
+    .acad_mic_partner{margin-top: 3rem;}
+    .why_sms_mainsec .acad_mic_partner .acd_partner_grid {grid-template-columns: repeat(4, 1fr);}
+    .why_sms_mainsec .acad_mic_partner .acd_partner_grid .logo_bx{padding: 0;}
+    .why_sms_mainsec .custm_bullets{margin-block: 2rem 0;}
+    .why_sms_mainsec .whs_sms_adva > ul{grid-template-columns: 1fr;gap: 1.8rem;}
+    .why_sms_mainsec .whs_sms_adva > ul > li:first-child{grid-area: auto;}
+    .why_sms_mainsec .whs_sms_adva > ul > li:nth-child(3){grid-area: auto;}
+    .why_sms_mainsec .whs_sms_adva > ul > li{padding: 2rem;}
+    .why_sms_mainsec .whs_sms_adva > ul > li span{margin-bottom: 1.5rem;}
+    .why_sms_mainsec .custm_bullets li{margin-block: 0 1.5rem;}
+
  }
 
 
@@ -155,6 +173,9 @@ to { stroke-dashoffset: 0; }
     .soet_link {  gap: 3rem; flex-direction: column;}  
     .soet_listing li a{justify-content: center;} .soet_listing li a { position: relative; border-left: none; }
     .soet_listing li a::after { content: ''; position: absolute; bottom: -1rem; width: 4rem; height: 0.2rem; background: var(--color-f9); }
+    .sops_pedogogy ul{grid-template-columns: repeat(1, 1fr);}
+    .why_sms_mainsec .acad_mic_partner .acd_partner_grid {grid-template-columns: repeat(2, 1fr);}
+
 }
 
 
@@ -258,7 +279,7 @@ to { stroke-dashoffset: 0; }
     .success_speak .tab_content { padding-top: 8rem; }
     .success_speak_bx p { font:var(--font-21); color:var(--color-black); font-weight:300; line-height:1.5; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden; margin: 0; }
     .testimonial_para p:not(:first-of-type) { display: none; }
-
+        
 /* .success_speak_bx p,
 .success_speak_bx p p{font:var(--font-21);color:var(--color-black);font-weight:300;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;} */
 /* .testimonial_para {
@@ -275,6 +296,7 @@ to { stroke-dashoffset: 0; }
     font-weight: var(--fw-300);
     line-height: 1.5;
 } */
+ 
     .success_speak_bx span img{border-radius:100%;width:5.4rem;height:5.4rem;min-width: 5.4rem; object-fit:cover;object-position:top center;background-color: #f4eee2}
     .success_speak_bx .success_speak_bx_flex *{ color: var(--color-black);}
     .success_speak_bx .success_speak_bx_flex:hover *{ color: var(--color-cf);}
@@ -1923,6 +1945,8 @@ to { stroke-dashoffset: 0; }
     .school-school-of-business-management .sch_vis_misgrid .sch_vision{padding: 2.5rem;}
     .school-school-of-business-management .sch_value_grid .sch_value{padding: 0 0 2rem 0;}
     .school-school-of-business-management .sch_value_grid .sch_value:after{right: auto;}
+    .about_soet .school_title .load_more_btn{padding-top: 3.2rem;}
+    
     
 }
 
@@ -2028,6 +2052,7 @@ to { stroke-dashoffset: 0; }
     .school-school-of-business-management .our_department_list li:nth-child(4n+4){border-right: none;}
     .school-school-of-business-management .our_department_list:not(:has(li:nth-child(7))) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
     .school_placement_logo_swiper {padding-bottom: 3rem;}
+    .our_department_list:not(:has(li:nth-child(7))){grid-template-columns: repeat(2, 1fr);}
  }
 @media (max-width:767px) {
     .beyond_auditorium_bx { grid-template-columns: repeat(1, 1fr); }
@@ -2209,7 +2234,10 @@ to { stroke-dashoffset: 0; }
     .sbmmain_research .sbm_header .head_title { max-width: 100%; text-align: center; }
     .sbmrgt_res_fact .sbm_rgt_factlist { justify-content: center; grid-template-columns: repeat(3, 14.8rem); }
     .sbmmain_research { padding-block: 3rem 0; }
-    .sbm_resea_gridbx .res_pate_btm.grid_col2{grid-template-columns: repeat(3, 1fr);}
+    .sbm_resea_gridbx .res_pate_btm.grid_col2{grid-template-columns: repeat(3, 1fr);}   
+  .load_more_btn a span, .load_more_btn .load_btn span { width: 2.6rem; height: 2.6rem; margin-inline: auto;padding: 0;display: flex;align-items: center;justify-content: center; }
+   .load_more_btn a span img, .load_more_btn .load_btn span img{width:  0.6rem;}
+
  }
  @media (max-width:767px) {.sbm_resea_gridbx .res_pate_btm.grid_col2{grid-template-columns: repeat(2, 1fr);}}
 @media (max-width:575px) {
