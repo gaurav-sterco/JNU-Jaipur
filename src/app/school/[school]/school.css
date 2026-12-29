@@ -1343,6 +1343,22 @@ to { stroke-dashoffset: 0; }
 .school-school-of-life-basic-sciences-about-solbs .sbmtp_sec.scss_achimvnt{ padding-block: 16rem 8rem;}
 
 
+.solbs_achivment .sbmtp_sec { padding-block: 5rem 0; }
+.solbs_achivment .achie_grid_bx ul li { display: block; }
+.solbs_achivment .achie_grid_bx   p { font: var(--font-16); text-align: center; font-weight: var(--fw-300); max-width: 106.3rem; margin-bottom: 2.5rem; }
+.solbs_achivment .achie_grid_bx ul li figure { min-width: auto; max-width: 12rem; margin-inline: auto; margin-bottom: 1.5rem; }
+.solbs_achivment .achie_grid_bx ul li:first-child figure { min-width: auto; }
+.solbs_achivment .achie_grid_bx ul li:nth-child(2) figure { min-width:auto; max-width: 9rem; }
+.solbs_achivment .achie_grid_bx ul li:nth-child(3) figure { min-width: auto; max-width: 21rem; }
+.solbs_achivment .achie_grid_bx ul li p { padding-right: 0; }
+.solbs_achivment .slbs_std_achiment { margin-top: 4rem; }
+.solbs_achivment .slbs_std_achiment h5 { margin-bottom: 2.5rem; }
+.solbs_achivment .slbs_std_achiment p { font: var(--font-16); margin-top: 2.4rem; padding-inline: 10rem; font-weight: 300; }
+.solbs_achivment .slbs_std_achiment ul { grid-template-columns: repeat(2, 1fr); gap: 2.6rem; padding: 0; display: grid; margin-top: 4rem; }
+.solbs_achivment .slbs_std_achiment ul li { background: var(--color-white); font: var(--font-16); text-align: center; padding-block: 4.8rem 5.5rem; padding-inline: 4.1rem; font-weight: 300; line-height: 1.6; list-style: none; position: relative; }
+
+
+
 .school-school-of-media-studies-about-soms .health_btom_grid { z-index: 9; grid-template-columns: 60.2rem auto; gap: 15rem; padding-right:3rem; }
 .school-school-of-media-studies-about-soms .health_btom_grid figure { margin-left: -4rem; }
 .school-school-of-media-studies-about-soms .health_btom_grid figure:before{ display: none;}
