@@ -19,7 +19,7 @@ interface NewsListProps {
     hasMoreInitially: boolean
     slug: string
     filters: { school?: string; department?: string; date?: string }
-    endpoint?: "news-events" | "convocation-news-events"
+    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events"
 }
 
 export default function NewsList({ initialData, hasMoreInitially, slug, filters, endpoint = "news-events" }: NewsListProps) {

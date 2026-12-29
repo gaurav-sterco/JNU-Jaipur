@@ -399,6 +399,11 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 #faqs.faq_section { margin-bottom: 0; }
 .prgm_apply_btn { padding-top: 2rem; }
 .program_over_left .download_carriculum { font: var(--font-18); font-weight: 400; padding: 1rem 2.5rem; }
+.pro_care_pgrid { grid-template-columns: repeat(2, 1fr); gap: 2.6rem; margin: 0; padding: 0; display: grid; }
+.pro_care_pgrid  .pro_care_col { background: var(--color-white); font: var(--font-16); text-align: center; padding-block: 4.8rem 5.5rem; padding-inline: 4.1rem; font-weight: 300; line-height: 1.6; list-style: none; position: relative; }
+.pro_care_pgrid .pro_care_col h6 { font: var(--font-21); margin-bottom: 2.7rem; font-weight: 300; line-height: 1.3; display: block; }
+#career  .pro_care_pgrid .pro_care_col p { padding-right: 0; margin-bottom: 0;font: var(--font-16);font-weight: var(--fw-300); }
+
 /* ================Campus Life-Academic Campus============= */
 .academic_classroom { padding-block: 11rem 20rem; position: relative; }
 .academic_classroom::before { background-image: url(/images/back_pattern.svg); background-size: contain; position: absolute; top: 0; left: 0; bottom: 0; background-repeat: repeat; content: ""; height: 83.77rem; width: 100%; content: ""; z-index: -1; }
@@ -3811,6 +3816,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .course-eligibility-fee .abu_committ_mainsec  .jnu_title_header{display: none;}
 .patent_publi_main { padding-block: 12rem; }
 .patent_publi_main .patent_table_sec .jnu_title_header{text-align: left;}
+.patent_publi_main .patent_table_sec p{font: var(--font-18); font-weight: var(--fw-300);}
 .patent_publi_main .patent_table_sec .jnu_title_header blockquote{margin-bottom: 3rem;}
 .patent_publi_main .patent_table_sec:not(:last-child) { padding-bottom: 7rem; }
 .nirf_overview {padding-top: 12rem;}
@@ -5111,3 +5117,33 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .media_fac_reserach.fac_reach { padding-bottom: 12rem; }
 .media_fac_reserach.fac_reach .fac_reach_para h5.font21 { font: var(--font-21); color: var(--color-cf); margin-bottom: 2.4rem; font-weight: 500; }
 .media_fac_reserach.fac_reach .fac_reach_cont { margin-right: 12rem; }
+
+
+
+
+.shmct-beyond-activity-section { padding-block: 12rem; }
+.shmct-beyond-activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.shmct-beyond-activity-card { padding: 2.5rem; background: var(--color-white); display: flex; flex-direction: column; align-items: flex-start; transition: all 0.3s ease; }
+.shmct-beyond-activity-card h4 { font: var(--font-21); line-height: 1.5; margin-bottom: 1.5rem; color: var(--color-23);    min-height: 10rem; }
+.shmct-beyond-activity-card ul { list-style: none; padding: 0; margin: 0 0 2rem; }
+.shmct-beyond-activity-card ul li { font: var(--font-16); line-height: 1.6; margin-bottom: 0.7rem; color: var(--color-23); }
+.shmct-beyond-activity-card a { border: 1px solid var(--color-cf); color: var(--color-cf); font: var(--font-16); z-index: 1; padding: 1rem 3rem; font-weight: 300; line-height: 1.2; 
+    transition: color .4s; display: inline-flex; position: relative; overflow: hidden; gap: 0.5rem;align-items: center;}
+.shmct-beyond-activity-card a  img{    max-width: 1.5rem;}
+.shmct-beyond-activity-card a:after { content: ""; background: var(--color-cf); z-index: -1; transition: transform .4s; position: absolute; inset: 0; transform: translateX(-101%); }
+.shmct-beyond-activity-card a:hover:after { transform: translateX(0); }
+.shmct-beyond-activity-card a:hover { color: var(--color-white); }
+@media (max-width: 1536px){
+ .shmct-beyond-activity-section{padding-block: 10rem;}
+
+}
+@media (max-width: 991px) {
+ .shmct-beyond-activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .shmct-beyond-activity-card h4 { min-height: auto;margin-bottom: 2rem; }
+ .shmct-beyond-activity-section{padding-block: 3rem;}
+ .shmct-beyond-activity-card ul{margin: 0 0 1.5rem;}
+ }
+@media (max-width: 767px) {
+ .shmct-beyond-activity-grid { grid-template-columns: 1fr; }
+ .shmct-beyond-activity-card a{padding-inline: 1.5rem;}
+ }
