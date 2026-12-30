@@ -275,7 +275,7 @@ to { stroke-dashoffset: 0; }
 .swiper-slide:nth-child(4) .success_speak_bx::before{background-image:url(/images/orange-qoute.svg);} */
 
     .swiper-slide:not(:has(.success_speak_videobx)) .success_speak_bx::before { background-image: url(/images/pink-qoute.svg); }
-    .swiper-slide:nth-child(even):not(:has(.success_speak_videobx)) .success_speak_bx::before { background-image: url(/images/orange-qoute.svg); }
+    /* .swiper-slide:nth-child(even):not(:has(.success_speak_videobx)) .success_speak_bx::before { background-image: url(/images/orange-qoute.svg); } */
     .success_speak .tab_content { padding-top: 8rem; }
     .success_speak_bx p { font:var(--font-21); color:var(--color-black); font-weight:300; line-height:1.5; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden; margin: 0; }
     .testimonial_para p:not(:first-of-type) { display: none; }
