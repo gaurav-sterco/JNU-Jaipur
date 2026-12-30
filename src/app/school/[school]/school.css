@@ -2237,7 +2237,7 @@ to { stroke-dashoffset: 0; }
 
 
 
-.sbm_usp_mainnew { width: 100%; }
+/* .sbm_usp_mainnew { width: 100%; }
 .sbm_usp_mainnew .sbm_usp_banner { position: relative; width: 100%; background-image: url("/images/sbm_usp_banner_img.webp") ; background-size: contain; height: 100%; z-index: 9;
 background-repeat: no-repeat; }
 .sbm_usp_mainnew .sbm_usp_heading { padding: 7.4rem 0 21.9rem 7rem; position: relative; }
@@ -2256,11 +2256,79 @@ background-repeat: no-repeat; }
 .sbm_usp_mainnew .sbm_usp_item:nth-child(3) .sbm_usp_icon { width: 4.6rem; height: 5.8rem; }
 .sbm_usp_mainnew .sbm_usp_item:nth-child(4) .sbm_usp_icon { width: 4.7rem; height: 6rem; }
 .sbm_usp_mainnew .sbm_usp_item:nth-child(5) .sbm_usp_icon { width: 5.6rem; height: 5.6rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(6) .sbm_usp_icon { width: 5.4rem; height: 5.6rem; } */
+
+
+
+
+
+/* ---------- Banner ---------- */
+.sbm_usp_mainnew .sbm_usp_banner { position: relative; isolation: isolate; /* keeps the z-index:-1 overlay inside the banner */
+  z-index: 9; width: 100%; background: #07162f url("/images/sbm_usp_banner_img.webp") center top / cover no-repeat; }
+.sbm_usp_mainnew .sbm_usp_banner::after { content: ""; position: absolute; inset: 0 auto 0 0; width: min(53.8rem, 100%); background: linear-gradient(107deg, #121111 0%, transparent 70%); z-index: -1; pointer-events: none; }
+/* ---------- Heading ---------- */
+.sbm_usp_mainnew .sbm_usp_heading { position: relative; padding: 7.4rem 7rem 21.9rem; }
+.sbm_usp_mainnew .sbm_usp_heading span { display: inline-block; margin-bottom: 1.5rem; color: var(--color-white); letter-spacing: 2.7px; }
+.sbm_usp_mainnew .sbm_usp_heading h2 { margin: 0; font: var(--font-42); font-weight: var(--fw-300); line-height: 1.14; color: var(--color-white); text-wrap: balance;max-width: 36rem; }
+.sbm_usp_mainnew .sbm_usp_heading h2 strong { color: var(--color-fa); }
+/* ---------- Feature grid ---------- */
+.sbm_usp_mainnew .sbm_usp_features { position: relative; isolation: isolate; z-index: 9; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; padding: 2.6rem 4.2rem 3.9rem; }
+.sbm_usp_mainnew .sbm_usp_features::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffffff05 0%, #07162f 100%); z-index: -1; pointer-events: none; }
+.sbm_usp_mainnew .sbm_usp_item { display: flex; flex-direction: column; align-items: center; padding: 2rem 2.3rem; border: 1px solid #DFB969; text-align: center; transition: background-color .3s ease, transform .3s ease; }
+.sbm_usp_mainnew .sbm_usp_item p { margin: 0; font: var(--font-16); font-weight: var(--fw-300); color: var(--color-white); overflow-wrap: break-word; }
+/* ---------- Icons ---------- */
+.sbm_usp_mainnew .sbm_usp_item .sbm_usp_icon { flex-shrink: 0; margin: 0 auto 1.9rem; object-fit: contain; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(1) .sbm_usp_icon { width: 5.6rem; height: 5.6rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(2) .sbm_usp_icon { width: 5.4rem; height: 5.4rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(3) .sbm_usp_icon { width: 4.6rem; height: 5.8rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(4) .sbm_usp_icon { width: 4.7rem; height: 6rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(5) .sbm_usp_icon { width: 5.6rem; height: 5.6rem; }
 .sbm_usp_mainnew .sbm_usp_item:nth-child(6) .sbm_usp_icon { width: 5.4rem; height: 5.6rem; }
-
-
-
-
+/* ---------- Hover (mouse devices only) ---------- */
+@media (hover: hover) {
+ .sbm_usp_mainnew .sbm_usp_item:hover { background-color: rgb(223 185 105 / 12%); transform: translateY(-4px); }
+ }
+/* ---------- Large laptop ---------- */
+@media (max-width: 1399px) {
+ .sbm_usp_mainnew .sbm_usp_heading { padding-inline: 5rem; }
+.sbm_usp_mainnew .sbm_usp_features { gap: 1.6rem; }
+.sbm_usp_mainnew .sbm_usp_heading { padding-block: 6rem 16rem; }
+.sbm_usp_mainnew .sbm_usp_features { padding-inline: 3rem; }
+.sbm_usp_mainnew .sbm_usp_item { padding: 2rem 1.2rem; }
+ }
+/* ---------- Tablet landscape: 3 columns ---------- */
+@media (max-width: 1199px) {
+ .sbm_usp_mainnew .sbm_usp_heading { padding-inline: 4rem; }
+.sbm_usp_mainnew .sbm_usp_heading { padding-block: 5rem 12rem; }
+.sbm_usp_mainnew .sbm_usp_features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+ }
+/* ---------- Tablet portrait and mobile: 2 columns ---------- */
+@media (max-width: 767px) {
+ .sbm_usp_mainnew .sbm_usp_heading { padding-inline: 2rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(1) .sbm_usp_icon { width: 4.59rem; height: 4.59rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(2) .sbm_usp_icon { width: 4.43rem; height: 4.43rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(3) .sbm_usp_icon { width: 3.77rem; height: 4.76rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(4) .sbm_usp_icon { width: 3.85rem; height: 4.92rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(5) .sbm_usp_icon { width: 4.59rem; height: 4.59rem; }
+.sbm_usp_mainnew .sbm_usp_item:nth-child(6) .sbm_usp_icon { width: 4.43rem; height: 4.59rem; }
+.sbm_usp_mainnew .sbm_usp_banner { background-position: 65% top; }
+.sbm_usp_mainnew .sbm_usp_banner::after { width: 100%; background: linear-gradient(180deg, rgb(18 17 17 / 75%), rgb(7 22 47 / 70%)); }
+.sbm_usp_mainnew .sbm_usp_heading { padding-block: 4rem 8rem; }
+.sbm_usp_mainnew .sbm_usp_heading h2 { font-size: clamp(2.6rem, 7vw, 3.6rem); }
+.sbm_usp_mainnew .sbm_usp_features { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2rem 2rem 3rem; gap: 1.2rem; }
+.sbm_usp_mainnew .sbm_usp_item { padding: 1.8rem 1rem; }
+.sbm_usp_mainnew .sbm_usp_item .sbm_usp_icon { margin-bottom: 1.2rem; }
+.sbm_usp_mainnew .sbm_usp_item p { font-size: 1.4rem; line-height: 1.4; }
+ }
+/* ---------- Very small phones ---------- */
+@media (max-width: 359px) {
+ .sbm_usp_mainnew .sbm_usp_features { grid-template-columns: 1fr; }
+ }
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+ .sbm_usp_mainnew .sbm_usp_item { transition: none; }
+.sbm_usp_mainnew .sbm_usp_item:hover { transform: none; }
+ }
 
 
 
