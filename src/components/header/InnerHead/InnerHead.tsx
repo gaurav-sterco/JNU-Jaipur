@@ -21,10 +21,11 @@ interface HeadInterface {
     school_name?: string
     admission?: string
     tabs?: TabsInterface[]
-  }
+  };
+  parentSlug?:string;
 }
 
-export default function InnerHead({ headData }: HeadInterface) {
+export default function InnerHead({ headData, parentSlug }: HeadInterface) {
   const pathname = usePathname()
   const segments = pathname.split('/').filter(Boolean)
 
@@ -69,7 +70,7 @@ export default function InnerHead({ headData }: HeadInterface) {
           <ul className="inner_nav">
             {headData.tabs.map((item, idx) => {
               const href = item.overwrite_url
-                ? item.overwrite_url
+                ? item.overwrite_url : parentSlug ? `${BASE_URL}${parentSlug}/${item.slug}`
                 : `${BASE_URL}${item.slug}`
 
               const opensNewTab =
@@ -78,13 +79,16 @@ export default function InnerHead({ headData }: HeadInterface) {
               const isExternal =
                 /^https?:\/\//i.test(href)
 
+              const internalHref =
+                href.split(/[?#]/)[0].replace(/\/$/, '')
+              const currentPath =
+                pathname.split(/[?#]/)[0].replace(/\/$/, '')
+
               const isActive =
                 !isExternal &&
                 (
-                  pathname.replace(/\/$/, '') ===
-                    `/${item.slug}`.replace(/\/$/, '') ||
-                  pathname.replace(/\/$/, '') ===
-                    `${BASE_URL}${item.slug}`.replace(/\/$/, '')
+                  currentPath === internalHref ||
+                  currentPath.startsWith(`${internalHref}/`)
                 )
 
               return (
