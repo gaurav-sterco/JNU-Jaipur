@@ -23,6 +23,7 @@ export default async function HappeningPageLayout({ children }: { children: Reac
                 <NewsFilter
                     schools={schoolData?.data ?? []}
                     departments={departmentData?.data ?? []}
+                    schoolOnly={slug === "video-gallery"}
                 />
             }
         >

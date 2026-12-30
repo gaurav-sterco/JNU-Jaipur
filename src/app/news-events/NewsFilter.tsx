@@ -12,6 +12,7 @@ interface NewsFilterProps {
     schools?: Option[]
     departments?: Option[]
     yearOnly?: boolean
+    schoolOnly?: boolean
 }
 
 const getLastNYears = (n:number)=>{
@@ -19,7 +20,7 @@ const getLastNYears = (n:number)=>{
     return Array.from({length:n}, (_, i)=>currentYear - i)
 }
 
-export default function NewsFilter({schools = [], departments=[], yearOnly = false}:NewsFilterProps) {
+export default function NewsFilter({schools = [], departments=[], yearOnly = false, schoolOnly = false}:NewsFilterProps) {
     const searchParams = useSearchParams();
     const pathname = usePathname();
     const router = useRouter();
@@ -38,7 +39,7 @@ export default function NewsFilter({schools = [], departments=[], yearOnly = fal
 
     return (
         <div className="faculty_filter">
-            {!yearOnly && schools?.length > 0 && (
+            {(schoolOnly || !yearOnly) && schools?.length > 0 && (
                 <div className="filter_Bx">
                     <div className="custom_select">
                         <select className="form-select" aria-label="Default select example" value={searchParams.get('school') ?? ''} onChange={(e)=>updateParams('school', e.target.value)}>
@@ -51,7 +52,7 @@ export default function NewsFilter({schools = [], departments=[], yearOnly = fal
                 </div>
             )}
 
-            {!yearOnly && departments?.length > 0 && (
+            {!yearOnly && !schoolOnly && departments?.length > 0 && (
                 <div className="filter_Bx">
                     <div className="custom_select">
                         <select className="form-select" aria-label="Default select example" value={searchParams.get('department') ?? ''} onChange={(e)=>updateParams('department', e.target.value)}>
@@ -65,16 +66,18 @@ export default function NewsFilter({schools = [], departments=[], yearOnly = fal
             )}
             
             
-            <div className="filter_Bx">
-                <div className="custom_select">
-                    <select className="form-select" aria-label="Default select example" value={searchParams.get('date') ?? ''} onChange={(e)=>updateParams('date', e.target.value)}>
-                        <option value="">Filter by Year</option>
-                        {years.map((y) => (
-                            <option key={y} value={y}>{y}</option>
-                        ))}
-                    </select>
+            {!schoolOnly && (
+                <div className="filter_Bx">
+                    <div className="custom_select">
+                        <select className="form-select" aria-label="Default select example" value={searchParams.get('date') ?? ''} onChange={(e)=>updateParams('date', e.target.value)}>
+                            <option value="">Filter by Year</option>
+                            {years.map((y) => (
+                                <option key={y} value={y}>{y}</option>
+                            ))}
+                        </select>
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     )
 }
