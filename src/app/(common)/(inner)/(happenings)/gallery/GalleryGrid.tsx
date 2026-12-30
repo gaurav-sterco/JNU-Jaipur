@@ -2,11 +2,11 @@
 import { useState, useRef, useTransition } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
+import { Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { loadMoreGallery } from "@/actions/loadMoreGallery";
 import "swiper/css";
-import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const formatDate = (date: string) => {
     const d = new Date(date);
@@ -68,6 +68,8 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
         .filter(Boolean) ?? [];
     const thumbnail = activeItem?.thumbnail || `/images/placeholders/hapennig_gallery_placeholder.webp`;
     const slides = [thumbnail, ...activeImages.filter((image) => image !== thumbnail)];
+    const isPrevDisabled = activeImageIndex === 0;
+    const isNextDisabled = activeImageIndex >= slides.length - 1;
 
     return (
         <>
@@ -113,9 +115,16 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                         </button>
 
                         <Swiper
-                            modules={[Navigation]}
-                            loop={slides.length > 1}
-                            initialSlide={activeImageIndex}
+                            modules={[Pagination]}
+                            loop={false}
+                            initialSlide={0}
+                            allowTouchMove={slides.length > 1}
+                            pagination={slides.length > 1 ? {
+                                el: ".gallery_pagination",
+                                clickable: true,
+                                bulletClass: "gallery_pagination_bullet",
+                                bulletActiveClass: "gallery_pagination_bullet_active",
+                            } : false}
                             onSwiper={(swiper) => {
                                 swiperRef.current = swiper;
                             }}
@@ -134,6 +143,10 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                             ))}
                         </Swiper>
 
+                        {slides.length > 1 && (
+                            <div className="gallery_pagination" />
+                        )}
+
                         <div className="gallery_info">
                             {activeItem?.date && (
                                 <div className="gallery_date">{formatDate(activeItem.date)}</div>
@@ -144,20 +157,28 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                                     dangerouslySetInnerHTML={{ __html: activeItem.title }}
                                 />
                             )}
-                            <div className="gallery_nav">
-                                <div
-                                    className="gallery_prev cursor-pointer"
-                                    onClick={() => swiperRef.current?.slidePrev()}
-                                >
-                                    <img src="/images/icons/left_arrow.svg" alt="prev" />
+                            {slides.length > 1 && (
+                                <div className="gallery_nav">
+                                    <button
+                                        type="button"
+                                        className="gallery_prev cursor-pointer"
+                                        onClick={() => swiperRef.current?.slidePrev()}
+                                        disabled={isPrevDisabled}
+                                        aria-label="Previous image"
+                                    >
+                                        <img src="/images/icons/left_arrow.svg" alt="" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="gallery_next cursor-pointer"
+                                        onClick={() => swiperRef.current?.slideNext()}
+                                        disabled={isNextDisabled}
+                                        aria-label="Next image"
+                                    >
+                                        <img src="/images/icons/right_arrow.svg" alt="" />
+                                    </button>
                                 </div>
-                                <div
-                                    className="gallery_next cursor-pointer"
-                                    onClick={() => swiperRef.current?.slideNext()}
-                                >
-                                    <img src="/images/icons/right_arrow.svg" alt="next" />
-                                </div>
-                            </div>
+                            )}
                         </div>
                     </div>
                 </div>

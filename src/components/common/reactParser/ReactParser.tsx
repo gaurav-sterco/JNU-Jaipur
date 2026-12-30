@@ -37,6 +37,12 @@ import ConvocationGallerySection from '@/components/convocation/home/Convocation
 import ConvocationContactForm from '@/components/parser/convocationContactForm/ConvocationContactForm';
 import ConvocationRelatedNews from '@/components/parser/ConvocationRelatedNews';
 import Link from 'next/link';
+import UserLogin from '@/components/parser/login/UserLogin';
+import ForgotPassword from '@/components/parser/forgotPassword/ForgotPassword';
+import OnlineGrievance from '@/components/parser/onlineGrievance/OnlineGrievance';
+import ConvocationRegistration from '@/components/parser/convocationRegistration/ConvocationRegistration';
+import StudentGrievance from '@/components/parser/studentGrievance/StudentGrievance';
+import JestForm from '@/components/parser/jestForm/JestForm';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -114,26 +120,26 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 }
 
                 if (domNode.name === 'a') {
-    const rawHref = (domNode.attribs?.href || '').trim();
+                    const rawHref = (domNode.attribs?.href || '').trim();
 
-    const isInvalid = !rawHref || rawHref.startsWith("{") || rawHref.startsWith("javascript:");
-    if (isInvalid) return <></>;
+                    const isInvalid = !rawHref || rawHref.startsWith("{") || rawHref.startsWith("javascript:");
+                    if (isInvalid) return <></>;
 
-    const finalHref = normalizeHref(rawHref);
-    const isExternal = /^https?:/i.test(finalHref);
+                    const finalHref = normalizeHref(rawHref);
+                    const isExternal = /^https?:/i.test(finalHref);
 
-    const { href: _href, ...restProps } = attributesToProps(domNode.attribs) as any;
+                    const { href: _href, ...restProps } = attributesToProps(domNode.attribs) as any;
 
-    return (
-        <Link
-            {...restProps}
-            href={finalHref}
-            {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-            {domToReact(domNode.children as any, options)}
-        </Link>
-    );
-}
+                    return (
+                        <Link
+                            {...restProps}
+                            href={finalHref}
+                            {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                            {domToReact(domNode.children as any, options)}
+                        </Link>
+                    );
+                }
 
                 if (domNode.name === 'li') {
                     const hasContent = domNode.children.some((child) => {
@@ -229,7 +235,12 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "convocation_events") return <ConvocationEventsSection data={data?.data?.modular?.['news-events']} />;
                 if (domNode.attribs.id === "convocation_gallery") return <ConvocationGallerySection data={data?.data?.modular?.gallery} />;
                 if (domNode.attribs.id === "convocation_contact_form") return <ConvocationContactForm/>;
-                
+                if (domNode.attribs.id === "login_form") return <UserLogin  />;
+                if (domNode.attribs.id === "forgot_password") return <ForgotPassword  />;
+                if (domNode.attribs.id === "online_grievance") return <OnlineGrievance  />;
+                if (domNode.attribs.id === "convocation_registration") return <ConvocationRegistration  />;
+                if (domNode.attribs.id === "student_grievance") return <StudentGrievance />;
+                if (domNode.attribs.id === "jest_form") return <JestForm />;
             }
         }
     }

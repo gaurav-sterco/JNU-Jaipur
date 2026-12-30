@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 const HIDE_SECTIONS = ['.testim_sec']
 
@@ -15,11 +15,17 @@ export default function HeaderScroll({
     const headerRef = useRef<HTMLElement>(null)
     const lastScrollTop = useRef(0)
     const pathname = usePathname()
-    const searchParams = useSearchParams()
+
+    const [hasSchoolQuery, setHasSchoolQuery] = useState(false)
+
+    useEffect(() => {
+        setHasSchoolQuery(new URLSearchParams(window.location.search).has('school'))
+    }, [pathname])
+
     const isSchoolScopedDetail =
     !customClass &&
     pathname.startsWith('/alumni/') &&
-    Boolean(searchParams.get('school'))
+    hasSchoolQuery
 
     const isHomePage = pathname === '/'
     const isProgramPage = pathname.includes('program')
