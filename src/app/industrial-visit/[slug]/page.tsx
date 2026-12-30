@@ -7,6 +7,7 @@ import NoData from "@/components/ui/NoData";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
 import RelatedNews from "@/components/parser/RelatedNews";
+import "@/components/header/InnerHead/innerHead.css";
 
 interface SearchParams {
   search?: string;

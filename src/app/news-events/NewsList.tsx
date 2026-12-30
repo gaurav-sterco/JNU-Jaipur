@@ -12,6 +12,7 @@ interface DataInterface {
     id: number
     image: string
     slug: string
+    description?: string | null;
 }
 
 interface NewsListProps {
@@ -20,9 +21,11 @@ interface NewsListProps {
     slug: string
     filters: { school?: string; department?: string; date?: string }
     endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events"
+    currentPage?: string | null;
+
 }
 
-export default function NewsList({ initialData, hasMoreInitially, slug, filters, endpoint = "news-events" }: NewsListProps) {
+export default function NewsList({ initialData, hasMoreInitially, slug, filters, endpoint = "news-events", currentPage="" }: NewsListProps) {
     const [items, setItems] = useState<DataInterface[]>(initialData);
     const [page, setPage] = useState(1)
     const [hasMore, setHasMore] = useState(hasMoreInitially)
@@ -45,7 +48,19 @@ export default function NewsList({ initialData, hasMoreInitially, slug, filters,
                 <div className="gallery_listing news_listing">
                     {items.map((item) => (
                         <div key={item.id} className="gallery_box">
-                            <Image src={item.image} alt={item.name} width={488} height={375} loading='lazy' />
+                            <Image 
+                                src={item.image} 
+                                alt={item.name} 
+                                width={488} 
+                                height={375} 
+                                loading='lazy'
+                                onError={(e) => {
+                                    const img = e.currentTarget;
+                                    img.onerror = null; 
+                                    img.srcset = "";    
+                                    img.src = "/images/placeholders/hapennig_gallery_placeholder.webp";
+                                }}
+                            />
                             <div className="gallery_overlay">
                                 {item?.date && (
                                     <span>{new Date(item.date).toLocaleDateString('en-GB', {
@@ -58,7 +73,10 @@ export default function NewsList({ initialData, hasMoreInitially, slug, filters,
                                     <h4 dangerouslySetInnerHTML={{ __html: item.name }} />
                                 )}
                             </div>
-                            <Link className="overlap_btn" href={`${BASE_URL}${slug}/${item.slug}`}></Link>
+                            {currentPage !== "webinars" || item.description != null ? (
+                                <Link className="overlap_btn" href={`${BASE_URL}${slug}/${item.slug}`}></Link>
+                            ) : null}
+                            
                         </div>
                     ))}
 
