@@ -27,7 +27,7 @@ export default async function RelatedNews({data, parentSlug}:{data:NewsDataInter
                 <div key={item.id} className="related_news_box">
                     <div className="related_image">
                         <figure>
-                            <Image src={item.image} alt={item.name} width={522} height={306} loading="lazy" />
+                            <Image src={item.image || "/images/placeholders/hapennig_gallery_placeholder.webp"} alt={item.name} loading="lazy" width={522} height={306} />
                         </figure>
                         {item?.date && (
                             <div className="related_date">

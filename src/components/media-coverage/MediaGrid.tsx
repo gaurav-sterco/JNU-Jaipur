@@ -69,11 +69,17 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
                         onClick={() => openModal(index)}
                     >
                         <Image
-                            src={item?.image ? item.image : `/images/placeholders/hapennig_gallery_placeholder.webp`}
+                            src={item.image || `/images/placeholders/hapennig_gallery_placeholder.webp`}
                             alt={item.title}
                             width={760}
                             height={600}
                             loading="lazy"
+                            onError={(e) => {
+                                const img = e.currentTarget;
+                                img.onerror = null; 
+                                img.srcset = "";    
+                                img.src = "/images/placeholders/hapennig_gallery_placeholder.webp";
+                            }}
                         />
                         <div className="gallery_overlay">
                             {item?.date && <span>{formatDate(item.date)}</span>}
@@ -119,6 +125,13 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
                                     <img
                                         src={item?.image ? item.image : `/images/placeholders/hapennig_gallery_placeholder.webp`}
                                         alt={item.title}
+                                        onError={(e) => { 
+                                            const img = e.currentTarget; 
+                                            if (!img.src.endsWith("hapennig_gallery_placeholder.webp")) { 
+                                                img.srcset = ""; 
+                                                img.src = "/images/placeholders/hapennig_gallery_placeholder.webp"; 
+                                            } 
+                                        }}
                                     />
                                 </SwiperSlide>
                             ))}

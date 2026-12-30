@@ -8,79 +8,13 @@ import { startTransition, useActionState, useState } from "react";
 import { programmes } from "./programmes";
 
 const initialState: FormState = {
-    success: false,
-    message: "",
-    errors: {},
-  };
+  success: false,
+  message: "",
+  errors: {},
+};
 
-type Option = [value: string, label: string];
-type Errors = Record<string, string[]>;
-
-const genders: Option[] = [["male", "Male"], ["female", "Female"], ["other", "Other"]];
-const programmeTypes: Option[] = [
-  ["UG", "Under Graduate"], ["PG", "Post Graduate"],
-  ["DOCTORAL", "Doctoral"], ["DIPLOMA", "Diploma"],
-];
-
-const yesNo: Option[] = [["1", "Yes"], ["0", "No"]];
-const modes: Option[] = [["in_person", "In Person"], ["in_absentia", "In Absentia"]];
-const persons: Option[] = ["1", "2", "3", "4", "5"].map((n) => [n, n === "1" ? "1 Person" : `${n} Persons`]);
-
-const portals = [
-  { value: "jnu", label: "JNU", pdf: "Convocation-26-Invite-and-guidelines-JNU.pdf" },
-  { value: "jnuimsrc", label: "JNUIMSRC (Medical)", pdf: "Convocation-26-Invite-and-guidelines-new-JNUIMSRC.pdf" },
-];
-
-function FieldError({ errors, name }: { errors: Errors; name: string }) {
+function FieldError({ errors, name }: { errors: Record<string, string[]>; name: string }) {
   return errors?.[name] ? <span className="field_error">{errors[name][0]}</span> : null;
-}
-
-function Input({ label, name, errors, ...props }: { label: string; name: string; errors: Errors } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <div className="comfrm_col">
-      <div className="form_group">
-        <label htmlFor={name}>{label}{props.required && <sup>*</sup>}</label>
-        <input id={name} name={name} className="form-control" placeholder={label} {...props} />
-        <FieldError errors={errors} name={name} />
-      </div>
-    </div>
-  );
-}
-
-function Select({ label, name, options, errors, initial = "", placeholder = "Select", ...props }:
-  { label: string; name: string; options: Option[]; errors: Errors; initial?: string; placeholder?: string } &
-  React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <div className="comfrm_col">
-      <div className="form_group">
-        <label htmlFor={name}>{label}<sup>*</sup></label>
-        <select id={name} name={name} className="form-control" defaultValue={initial} required {...props}>
-          <option value="" disabled>{placeholder}</option>
-          {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
-        </select>
-        <FieldError errors={errors} name={name} />
-      </div>
-    </div>
-  );
-}
-
-function Radios({ label, name, options, errors }: { label: string; name: string; options: Option[]; errors: Errors }) {
-  return (
-    <div className="comfrm_col">
-      <div className="form_group">
-        <label>{label}<sup>*</sup></label>
-        <div className="frm_checkbx_group">
-          {options.map(([value, text], i) => (
-            <div className="frm_chcbx" key={value}>
-              <input type="radio" id={`${name}_${value}`} name={name} value={value} defaultChecked={i === 0} />
-              <label htmlFor={`${name}_${value}`}>{text}</label>
-            </div>
-          ))}
-        </div>
-        <FieldError errors={errors} name={name} />
-      </div>
-    </div>
-  );
 }
 
 function FeeDetails({ fee, registrationNo }: { fee: Fee; registrationNo?: string }) {
@@ -122,9 +56,14 @@ function ConvocationForm() {
   const [captchaError, setCaptchaError] = useState("");
   const [portal, setPortal] = useState("jnuimsrc");
   const [programmeType, setProgrammeType] = useState("");
-const courses: Option[] = (programmes[portal][programmeType] ?? []).map((c) => [c, c]);
+  const courses: string[] = programmes[portal][programmeType] ?? [];
   const { getToken, ready } = useRecaptcha();
   const errors = state.errors;
+
+  function handlePortalChange(value: string) {
+    setPortal(value);
+    setProgrammeType("");
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -146,63 +85,304 @@ const courses: Option[] = (programmes[portal][programmeType] ?? []).map((c) => [
     <form onSubmit={handleSubmit}>
       <div className="container">
         <div className="conf_topsec">
+
           <div className="comfrm_grid">
-            {portals.map((p, i) => (
-              <div className="comfrm_col" key={p.value}>
-                <label>{i === 0 ? "Convocation Registration Portal" : "\u00a0"}</label>
-                <div className="frm_checkbx_group">
-                  <div className="frm_chcbx">
-                    <input type="radio" id={p.value} name="portal" value={p.value}
-                      checked={portal === p.value} onChange={() => { setPortal(p.value); setProgrammeType(""); }} />
-                    <label htmlFor={p.value}>{p.label}</label>
-                  </div>
-                  <div className="convo_guid_pdf">
-                    <a href={`/pdf/${p.pdf}`} target="_blank" rel="noreferrer">
-                      <figure><img src="/images/pdf-icon.svg" className="img-fluid" alt="pdf icon" /></figure>
-                      Read Guidelines
-                    </a>
-                  </div>
-                </div>
-                {i === 0 && <FieldError errors={errors} name="portal" />}
-              </div>
-            ))}
-
-            <Input errors={errors} name="erp_id" label="ERP ID" maxLength={50} required />
-            <Input errors={errors} name="enrolment_number" label="Enrolment Number" maxLength={50} required />
-            <Input errors={errors} name="full_name" label="Name in Full" maxLength={150} required />
-            <Input errors={errors} name="father_name" label="Father’s Name" maxLength={150} required />
-            <Select errors={errors} name="gender" label="Gender" options={genders} />
-            <Select key={portal} errors={errors} name="programme_type" label="Select Programme Type"
-  placeholder="Select Type"
-  options={portal === "jnuimsrc" ? programmeTypes.slice(0, 2) : programmeTypes}
-  onChange={(e) => setProgrammeType(e.target.value)} />
-
-<Select key={`${portal}-${programmeType}`} errors={errors} name="programme_name"
-  label="Name of the Programme" options={courses} disabled={!programmeType}
-  placeholder={programmeType ? "Select Course" : "Select Programme Type First"} />
-            <Input errors={errors} name="other_programme" label="If Other Programme" maxLength={150} />
-            <Input errors={errors} name="mobile" label="Mobile Number" type="tel" inputMode="numeric"
-              maxLength={10} pattern="[6-9][0-9]{9}" required />
-            <Input errors={errors} name="whatsapp" label="WhatsApp Number" type="tel" inputMode="numeric"
-              maxLength={10} pattern="[6-9][0-9]{9}" />
-            <Input errors={errors} name="email" label="Email Address" type="email" maxLength={150} required />
 
             <div className="comfrm_col">
+              <label>Convocation Registration Portal</label>
+              <div className="frm_checkbx_group">
+                <div className="frm_chcbx">
+                  <input type="radio" id="portalJnu" name="portal" value="jnu"
+                    checked={portal === "jnu"} onChange={() => handlePortalChange("jnu")} />
+                  <label htmlFor="portalJnu">JNU</label>
+                </div>
+                <div className="convo_guid_pdf">
+                  <a href="/pdf/Convocation-26-Invite-and-guidelines-JNU.pdf" target="_blank" rel="noreferrer">
+                    <figure><img src="/images/pdf-icon.svg" className="img-fluid" alt="pdf icon" />
+                    </figure> Read Guidelines
+                  </a>
+                </div>
+              </div>
+              <FieldError errors={errors} name="portal" />
+            </div>
+
+            <div className="comfrm_col">
+              <label> &nbsp;</label>
+              <div className="frm_checkbx_group">
+                <div className="frm_chcbx">
+                  <input type="radio" id="portalJnuimsrc" name="portal" value="jnuimsrc"
+                    checked={portal === "jnuimsrc"} onChange={() => handlePortalChange("jnuimsrc")} />
+                  <label htmlFor="portalJnuimsrc">JNUIMSRC (Medical)</label>
+                </div>
+                <div className="convo_guid_pdf">
+                  <a href="/pdf/Convocation-26-Invite-and-guidelines-new-JNUIMSRC.pdf" target="_blank" rel="noreferrer">
+                    <figure><img src="/images/pdf-icon.svg" className="img-fluid" alt="pdf icon" />
+                    </figure> Read Guidelines
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* ERP ID */}
+            <div className="comfrm_col">
               <div className="form_group">
-                <label htmlFor="address">Address<sup>*</sup></label>
+                <label htmlFor="erp_id">
+                  ERP ID<sup>*</sup>
+                </label>
+                <input type="text" id="erp_id" name="erp_id" className="form-control" placeholder="ERP ID"
+                  maxLength={50} />
+                <FieldError errors={errors} name="erp_id" />
+              </div>
+            </div>
+
+            {/* Enrolment Number */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="enrolment_number">
+                  Enrolment Number<sup>*</sup>
+                </label>
+                <input type="text" id="enrolment_number" name="enrolment_number" className="form-control"
+                  placeholder="Enrolment Number" maxLength={50} />
+                <FieldError errors={errors} name="enrolment_number" />
+              </div>
+            </div>
+
+            {/* Full Name */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="full_name">
+                  Name in Full<sup>*</sup>
+                </label>
+                <input type="text" id="full_name" name="full_name" className="form-control"
+                  placeholder="Name in Full" maxLength={150} />
+                <FieldError errors={errors} name="full_name" />
+              </div>
+            </div>
+
+            {/* Father's Name */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="father_name">
+                  Father’s Name<sup>*</sup>
+                </label>
+                <input type="text" id="father_name" name="father_name" className="form-control"
+                  placeholder="Father’s Name" maxLength={150} />
+                <FieldError errors={errors} name="father_name" />
+              </div>
+            </div>
+
+            {/* Gender */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="gender">
+                  Gender<sup>*</sup>
+                </label>
+                <select id="gender" name="gender" className="form-control nice-select" defaultValue="" required>
+                  <option value="" disabled>Select Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+                <FieldError errors={errors} name="gender" />
+              </div>
+            </div>
+
+            {/* Programme Type */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="programme_type">
+                  Select Programme Type<sup>*</sup>
+                </label>
+                <select key={portal} id="programme_type" name="programme_type" className="form-control nice-select"
+                  defaultValue="" onChange={(e) => setProgrammeType(e.target.value)} required>
+                  <option value="" disabled>Select Type</option>
+                  <option value="UG">Under Graduate</option>
+                  <option value="PG">Post Graduate</option>
+                  {portal !== "jnuimsrc" && (
+                    <>
+                      <option value="DOCTORAL">Doctoral</option>
+                      <option value="DIPLOMA">Diploma</option>
+                    </>
+                  )}
+                </select>
+                <FieldError errors={errors} name="programme_type" />
+              </div>
+            </div>
+
+            {/* Programme Name */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="programme_name">
+                  Name of the Programme<sup>*</sup>
+                </label>
+                <select key={`${portal}-${programmeType}`} id="programme_name" name="programme_name"
+                  className="form-control nice-select" defaultValue="" disabled={!programmeType} required>
+                  <option value="" disabled>
+                    {programmeType ? "Select Course" : "Select Programme Type First"}
+                  </option>
+                  {courses.map((course) => (
+                    <option key={course} value={course}>{course}</option>
+                  ))}
+                </select>
+                <FieldError errors={errors} name="programme_name" />
+              </div>
+            </div>
+
+            {/* Other Programme */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="other_programme">
+                  If Other Programme
+                </label>
+                <input type="text" id="other_programme" name="other_programme" className="form-control"
+                  placeholder="Other Programme" maxLength={150} />
+                <FieldError errors={errors} name="other_programme" />
+              </div>
+            </div>
+
+            {/* Mobile Number */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="mobile">
+                  Mobile Number<sup>*</sup>
+                </label>
+                <input type="tel" id="mobile" name="mobile" className="form-control"
+                  placeholder="Mobile Number" inputMode="numeric" maxLength={10}
+                  pattern="[6-9][0-9]{9}" />
+                <FieldError errors={errors} name="mobile" />
+              </div>
+            </div>
+
+            {/* WhatsApp Number */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="whatsapp">
+                  WhatsApp Number
+                </label>
+                <input type="tel" id="whatsapp" name="whatsapp" className="form-control"
+                  placeholder="WhatsApp Number" inputMode="numeric" maxLength={10}
+                  pattern="[6-9][0-9]{9}" />
+                <FieldError errors={errors} name="whatsapp" />
+              </div>
+            </div>
+
+            {/* Email */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="email">
+                  Email Address<sup>*</sup>
+                </label>
+                <input type="email" id="email" name="email" className="form-control"
+                  placeholder="Email Address" maxLength={150} />
+                <FieldError errors={errors} name="email" />
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="address">
+                  Address<sup>*</sup>
+                </label>
                 <textarea id="address" name="address" className="form-control" maxLength={1000}
-                  placeholder="Permanent Address for Correspondence" required />
+                  placeholder="Permanent Address for Correspondence"></textarea>
                 <FieldError errors={errors} name="address" />
               </div>
             </div>
 
-            <Select errors={errors} name="alumni_meet" label="Alumni Meet (22 Feb 2025 Evening)" options={yesNo} />
-            <Select errors={errors} name="musical_evening" label="Musical Evening with Gala Dinner" options={yesNo} />
-            <Radios errors={errors} name="convocation_mode" label="Convocation Degree" options={modes} />
-            <Select errors={errors} name="accompanying_persons" label="Number of Accompanying Persons"
-              options={persons} initial="1" />
-            <Radios errors={errors} name="accommodation_required" label="Accommodation Required (on nominal payment)"
-              options={yesNo} />
+            {/* Alumni Meet */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="alumni_meet">
+                  Alumni Meet (22 Feb 2025 Evening)<sup>*</sup>
+                </label>
+                <select id="alumni_meet" name="alumni_meet" className="form-control nice-select"
+                  defaultValue="" required>
+                  <option value="" disabled>Select Option</option>
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+                <FieldError errors={errors} name="alumni_meet" />
+              </div>
+            </div>
+
+            {/* Musical Evening */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="musical_evening">
+                  Musical Evening with Gala Dinner<sup>*</sup>
+                </label>
+                <select id="musical_evening" name="musical_evening" className="form-control nice-select"
+                  defaultValue="" required>
+                  <option value="" disabled>Select Option</option>
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+                <FieldError errors={errors} name="musical_evening" />
+              </div>
+            </div>
+
+            {/* Convocation Degree */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label>
+                  Convocation Degree<sup>*</sup>
+                </label>
+                <div className="frm_checkbx_group">
+                  <div className="frm_chcbx">
+                    <input type="radio" id="inPerson" name="convocation_mode" value="in_person"
+                      defaultChecked />
+                    <label htmlFor="inPerson">In Person</label>
+                  </div>
+                  <div className="frm_chcbx">
+                    <input type="radio" id="inAbsentia" name="convocation_mode" value="in_absentia" />
+                    <label htmlFor="inAbsentia">In Absentia</label>
+                  </div>
+                </div>
+                <FieldError errors={errors} name="convocation_mode" />
+              </div>
+            </div>
+
+            {/* Number of Accompanying Persons */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label htmlFor="accompanying_persons">
+                  Number of Accompanying Persons<sup>*</sup>
+                </label>
+                <select id="accompanying_persons" name="accompanying_persons" className="form-control nice-select"
+                  defaultValue="1" >
+                  <option value="1">1 Person</option>
+                  <option value="2">2 Persons</option>
+                  <option value="3">3 Persons</option>
+                  <option value="4">4 Persons</option>
+                  <option value="5">5 Persons</option>
+                </select>
+                <FieldError errors={errors} name="accompanying_persons" />
+              </div>
+            </div>
+
+            {/* Accommodation Required */}
+            <div className="comfrm_col">
+              <div className="form_group">
+                <label>
+                  Accommodation Required (on nominal payment)
+                  <sup>*</sup>
+                </label>
+                <div className="frm_checkbx_group">
+                  <div className="frm_chcbx">
+                    <input type="radio" id="accommodationYes" name="accommodation_required" value="1"
+                      defaultChecked  />
+                    <label htmlFor="accommodationYes">Yes</label>
+                  </div>
+                  <div className="frm_chcbx">
+                    <input type="radio" id="accommodationNo" name="accommodation_required" value="0" />
+                    <label htmlFor="accommodationNo">No</label>
+                  </div>
+                </div>
+                <FieldError errors={errors} name="accommodation_required" />
+              </div>
+            </div>
+
           </div>
 
           <button type="submit" className="btn btn-primary" disabled={!ready || isPending || state.success}>
