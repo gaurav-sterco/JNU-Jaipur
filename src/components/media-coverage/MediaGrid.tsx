@@ -28,9 +28,11 @@ interface DataInterface {
 interface GalleryListProps {
     mediaData: DataInterface[]
     hasMoreInitially: boolean
+    schoolId?: string
+    endpoint?: "media-coverage" | "print-ads"
 }
 
-export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListProps) {
+export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpoint = "media-coverage" }: GalleryListProps) {
     const [updatedData, setUpdatedData] = useState(mediaData)
     const [page, setPage] = useState(1)
     const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +44,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
     const handleLoadMore = () => {
         startTransition(async () => {
             const nextPage = page + 1;
-            const result = await loadMoreMedia({ page: nextPage })
+            const result = await loadMoreMedia({ page: nextPage, school: schoolId, endpoint })
 
             setUpdatedData((prev) => [...prev, ...result.data])
             setHasMore(result.hasMore)

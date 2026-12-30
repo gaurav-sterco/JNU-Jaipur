@@ -29,7 +29,7 @@ export default async function SchoolLayout({
       <SchoolHeader parentSlug="school" slug={school} customClass="school_header school_inner_header" />
       <MainWrapper>
         <main className="site_main">
-          <InnerHead headData={headData} />
+          <InnerHead headData={headData} parentSlug="school" />
           {data.data?.sections?.length == 0 ? <ComingSoon /> : children}
         </main>
       </MainWrapper>

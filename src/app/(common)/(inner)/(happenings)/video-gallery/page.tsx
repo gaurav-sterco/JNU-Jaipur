@@ -13,7 +13,7 @@ interface GalleryDataInterface {
     slug: string;
     id: number;
     mapping_items?: {
-        video_links?: { video_link: string }[];
+        video_links?: { video_link: string; video_title?: string | null }[];
     };
 }
 

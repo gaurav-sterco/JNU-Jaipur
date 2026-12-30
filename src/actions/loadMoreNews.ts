@@ -9,7 +9,7 @@ interface LoadMoreParams {
     school?: string
     department?: string
     date?: string
-    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events"
+    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events" | "webinars"
 }
 
 export async function loadMoreNews({page, school, department, date, endpoint = "news-events"}:LoadMoreParams){
@@ -33,10 +33,12 @@ export async function loadMoreNews({page, school, department, date, endpoint = "
                 ? data?.industrialVisit
                 : endpoint === "blog"
                     ? data?.data
-                    : data?.newsAndEvents
+                    : endpoint === "webinars"
+                        ? data
+                        : data?.newsAndEvents
 
     const dataItems = (newsAndEvents?.data ?? []).map((item: Record<string, unknown>) =>
-        endpoint === "blog"
+        endpoint === "blog" || endpoint === "webinars"
             ? {
                 id: item.id,
                 name: item.title,

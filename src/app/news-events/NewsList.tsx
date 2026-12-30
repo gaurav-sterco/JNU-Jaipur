@@ -20,7 +20,7 @@ interface NewsListProps {
     hasMoreInitially: boolean
     slug: string
     filters: { school?: string; department?: string; date?: string }
-    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events"
+    endpoint?: "news-events" | "extra-curricular" | "industrial-visit" | "blog" | "convocation-news-events" | "webinars"
     currentPage?: string | null;
 
 }
