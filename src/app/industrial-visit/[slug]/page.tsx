@@ -7,6 +7,9 @@ import NoData from "@/components/ui/NoData";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
 import RelatedNews from "@/components/parser/RelatedNews";
+import SchoolHeader from "@/components/header/SchoolHeader";
+import { cookies } from "next/headers";
+import "@/components/header/InnerHead/innerHead.css";
 
 interface SearchParams {
   search?: string;
@@ -42,10 +45,23 @@ export default async function IndustrialVisitDetailPage({
   const headData = data?.industrialVisit?.detail ?? {};
   const relatedIndustrialVisit =
     data?.relatedIndustrialVisit ?? [];
+  const cookieValue = (await cookies()).get("industrialVisitSchool")?.value;
+  const schoolSlug =
+    cookieValue && /^[a-z0-9-]+$/.test(cookieValue)
+      ? cookieValue
+      : undefined;
 
   return (
     <>
-      <Header />
+      {schoolSlug ? (
+        <SchoolHeader
+          parentSlug="school"
+          slug={schoolSlug}
+          customClass="school_header school_inner_header"
+        />
+      ) : (
+        <Header />
+      )}
       <MainWrapper>
         <main className="site_main">
           <section className="inner_head">

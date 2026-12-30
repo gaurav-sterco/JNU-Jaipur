@@ -28,9 +28,11 @@ interface DataInterface {
 interface GalleryListProps {
     mediaData: DataInterface[]
     hasMoreInitially: boolean
+    schoolId?: string
+    endpoint?: "media-coverage" | "print-ads"
 }
 
-export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListProps) {
+export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpoint = "media-coverage" }: GalleryListProps) {
     const [updatedData, setUpdatedData] = useState(mediaData)
     const [page, setPage] = useState(1)
     const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +44,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
     const handleLoadMore = () => {
         startTransition(async () => {
             const nextPage = page + 1;
-            const result = await loadMoreMedia({ page: nextPage })
+            const result = await loadMoreMedia({ page: nextPage, school: schoolId, endpoint })
 
             setUpdatedData((prev) => [...prev, ...result.data])
             setHasMore(result.hasMore)
@@ -69,11 +71,17 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
                         onClick={() => openModal(index)}
                     >
                         <Image
-                            src={item?.image ? item.image : `/images/placeholders/hapennig_gallery_placeholder.webp`}
+                            src={item.image || `/images/placeholders/hapennig_gallery_placeholder.webp`}
                             alt={item.title}
                             width={760}
                             height={600}
                             loading="lazy"
+                            onError={(e) => {
+                                const img = e.currentTarget;
+                                img.onerror = null; 
+                                img.srcset = "";    
+                                img.src = "/images/placeholders/hapennig_gallery_placeholder.webp";
+                            }}
                         />
                         <div className="gallery_overlay">
                             {item?.date && <span>{formatDate(item.date)}</span>}
@@ -119,6 +127,13 @@ export default function MediaGrid({ mediaData, hasMoreInitially }: GalleryListPr
                                     <img
                                         src={item?.image ? item.image : `/images/placeholders/hapennig_gallery_placeholder.webp`}
                                         alt={item.title}
+                                        onError={(e) => { 
+                                            const img = e.currentTarget; 
+                                            if (!img.src.endsWith("hapennig_gallery_placeholder.webp")) { 
+                                                img.srcset = ""; 
+                                                img.src = "/images/placeholders/hapennig_gallery_placeholder.webp"; 
+                                            } 
+                                        }}
                                     />
                                 </SwiperSlide>
                             ))}

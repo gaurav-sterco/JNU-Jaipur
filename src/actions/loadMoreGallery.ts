@@ -7,16 +7,17 @@ interface LoadMoreParams {
     school?: string
     department?: string
     date?: string
+    endpoint?: "gallery" | "video-gallery"
 }
 
-export async function loadMoreGallery({page, school, department, date}:LoadMoreParams){
+export async function loadMoreGallery({page, school, department, date, endpoint = "gallery"}:LoadMoreParams){
     const query = new URLSearchParams();
     query.set('page', String(page));
     if (school) query.set('school', school)
     if (department) query.set('department', department)
     if (date) query.set('date', date)
 
-    const {data, error} = await apiFetch(`gallery?${query.toString()}`)
+    const {data, error} = await apiFetch(`${endpoint}?${query.toString()}`)
 
     if (error) {
         return { data: [], hasMore: false, error: true }
