@@ -50,7 +50,7 @@ interface DataInterface {
     thumbnail_image: string;
     name: string;
     mapping_items?: {
-        video_links?: { video_link: string }[];
+        video_links?: { video_link: string; video_title?: string | null }[];
     };
 }
 
@@ -91,9 +91,10 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
 
     const activeItem = updatedData[activeIndex];
     const activeVideos = activeItem?.mapping_items?.video_links
-        ?.map(({ video_link }) => video_link)
-        .filter(Boolean) ?? [];
+        ?.filter(({ video_link }) => Boolean(video_link)) ?? [];
     const slides = activeVideos;
+    const activeVideoTitle =
+        slides[activeImageIndex]?.video_title || activeItem?.name || "Video";
     const isPrevDisabled = activeImageIndex === 0;
     const isNextDisabled = activeImageIndex >= slides.length - 1;
 
@@ -162,11 +163,11 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                             }}
                             className="gallerySwiper"
                         >
-                            {slides.map((videoLink, index) => (
-                                <SwiperSlide key={`${videoLink}-${index}`}>
+                            {slides.map((video, index) => (
+                                <SwiperSlide key={`${video.video_link}-${index}`}>
                                     <iframe
-                                        src={getYouTubeEmbedUrl(videoLink)}
-                                        title={activeItem?.name || "Video"}
+                                        src={getYouTubeEmbedUrl(video.video_link)}
+                                        title={video.video_title || activeItem?.name || "Video"}
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                         allowFullScreen
                                         style={{ width: "100%", height: "70vh", border: 0 }}
@@ -184,10 +185,10 @@ export default function GalleryGrid({ galleryData, hasMoreInitially, filters }: 
                             {activeItem?.date && (
                                 <div className="gallery_date">{formatDate(activeItem.date)}</div>
                             )}
-                            {activeItem?.name && (
+                            {activeVideoTitle && (
                                 <div
                                     className="gallery_title"
-                                    dangerouslySetInnerHTML={{ __html: activeItem.name }}
+                                    dangerouslySetInnerHTML={{ __html: activeVideoTitle }}
                                 />
                             )}
                             {slides.length > 1 && (

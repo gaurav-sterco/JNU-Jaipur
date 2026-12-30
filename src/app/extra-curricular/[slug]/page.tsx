@@ -7,6 +7,8 @@ import NoData from "@/components/ui/NoData";
 import Header from "@/components/header/Header";
 import MainWrapper from "@/components/MainWrapper";
 import RelatedNews from "@/components/parser/RelatedNews";
+import SchoolHeader from "@/components/header/SchoolHeader";
+import { cookies } from "next/headers";
 
 interface SearchParams {
   search?: string;
@@ -41,10 +43,23 @@ export default async function ExtraCurricularDetailPage({
   const combinedHTML = Object.values(cmsData).join("") || "";
   const headData = data?.extraCurricular?.detail ?? {};
   const relatedExtraCurricular = data?.relatedExtraCurricular ?? [];
+  const cookieValue = (await cookies()).get("extraCurricularSchool")?.value;
+  const schoolSlug =
+    cookieValue && /^[a-z0-9-]+$/.test(cookieValue)
+      ? cookieValue
+      : undefined;
 
   return (
     <>
-      <Header />
+      {schoolSlug ? (
+        <SchoolHeader
+          parentSlug="school"
+          slug={schoolSlug}
+          customClass="school_header school_inner_header"
+        />
+      ) : (
+        <Header />
+      )}
       <MainWrapper>
         <main className="site_main">
           <section className="inner_head">
