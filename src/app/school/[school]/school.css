@@ -2050,7 +2050,7 @@ to { stroke-dashoffset: 0; }
 
 
 .beyond_classroom_new .beyond_auditorium_bx figure { position: relative; }
-.beyond_classroom_new .beyond_auditorium_bx figure .event_1title { position: absolute; bottom: 2rem; padding-left: 2rem; z-index: 9; }
+.beyond_classroom_new .beyond_auditorium_bx figure .event_1title { z-index: 9; left: 4.3rem; position: absolute; bottom: 2rem; padding-left: 0; right: 2rem; }
 .beyond_classroom_new .beyond_stage_global h4{font: var(--font-42);font-weight: var(--fw-300);}
 .beyond_classroom_new .beyond_audi_bx h4{font: var(--font-21);font-weight: 300;}
 .beyond_classroom_new .beyond_auditorium_bx figure .event_1title h4 { color: var(--color-white);font: var(--font-18);font-weight: 300; }
@@ -2161,7 +2161,11 @@ to { stroke-dashoffset: 0; }
 .abt_smb_visn{padding: 5.8rem 5.7rem 5.8rem 5.8rem}
 .abt_smb_visn h6.font21{line-height: 1.6;font-weight: var(--fw-300);}
 .abt_smb_mibx ul li{font: var(--font-16);font-weight: var(--fw-300);}
-.abotsbm_mivision:before { content: ""; background: url(/images/smb_vis_mis_pattern.svg) 0 0 / contain; max-width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 9; width: 100%; }
+.abotsbm_mivision:before { content: ""; background: url(/images/smb_vis_mis_pattern.svg) 0 0 / contain; max-width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: -1; width: 100%; }
+.abotsbm_mivision .abt_smb_vihead { display: flex; align-items: center; gap: 1.5rem; }
+.abotsbm_mivision .abt_smb_vihead figure{width: 5rem;height: auto;}
+.abotsbm_mivision .abt_smb_vihead h5{margin-bottom: 0;}
+.abotsbm_mivision .abt_smb_vihead{margin-bottom: 4.4rem;}
 .sbm_hodmain { margin-block: 16rem; }
 .sbm_main_hod_bg::before { background-color: var(--color-cf); content: ""; width: 78.6rem; height: 100%; position: absolute; top: 0; left: 0; }
 .sbm_main_hod_bg:after { content: ""; background: url(/images/school_dean_path.svg) right 0 center no-repeat; background-repeat: no-repeat; background-size: cover; width: 96.6rem; height: 100%; position: absolute; top: 0; left: 0; opacity: 0.3; }
