@@ -3830,7 +3830,10 @@ video{display:block;width:100%;height:100%;object-fit:cover;}
 .career_path_grid .inno_incubx.incol_join .custm_bullets{display: grid;grid-template-columns: repeat(2, 1fr);gap: 0 3rem ;}
 .career_path_grid .inno_incubx.incol_join .custm_bullets li{margin-top: 0;}
 .career_path_grid.inno_incu_grid .inno_incubx h4{min-height: auto;}
-
+.sbm_placemnt_overmain figure{padding-block: 5rem;}
+.sbm_placemnt_overmain .placemnt_overbtm{margin-bottom: 7rem;}
+.sbm_placemnt_overmain .placemnt_overbtm p{font: var(--font-18);
+    font-weight: var(--fw-300);text-align: center;}
 @media(max-width:1536px) {
     .career_pathwaymain { padding-block:6rem; }
     .career_pathwaymain .container { max-width:min(934px,68.3748vw); }
