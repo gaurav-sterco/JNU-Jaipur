@@ -56,7 +56,7 @@ export default function AlumniSlider({ data, schoolSlug }: PlacementSliderPropsI
                         <div className="alumni_bx_bottom">
                           <figure className="qoute_icon">
                             <img
-                              src="/images/icons/qoute.svg"
+                              src="/images/pink-qoute.svg"
                               className="img-fluid"
                               alt="quote"
                             />
