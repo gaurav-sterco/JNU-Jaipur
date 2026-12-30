@@ -41,6 +41,8 @@ import UserLogin from '@/components/parser/login/UserLogin';
 import ForgotPassword from '@/components/parser/forgotPassword/ForgotPassword';
 import OnlineGrievance from '@/components/parser/onlineGrievance/OnlineGrievance';
 import ConvocationRegistration from '@/components/parser/convocationRegistration/ConvocationRegistration';
+import StudentGrievance from '@/components/parser/studentGrievance/StudentGrievance';
+import JestForm from '@/components/parser/jestForm/JestForm';
 // import EnquiryForm from '@/components/parser/enquiryForm/EnquiryForm';
 
 interface ProgramsSearchParams {
@@ -237,8 +239,8 @@ export default function ReactParser({ html, searchParams, data, params, schoolId
                 if (domNode.attribs.id === "forgot_password") return <ForgotPassword  />;
                 if (domNode.attribs.id === "online_grievance") return <OnlineGrievance  />;
                 if (domNode.attribs.id === "convocation_registration") return <ConvocationRegistration  />;
-                
-                
+                if (domNode.attribs.id === "student_grievance") return <StudentGrievance />;
+                if (domNode.attribs.id === "jest_form") return <JestForm />;
             }
         }
     }
