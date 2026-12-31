@@ -2183,6 +2183,27 @@ to { stroke-dashoffset: 0; }
 .sbm_hodmain .sbm_hodgrid  .sbmhod_btom_content .sch_dir_msg_author span{font: var(--font-16);font-weight: var(--fw-300);color: var(--color-23);}
 .sbm_hodmain .sbm_hodgrid  .sbmhod_btom_content .sch_dir_msg_author h4 { margin-bottom: 0; font: var(--font-21);padding-block: 0.4rem;color: var(--color-cf);}
 .sbmhod_btom_content .load_more_btn a span{display: flex;}
+
+.sbm_abt_vimis_new{margin-top: 6rem;}
+.sbm_ab_vimigrid{display: grid;grid-template-columns: repeat(2, 1fr);gap: 2.5rem;}
+.sbm_ab_vimigrid .sbm_vision_bx{background-color: var(--color-06);padding: 5.8rem 27.4rem 15.8rem 8rem;position: relative;}
+.sbm_ab_vimigrid .sbm_vimis_head{margin-bottom: 3rem;display: flex;align-items: center;gap: 2rem;}
+.sbm_ab_vimigrid .sbm_vimis_head figure{max-width: 6rem;max-height: 6rem;}
+.sbm_ab_vimigrid  .sbm_vision_bx h3 { color: var(--color-white); font: var(--font-24); font-weight:300; line-height: 1.5; position: relative; }
+.sbm_ab_vimigrid .sbm_vision_bx::after { content: ''; background: url('/images/mision_bg_patten.svg') no-repeat center; background-size: cover; height: 100%; width: 20.5rem; position: absolute; top: 0; right: 0; z-index: 0; pointer-events: none; mix-blend-mode: overlay; }
+.sbm_ab_vimigrid  .sbm_vision_bx h5 { color: var(--color-f9); font: var(--font-21); font-weight: 500; }
+.sbm_ab_vimigrid  .sbm_mision_bx { padding: 5.7rem 9.7rem 8.3rem 8rem; background-color: var(--color-white); position: relative; }
+.sbm_ab_vimigrid .sbm_mision_bx::after { content: ''; background: url('/images/vision_bg_patten.svg') no-repeat center; background-size: cover; height: 100%; width: 100%; position: absolute; top: 0; right: 0; z-index: 0; pointer-events: none; }
+.sbm_ab_vimigrid .sbm_mision_bx ul li { font: var(--font-16); font-weight: var(--fw-300); }
+.sbm_ab_vimigrid  .sbm_mision_bx h5 { color: var(--color-cf); font: var(--font-21); font-weight: 500; }
+
+
+@media (max-width:991px) {
+    .sbm_ab_vimigrid{display: grid;grid-template-columns: 1fr;gap: 2.5rem;}
+}
+
+
+
 @media (max-width:1536px) {
     .sbm_hodmain { margin-block: 10rem; }
     .abotsbm_mivision { max-width: 100%; grid-template-columns: 30.5rem auto; }
