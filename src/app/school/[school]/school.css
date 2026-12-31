@@ -2198,10 +2198,20 @@ to { stroke-dashoffset: 0; }
 .sbm_ab_vimigrid  .sbm_mision_bx h5 { color: var(--color-cf); font: var(--font-21); font-weight: 500; }
 
 
+@media (max-width:1536px) {
+ .sbm_ab_vimigrid .sbm_vision_bx,
+.sbm_ab_vimigrid .sbm_mision_bx { padding: 3.8rem 4.4rem 6.8rem 6rem; }
+ }
+
 @media (max-width:991px) {
     .sbm_ab_vimigrid{display: grid;grid-template-columns: 1fr;gap: 2.5rem;}
+    .sbm_ab_vimigrid .sbm_vision_bx,
+.sbm_ab_vimigrid .sbm_mision_bx { padding: 2.5rem 3rem; }
 }
-
+@media (max-width:767px){
+.sbm_ab_vimigrid .sbm_vimis_head{margin-bottom: 2rem;}
+.sbm_ab_vimigrid .sbm_vimis_head figure{max-width: 4rem;max-height: 4rem;}
+}
 
 
 @media (max-width:1536px) {
