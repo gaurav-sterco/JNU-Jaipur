@@ -44,7 +44,14 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
     return (
         <>
             {galleryData?.data?.length === 0 && <NoData />}
-            {galleryData?.data?.length > 0 && <GalleryGrid galleryData={galleryData.data} filters={{ school, department }} hasMoreInitially={Boolean(galleryData?.next_page_url)} />}
+            {galleryData?.data?.length > 0 && (
+                <GalleryGrid
+                    key={`${school ?? ""}-${department ?? ""}`}
+                    galleryData={galleryData.data}
+                    filters={{ school, department }}
+                    hasMoreInitially={Boolean(galleryData?.next_page_url)}
+                />
+            )}
         </>
     )
 }

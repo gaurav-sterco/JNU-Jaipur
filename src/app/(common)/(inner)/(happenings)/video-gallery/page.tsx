@@ -42,7 +42,14 @@ export default async function VideoGalleryPage({ searchParams }: PageProps) {
     return (
         <>
             {galleryData?.data?.length === 0 && <NoData />}
-            {galleryData?.data?.length > 0 && <GalleryGrid galleryData={galleryData.data} filters={{ school }} hasMoreInitially={Boolean(galleryData?.next_page_url)} />}
+            {galleryData?.data?.length > 0 && (
+                <GalleryGrid
+                    key={school ?? ""}
+                    galleryData={galleryData.data}
+                    filters={{ school }}
+                    hasMoreInitially={Boolean(galleryData?.next_page_url)}
+                />
+            )}
         </>
     )
 }

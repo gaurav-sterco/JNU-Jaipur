@@ -28,6 +28,10 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "JNU",
   description: "Jaipur National University",
+  robots: {
+    index: false,
+    follow: false,
+  },
   icons: {
     icon: '/images/icons/favicon.ico',
     shortcut: '/images/icons/favicon.ico',
