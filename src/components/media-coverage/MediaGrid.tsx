@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { loadMoreMedia } from "@/actions/loadMoreMedia";
+import NoData from "@/components/ui/NoData";
 import "swiper/css";
 import "swiper/css/navigation";
 import './media-grid.css'
@@ -30,9 +31,15 @@ interface GalleryListProps {
     hasMoreInitially: boolean
     schoolId?: string
     endpoint?: "media-coverage" | "print-ads"
+    filters?: {
+        school?: string
+        department?: string
+        date?: string
+    }
+    filterDate?: string
 }
 
-export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpoint = "media-coverage" }: GalleryListProps) {
+export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpoint = "media-coverage", filters, filterDate }: GalleryListProps) {
     const [updatedData, setUpdatedData] = useState(mediaData)
     const [page, setPage] = useState(1)
     const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +51,13 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
     const handleLoadMore = () => {
         startTransition(async () => {
             const nextPage = page + 1;
-            const result = await loadMoreMedia({ page: nextPage, school: schoolId, endpoint })
+            const result = await loadMoreMedia({
+                page: nextPage,
+                school: schoolId ?? filters?.school,
+                department: filters?.department,
+                date: filters?.date,
+                endpoint,
+            })
 
             setUpdatedData((prev) => [...prev, ...result.data])
             setHasMore(result.hasMore)
@@ -59,12 +72,15 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
 
     const closeModal = () => setIsOpen(false);
 
-    const activeItem = updatedData[activeIndex];
+    const visibleData = filterDate
+        ? updatedData.filter((item) => item.date?.startsWith(`${filterDate}-`))
+        : updatedData;
+    const activeItem = visibleData[activeIndex];
 
     return (
         <>
             <div className="gallery_listing">
-                {updatedData.map((item, index) => (
+                {visibleData.map((item, index) => (
                     <div
                         key={item.id}
                         className="gallery_box cursor-pointer"
@@ -90,6 +106,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
                     </div>
                 ))}
             </div>
+            {visibleData.length === 0 && <NoData />}
 
             {hasMore && (
                 <div className="load_more_btn">
@@ -103,7 +120,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
             )}
 
 
-            {isOpen && (
+            {isOpen && activeItem && (
                 <div className="gallery_modal" style={{ display: "flex" }}>
                     <div className="gallery_wrap">
                         <button className="gallery_close" onClick={closeModal}>
@@ -112,7 +129,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
 
                         <Swiper
                             modules={[Navigation]}
-                            loop={updatedData.length > 1}
+                            loop={visibleData.length > 1}
                             initialSlide={activeIndex}
                             onSwiper={(swiper) => {
                                 swiperRef.current = swiper;
@@ -122,7 +139,7 @@ export default function MediaGrid({ mediaData, hasMoreInitially, schoolId, endpo
                             }}
                             className="gallerySwiper"
                         >
-                            {updatedData.map((item) => (
+                            {visibleData.map((item) => (
                                 <SwiperSlide key={item.id}>
                                     <img
                                         src={item?.image ? item.image : `/images/placeholders/hapennig_gallery_placeholder.webp`}

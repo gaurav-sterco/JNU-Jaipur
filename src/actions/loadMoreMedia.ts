@@ -5,13 +5,17 @@ import apiFetch from "@/lib/api"
 interface LoadMoreParams {
     page: number
     school?: string
+    department?: string
+    date?: string
     endpoint?: "media-coverage" | "print-ads"
 }
 
-export async function loadMoreMedia({page, school, endpoint = "media-coverage"}:LoadMoreParams){
+export async function loadMoreMedia({page, school, department, date, endpoint = "media-coverage"}:LoadMoreParams){
     const query = new URLSearchParams();
     query.set('page', String(page));
     if (school) query.set('school', school)
+    if (department) query.set('department', department)
+    if (date) query.set('date', date)
 
     const {data, error} = await apiFetch(`${endpoint}?${query.toString()}`)
 
