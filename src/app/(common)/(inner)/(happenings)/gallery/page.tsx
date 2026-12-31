@@ -29,12 +29,9 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
 
     const school = typeof params.school === 'string' ? params.school : undefined;
     const department = typeof params.department === 'string' ? params.department : undefined
-    const date = typeof params.date === 'string' ? params.date : undefined;
-
     const query = new URLSearchParams();
     if (school) query.set('school', school);
     if (department) query.set('department', department);
-    if (date) query.set('date', date);
 
     const { data, error } = await apiFetch(`gallery${query.toString()?`?${query.toString()}` : ''}`);
 
@@ -47,7 +44,14 @@ export default async function NewsEventsPage({ searchParams }: PageProps) {
     return (
         <>
             {galleryData?.data?.length === 0 && <NoData />}
-            {galleryData?.data?.length > 0 && <GalleryGrid galleryData={galleryData.data} filters={{ school, department, date }} hasMoreInitially={Boolean(galleryData?.next_page_url)} />}
+            {galleryData?.data?.length > 0 && (
+                <GalleryGrid
+                    key={`${school ?? ""}-${department ?? ""}`}
+                    galleryData={galleryData.data}
+                    filters={{ school, department }}
+                    hasMoreInitially={Boolean(galleryData?.next_page_url)}
+                />
+            )}
         </>
     )
 }

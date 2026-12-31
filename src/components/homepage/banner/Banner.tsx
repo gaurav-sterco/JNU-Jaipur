@@ -121,7 +121,7 @@ export default function HomeBanner({ data }: HomeBannerProps) {
                             </div>
                             <picture>
                                 <source media="(max-width: 767px)" srcSet={item.mobilebanner} />
-                                <Image width={3271} height={1832} loading='eager' fetchPriority='high' src={item.banner} alt="slider image" className="img-fluid w-100" />
+                                <Image width={3271} height={1832} loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'low'} src={item.banner} alt="slider image" className="img-fluid w-100" />
                             </picture>
                         </div>
                     </SwiperSlide>

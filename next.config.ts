@@ -30,6 +30,7 @@ const cspHeader = `
     https://www.gstatic.com
     https://www.recaptcha.net;
   frame-src 'self'
+    https://tour.jnujaipur.ac.in
     https://www.youtube.com
     https://youtube.com
     https://www.youtube-nocookie.com
@@ -67,6 +68,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "X-Robots-Tag", value: "noindex,nofollow" },
           { key: "Content-Security-Policy", value: cspHeader },
         ],
       },

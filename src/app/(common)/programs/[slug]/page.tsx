@@ -27,7 +27,7 @@ export default async function ProgramDetailPage({params, searchParams}:{params:P
 
     const {faqs:modularFAQ} = pageData?.modular ?? {};
     const cookieValue = (await cookies()).get("programSchool")?.value;
-// A cookie can be edited by the visitor, so allow only slug characters
+
 const schoolSlug = cookieValue && /^[a-z0-9-]+$/.test(cookieValue) ? cookieValue : undefined;
 
     return(

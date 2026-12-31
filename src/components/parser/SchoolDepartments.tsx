@@ -27,7 +27,7 @@ export default async function SchoolDepartments() {
             {departments.map((department) => {
                 const dName = department.name.replace(/^department of\s*/i, '');
 
-                return department.slug === 'department-of-computer-science' ? (
+                return department.slug === 'department-of-computer-science11111111111111111111' ? (
                     <li key={department.id}>
                             <span>{dName}</span>
                             {/* <figure><img src="/images/icons/nav-arrow-next.svg" alt="next arrow" /></figure> */}

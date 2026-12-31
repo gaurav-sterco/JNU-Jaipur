@@ -67,7 +67,7 @@ export default function Search() {
                         )}
 
                         {!isLoading && data?.length === 0 && (
-                            <p className="course_list">No courses found</p>
+                            <p className="course_list">No programs found</p>
                         )}
 
                         {data?.map((course: any, idx:number) => (

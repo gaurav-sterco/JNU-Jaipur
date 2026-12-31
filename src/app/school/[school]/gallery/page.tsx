@@ -1,6 +1,5 @@
 import NoData from "@/components/ui/NoData";
 import apiFetch from "@/lib/api";
-import NewsFilter from "@/app/news-events/NewsFilter";
 import GalleryGrid from "@/app/(common)/(inner)/(happenings)/gallery/GalleryGrid";
 
 interface GalleryDataInterface {
@@ -45,21 +44,13 @@ export default async function SchoolGalleryPage({
       ? resolvedSearchParams.date
       : undefined;
 
-  const [
-    { data: navigationData, error: navigationError },
-    { data: departmentData, error: departmentError },
-  ] = await Promise.all([
-    apiFetch(`school/${school}/navigation?q=header`),
-    apiFetch("departments"),
-  ]);
+  const { data: navigationData, error: navigationError } = await apiFetch(
+    `school/${school}/navigation?q=header`,
+  );
 
   if (navigationError) {
     throw new Error("Failed to load school information for gallery");
   }
-  if (departmentError) {
-    throw new Error("Failed to load departments for gallery");
-  }
-
   const schoolId = (navigationData as SchoolNavigationResponse | null)?.schoolId;
   if (
     schoolId === undefined ||
@@ -87,10 +78,6 @@ export default async function SchoolGalleryPage({
   return (
     <div className="gallery_sec leadership_detail_section">
       <div className="container">
-        <NewsFilter
-          departments={departmentData?.data ?? []}
-          departmentYearOnly
-        />
         {galleryData.data.length === 0 && <NoData />}
         {galleryData.data.length > 0 && (
           <GalleryGrid

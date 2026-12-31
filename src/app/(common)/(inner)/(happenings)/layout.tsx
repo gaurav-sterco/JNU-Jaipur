@@ -24,6 +24,7 @@ export default async function HappeningPageLayout({ children }: { children: Reac
                     schools={schoolData?.data ?? []}
                     departments={departmentData?.data ?? []}
                     schoolOnly={slug === "video-gallery"}
+                    hideYear={slug === "gallery"}
                 />
             }
         >
