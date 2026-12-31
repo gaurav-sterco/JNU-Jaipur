@@ -60,6 +60,12 @@
     margin-bottom: 0;
 }
 
+/* virtual tour */
+
+.virtual_tour_section iframe{
+    height: calc(100vh - 11rem);
+}
+
 @media(max-width:1536px){
     .leadership_section{padding-block:7rem;}
     .leadership_grid{gap: 2rem 1rem;padding: 0;}

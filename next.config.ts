@@ -30,6 +30,7 @@ const cspHeader = `
     https://www.gstatic.com
     https://www.recaptcha.net;
   frame-src 'self'
+    https://tour.jnujaipur.ac.in
     https://www.youtube.com
     https://youtube.com
     https://www.youtube-nocookie.com
