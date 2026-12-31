@@ -27,7 +27,7 @@ export async function submitContactForm(prevState:ContactFormState, formData:For
         email: formData.get("email"),
         phone: formData.get("phone"),
         course: formData.get("course"),
-        message: formData.get("query"),
+        query: formData.get("query"),
     }
 
     const response = await fetch(`${API_URL}contact-form`, {

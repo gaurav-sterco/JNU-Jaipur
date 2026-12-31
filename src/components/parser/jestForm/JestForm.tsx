@@ -33,7 +33,7 @@ function JestFormContent() {
     setClientError("");
     const formData = new FormData(e.currentTarget);
 
-    for (const key of ["certificate", "aadhar_photo"]) {
+    for (const key of ["upload_certificate_path", "aadhaar_photo_path"]) {
       const file = formData.get(key) as File;
       if (file.size > 1.5 * 1024 * 1024) {
         setClientError(`${file.name} is larger than 1.5 MB.`);
@@ -55,7 +55,6 @@ function JestFormContent() {
     <form onSubmit={handleSubmit}>
       <div className="container">
         <div className="conf_topsec">
-          {/* ================= Student Personal Details ================= */}
           <div className="com_ftitle">
             <h4 className="font24">Student Personal Details</h4>
           </div>
@@ -398,7 +397,7 @@ function JestFormContent() {
                 <input
                   type="text"
                   id="aadharNumber"
-                  name="aadhar_number"
+                  name="aadhaar_number"
                   className="form-control"
                   placeholder="Aadhar Number"
                   inputMode="numeric"
@@ -406,8 +405,8 @@ function JestFormContent() {
                   maxLength={12}
                   
                 />
-                {errors?.aadhar_number && (
-                  <span className="field_error">{errors.aadhar_number[0]}</span>
+                {errors?.aadhaar_number && (
+                  <span className="field_error">{errors.aadhaar_number[0]}</span>
                 )}
               </div>
             </div>
@@ -421,7 +420,7 @@ function JestFormContent() {
                 <input
                   type="file"
                   id="certificate"
-                  name="certificate"
+                  name="upload_certificate_path"
                   className="form-control"
                   accept=".jpg,.jpeg,.png,.pdf"
                   
@@ -431,8 +430,8 @@ function JestFormContent() {
                   File type must be JPG, PNG or PDF and maximum size should be
                   1.5 MB.{" "}
                 </small>
-                {errors?.certificate && (
-                  <span className="field_error">{errors.certificate[0]}</span>
+                {errors?.upload_certificate_path && (
+                  <span className="field_error">{errors.upload_certificate_path[0]}</span>
                 )}
               </div>
             </div>
@@ -446,7 +445,7 @@ function JestFormContent() {
                 <input
                   type="file"
                   id="aadharPhoto"
-                  name="aadhar_photo"
+                  name="aadhaar_photo_path"
                   className="form-control"
                   accept=".jpg,.jpeg,.png,.pdf"
                   
@@ -456,8 +455,8 @@ function JestFormContent() {
                   File type must be JPG, PNG or PDF and maximum size should be
                   1.5 MB.{" "}
                 </small>
-                {errors?.aadhar_photo && (
-                  <span className="field_error">{errors.aadhar_photo[0]}</span>
+                {errors?.aadhaar_photo_path && (
+                  <span className="field_error">{errors.aadhaar_photo_path[0]}</span>
                 )}
               </div>
             </div>
@@ -502,14 +501,14 @@ function JestFormContent() {
               <div className="age_ingrup">
                 <input
                   type="text"
-                  name="class10_board"
+                  name="class_10_board"
                   className="form-control"
                   placeholder="Board"
                   
                 />{" "}
                 <input
                   type="text"
-                  name="class10_passing_year"
+                  name="class_10_passing_year"
                   className="form-control"
                   placeholder="Passing Year"
                   maxLength={4}
@@ -517,33 +516,33 @@ function JestFormContent() {
                 />{" "}
                 <input
                   type="text"
-                  name="class10_subject"
+                  name="class_10_subject"
                   className="form-control"
                   placeholder="Subject"
                   
                 />{" "}
                 <input
                   type="text"
-                  name="class10_percentage"
+                  name="class_10_percentage"
                   className="form-control"
                   placeholder="% of Marks Obtained"
                   
                 />
               </div>
-              {errors?.class10_board && (
-                <span className="field_error">{errors.class10_board[0]}</span>
+              {errors?.class_10_board && (
+                <span className="field_error">{errors.class_10_board[0]}</span>
               )}
-              {errors?.class10_passing_year && (
+              {errors?.class_10_passing_year && (
                 <span className="field_error">
-                  {errors.class10_passing_year[0]}
+                  {errors.class_10_passing_year[0]}
                 </span>
               )}
-              {errors?.class10_subject && (
-                <span className="field_error">{errors.class10_subject[0]}</span>
+              {errors?.class_10_subject && (
+                <span className="field_error">{errors.class_10_subject[0]}</span>
               )}
-              {errors?.class10_percentage && (
+              {errors?.class_10_percentage && (
                 <span className="field_error">
-                  {errors.class10_percentage[0]}
+                  {errors.class_10_percentage[0]}
                 </span>
               )}
             </div>
@@ -558,14 +557,14 @@ function JestFormContent() {
               <div className="age_ingrup">
                 <input
                   type="text"
-                  name="class12_board"
+                  name="class_12_board"
                   className="form-control"
                   placeholder="Board"
                   
                 />{" "}
                 <input
                   type="text"
-                  name="class12_passing_year"
+                  name="class_12_passing_year"
                   className="form-control"
                   placeholder="Passing Year"
                   maxLength={4}
@@ -573,33 +572,33 @@ function JestFormContent() {
                 />{" "}
                 <input
                   type="text"
-                  name="class12_subject"
+                  name="class_12_subject"
                   className="form-control"
                   placeholder="Subject"
                   
                 />{" "}
                 <input
                   type="text"
-                  name="class12_percentage"
+                  name="class_12_percentage"
                   className="form-control"
                   placeholder="% of Marks Obtained"
                   
                 />
               </div>
-              {errors?.class12_board && (
-                <span className="field_error">{errors.class12_board[0]}</span>
+              {errors?.class_12_board && (
+                <span className="field_error">{errors.class_12_board[0]}</span>
               )}
-              {errors?.class12_passing_year && (
+              {errors?.class_12_passing_year && (
                 <span className="field_error">
-                  {errors.class12_passing_year[0]}
+                  {errors.class_12_passing_year[0]}
                 </span>
               )}
-              {errors?.class12_subject && (
-                <span className="field_error">{errors.class12_subject[0]}</span>
+              {errors?.class_12_subject && (
+                <span className="field_error">{errors.class_12_subject[0]}</span>
               )}
-              {errors?.class12_percentage && (
+              {errors?.class_12_percentage && (
                 <span className="field_error">
-                  {errors.class12_percentage[0]}
+                  {errors.class_12_percentage[0]}
                 </span>
               )}
             </div>
