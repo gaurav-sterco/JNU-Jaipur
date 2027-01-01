@@ -2048,7 +2048,9 @@ to { stroke-dashoffset: 0; }
 .beyond_audi_redbx_overlay { position: absolute; top: 0; left: 0; padding: 3.4rem 4.2rem; left: 0; bottom: 0; right: 0; z-index: 9; }
 
 
-
+.beyond_classroom_new .beyond_title_header a img { filter: none; }
+.beyond_classroom_new .beyond_title_header a:hover {background-color:var(--color-cf);}
+.beyond_classroom_new .beyond_title_header a:hover img { filter: brightness(0) invert(); }
 .beyond_classroom_new .beyond_auditorium_bx figure { position: relative; }
 .beyond_classroom_new .beyond_auditorium_bx figure .event_1title { z-index: 9; left: 4.3rem; position: absolute; bottom: 2rem; padding-left: 0; right: 2rem; }
 .beyond_classroom_new .beyond_stage_global h4{font: var(--font-42);font-weight: var(--fw-300);}
